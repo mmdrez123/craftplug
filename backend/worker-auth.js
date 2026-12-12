@@ -1,0 +1,64 @@
+const ORIGIN='https://mmdrez123.github.io';
+const enc=new TextEncoder();
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+const random=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+async function digest(s){return hex(await crypto.subtle.digest('SHA-256',enc.encode(s)))}
+async function hashPassword(password,salt,pepper){
+ const key=await crypto.subtle.importKey('raw',enc.encode(password+'\u0000'+pepper),'PBKDF2',false,['deriveBits']);
+ return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000},key,256));
+}
+function equal(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
+async function limit(db,key,max,now){
+ const window=Math.floor(now/900);
+ const bucket=await digest(key+':'+window);
+ const row=await db.prepare('INSERT INTO auth_limits(bucket,attempts,expires_at) VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,(window+1)*900).first();
+ return row.attempts<=max;
+}
+export default {async fetch(request,env){
+ const origin=request.headers.get('Origin');
+ const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
+ if(origin===ORIGIN)headers['Access-Control-Allow-Origin']=ORIGIN;
+ const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
+ if(request.method==='OPTIONS')return origin===ORIGIN?new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization'}}):json({error:'forbidden'},403);
+ const path=new URL(request.url).pathname,method=request.method;
+ const now=Math.floor(Date.now()/1000);
+ try{
+ if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();return json({ok:true,service:'CraftPlug API',authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32})}
+ if(method==='GET'&&path==='/api/products'){const {results}=await env.DB.prepare("SELECT id,title,kind,description,price_toman FROM products WHERE status='published' LIMIT 100").all();return json({products:results})}
+ if(!path.startsWith('/api/auth/'))return json({error:'not_found'},404);
+ if(origin&&origin!==ORIGIN)return json({error:'forbidden'},403);
+ if(typeof env.AUTH_PEPPER!=='string'||env.AUTH_PEPPER.length<32)return json({error:'auth_not_configured'},503);
+ if(method==='POST'&&(path==='/api/auth/register'||path==='/api/auth/login')){
+ const ip=request.headers.get('CF-Connecting-IP')||'unknown';
+ if(!await limit(env.DB,'ip:'+ip,20,now))return json({error:'too_many_attempts'},429);
+ const reader=request.body?.getReader();if(!reader)return json({error:'invalid_input'},400);
+ let size=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>4096){await reader.cancel();return json({error:'invalid_input'},413)}chunks.push(value)}
+ let input;try{const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}input=JSON.parse(new TextDecoder().decode(bytes))}catch{return json({error:'invalid_input'},400)}
+ const email=typeof input?.email==='string'?input.email.trim().toLowerCase():'',password=input?.password;
+ if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||typeof password!=='string'||password.length<12||password.length>128)return json({error:'invalid_input'},400);
+ if(!await limit(env.DB,'email:'+email,8,now))return json({error:'too_many_attempts'},429);
+ if(Math.random()<0.05){await env.DB.prepare('DELETE FROM auth_limits WHERE expires_at<=?').bind(now).run();await env.DB.prepare('DELETE FROM sessions WHERE expires_at<=?').bind(now).run()}
+ if(path.endsWith('/register')){
+ const username=typeof input.username==='string'?input.username.trim():'';
+ if(username.length<2||username.length>60)return json({error:'invalid_input'},400);
+ const salt=random(16),hash=await hashPassword(password,salt,env.AUTH_PEPPER);
+ const result=await env.DB.prepare("INSERT INTO users(id,username,email,password_hash,password_salt,role) VALUES(?,?,?,?,?,'user') ON CONFLICT(email) DO NOTHING").bind(crypto.randomUUID(),username,email,hash,salt).run();
+ return json({ok:true,message:'If registration succeeded, you can now log in.'},200);
+ }
+ const user=await env.DB.prepare('SELECT id,username,email,password_hash,password_salt,role FROM users WHERE email=?').bind(email).first();
+ const hash=await hashPassword(password,user?.password_salt||'00000000000000000000000000000000',env.AUTH_PEPPER);
+ if(!user||!equal(hash,user.password_hash))return json({error:'invalid_credentials'},401);
+ const token=random(32);await env.DB.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)').bind(await digest(token),user.id,now+3600).run();
+ return json({token,expires_in:3600,user:{id:user.id,username:user.username,email:user.email,role:user.role}});
+ }
+ const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
+ if(!token)return json({error:'unauthorized'},401);
+ const tokenHash=await digest(token);
+ if(method==='POST'&&path==='/api/auth/logout'){await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(tokenHash).run();return json({ok:true})}
+ if(method==='GET'&&path==='/api/auth/me'){
+ const user=await env.DB.prepare('SELECT u.id,u.username,u.email,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(tokenHash,now).first();
+ return user?json({user}):json({error:'unauthorized'},401);
+ }
+ return json({error:'not_found'},404);
+ }catch(e){console.error('CraftPlug API failure');return json({error:'service_unavailable'},503)}
+}};
