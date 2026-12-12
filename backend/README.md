@@ -1,11 +1,36 @@
-# CraftPlug backend — phase 1
-Cloudflare Workers + D1. Read-only catalog and health endpoint. No account, payment, upload or subscription activation yet.
+# CraftPlug backend — catalog + account authentication
 
-1. In Cloudflare dashboard create a D1 database named craftplug-db.
-2. In its SQL console execute schema.sql.
-3. Create a Worker named craftplug-api. Replace its code with worker.js and deploy.
-4. In the Worker bindings add a D1 database binding named DB pointing to craftplug-db. Deploy again if prompted.
-5. Open the Worker URL followed by /api/health and /api/products. Health must report ok:true.
-6. Share the public Worker URL (not credentials) to connect the frontend.
+The frontend is published at:
+https://mmdrez123.github.io/craftplug/
 
-No secrets are committed. Do not put payment credentials or paid product files in this public repository. Before commercial launch, migrate the frontend to hosting that permits commercial use, update allowed origins, and implement secure authentication, authorization, moderation, rate limiting, private storage, and server-side payment verification.
+## Current Cloudflare resources
+- D1 database: `craftplug-db`
+- Worker: `super-mouse-3628`
+- Frontend API base: `https://super-mouse-3628.sonic222390.workers.dev`
+
+## Database
+The original catalog tables are in `schema.sql`.
+For real account registration and login, run `auth-schema.sql` in the SQL console of the existing D1 database `craftplug-db`. It creates:
+- `users`
+- `sessions`
+- `auth_limits`
+
+The authentication Worker references all three tables. Without this SQL step, the health endpoint can succeed while registration/login still fail.
+
+## Worker deployment
+Use the complete code in `worker-auth.js` for the Cloudflare Worker (not the older catalog-only `worker.js`).
+The Worker must have:
+- D1 binding named `DB`, pointing to `craftplug-db`
+- Secret named `AUTH_PEPPER` with at least 32 characters
+
+Never put `AUTH_PEPPER`, passwords, or payment credentials in this public repository or in frontend code.
+
+After deployment, verify:
+- `/api/health` returns `ok: true` and `authConfigured: true`
+- `/api/products` returns the published catalog
+- Then test registration and login from the live website.
+
+## Not enabled yet
+Email verification, password recovery, admin management, Plus subscription activation, paid-file delivery, checkout, and payment verification are not implemented. Do not accept payments or promise paid downloads until these are implemented and tested securely.
+
+Before commercial launch, review the frontend hosting terms and move to hosting suitable for a commercial storefront if required; also add stronger production controls, private file storage, and server-side payment verification.
