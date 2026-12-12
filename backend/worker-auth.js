@@ -23,9 +23,9 @@ export default {async fetch(request,env){
  const path=new URL(request.url).pathname,method=request.method;
  const now=Math.floor(Date.now()/1000);
  try{
- if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();return json({ok:true,service:'CraftPlug API',authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32})}
+ if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
  if(method==='GET'&&path==='/api/products'){const {results}=await env.DB.prepare("SELECT id,title,kind,description,price_toman FROM products WHERE status='published' LIMIT 100").all();return json({products:results})}
- if(!path.startsWith('/api/auth/'))return json({error:'not_found'},404);
+ if(!path.startsWith('/api/auth/')&&!path.startsWith('/api/admin/'))return json({error:'not_found'},404);
  if(origin&&origin!==ORIGIN)return json({error:'forbidden'},403);
  if(typeof env.AUTH_PEPPER!=='string'||env.AUTH_PEPPER.length<32)return json({error:'auth_not_configured'},503);
  if(method==='POST'&&(path==='/api/auth/register'||path==='/api/auth/login')){
@@ -54,6 +54,25 @@ export default {async fetch(request,env){
  const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
  if(!token)return json({error:'unauthorized'},401);
  const tokenHash=await digest(token);
+ if(path.startsWith('/api/admin/')){
+ const admin=await env.DB.prepare("SELECT u.id FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.role='admin'").bind(tokenHash,now).first();
+ if(!admin)return json({error:'forbidden'},403);
+ if(method==='GET'&&path==='/api/admin/products'){
+ const {results}=await env.DB.prepare('SELECT id,title,kind,description,price_toman,status FROM products ORDER BY created_at DESC LIMIT 100').all();
+ return json({products:results});
+ }
+ if(method==='POST'&&path==='/api/admin/products'){
+ const reader=request.body?.getReader();if(!reader)return json({error:'invalid_input'},400);
+ let size=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16384){await reader.cancel();return json({error:'invalid_input'},413)}chunks.push(value)}
+ let input;try{const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}input=JSON.parse(new TextDecoder().decode(bytes))}catch{return json({error:'invalid_input'},400)}
+ const {id,title,kind,description,price_toman,status}=input||{};
+ if(typeof id!=='string'||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)||typeof title!=='string'||!title.trim()||title.length>160||typeof kind!=='string'||!kind.trim()||kind.length>40||typeof description!=='string'||description.length>4000||!Number.isSafeInteger(price_toman)||price_toman<0||!['draft','published','archived'].includes(status))return json({error:'invalid_input'},400);
+ await env.DB.prepare('INSERT INTO products(id,title,kind,description,price_toman,status) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,kind=excluded.kind,description=excluded.description,price_toman=excluded.price_toman,status=excluded.status').bind(id,title.trim(),kind.trim(),description,price_toman,status).run();
+ return json({ok:true,id});
+ }
+ return json({error:'not_found'},404);
+ }
+
  if(method==='POST'&&path==='/api/auth/logout'){await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(tokenHash).run();return json({ok:true})}
  if(method==='GET'&&path==='/api/auth/me'){
  const user=await env.DB.prepare('SELECT u.id,u.username,u.email,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(tokenHash,now).first();
