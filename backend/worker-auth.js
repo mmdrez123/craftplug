@@ -23,7 +23,7 @@ export default {async fetch(request,env){
  const path=new URL(request.url).pathname,method=request.method;
  const now=Math.floor(Date.now()/1000);
  try{
- if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',passwordChangeReady:true,supportReady:true,authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
+ if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',creatorReady:true,passwordChangeReady:true,supportReady:true,authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
  if(method==='GET'&&path==='/api/products'){const {results}=await env.DB.prepare("SELECT id,title,kind,description,price_toman FROM products WHERE status='published' LIMIT 100").all();return json({products:results})}
  if(!path.startsWith('/api/auth/')&&!path.startsWith('/api/admin/'))return json({error:'not_found'},404);
  if(origin&&origin!==ORIGIN)return json({error:'forbidden'},403);
@@ -58,8 +58,8 @@ export default {async fetch(request,env){
  ]);
  return updated.meta.changes===1?json({ok:true}):json({error:'invalid_credentials'},401);
  }
- const token=random(32);await env.DB.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)').bind(await digest(token),user.id,now+3600).run();
- return json({token,expires_in:3600,user:{id:user.id,username:user.username,email:user.email,role:user.role}});
+ const token=random(32);await env.DB.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)').bind(await digest(token),user.id,now+604800).run();
+ return json({token,expires_in:604800,user:{id:user.id,username:user.username,email:user.email,role:user.role}});
  }
  const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
  if(!token)return json({error:'unauthorized'},401);
@@ -75,7 +75,7 @@ export default {async fetch(request,env){
  const admin=me.role==='admin',staff=admin||!!await q('SELECT uid FROM cp_agents WHERE uid=?',me.id).first();
  if(method==='POST'){
  if(!await limit(db,'support:'+me.id,60,now))return json({error:'limit'},429);
- const raw=await request.text();if(raw.length>4500)return json({error:'size'},413);
+ const raw=await request.text();if(raw.length>14000)return json({error:'size'},413);
  let b;try{b=JSON.parse(raw)}catch{return json({error:'invalid'},400)}
  if(b?.action==='grant'||b?.action==='remove'){
  if(!admin)return json({error:'forbidden'},403);
@@ -84,7 +84,7 @@ export default {async fetch(request,env){
  await q(b.action==='grant'?'INSERT OR IGNORE INTO cp_agents(uid) VALUES(?)':'DELETE FROM cp_agents WHERE uid=?',target.id).run();
  return json({ok:true});
  }
- if(typeof b?.body!=='string'||!b.body.trim()||b.body.length>1500)return json({error:'invalid'},400);
+ if(typeof b?.body!=='string'||!b.body.trim()||b.body.length>2200)return json({error:'invalid'},400);
  const uid=b.uid||me.id;
  if(uid!==me.id&&(!staff||!await q('SELECT id FROM cp_messages WHERE uid=? LIMIT 1',uid).first()))return json({error:'forbidden'},403);
  await q('INSERT INTO cp_messages(uid,sender,body,at) VALUES(?,?,?,?)',uid,me.id,b.body.trim(),now).run();
@@ -121,7 +121,9 @@ export default {async fetch(request,env){
  if(method==='POST'&&path==='/api/auth/logout'){await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(tokenHash).run();return json({ok:true})}
  if(method==='GET'&&path==='/api/auth/me'){
  const user=await env.DB.prepare('SELECT u.id,u.username,u.email,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(tokenHash,now).first();
- return user?json({user}):json({error:'unauthorized'},401);
+ if(!user)return json({error:'unauthorized'},401);
+ await env.DB.prepare('UPDATE sessions SET expires_at=? WHERE token_hash=? AND expires_at>?').bind(now+604800,tokenHash,now).run();
+ return json({user,expires_in:604800});
  }
  return json({error:'not_found'},404);
  }catch(e){console.error('CraftPlug API failure');return json({error:'service_unavailable'},503)}
