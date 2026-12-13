@@ -35,22 +35,65 @@
 .cp-lab{padding:48px 0}.cp-lab h2{margin:8px 0;font-size:30px}.cp-lab p{color:#aabbd2;font-size:13px}.cp-lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cp-tool{background:linear-gradient(145deg,#142740,#0d1729);border:1px solid #38bdf830;border-radius:16px;padding:20px;min-width:0}.cp-tool h3{margin:8px 0;font-size:21px;direction:ltr;text-align:right}.cp-tool label{display:block;font-size:12px;margin:9px 0;color:#cbd5e1}.cp-tool select,.cp-tool input{display:block;width:100%;padding:9px;border:1px solid #355273;background:#080f1e;color:white;border-radius:8px;font:inherit}.cp-tool pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;background:#080f1e;border-radius:8px;padding:12px;font-size:12px;direction:ltr;text-align:left}.cp-tool output{display:block;white-space:pre-wrap;font-size:12px;color:#cbd5e1;margin-top:12px}.cp-tool .btn{margin-top:8px}.cp-checklist{max-height:180px;overflow:auto}.cp-checklist label{display:flex;gap:8px;align-items:center;direction:ltr;justify-content:flex-start}.cp-checklist input{width:auto}.cp-spotlight{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:18px;border:1px solid #38bdf850;border-radius:16px;background:linear-gradient(120deg,#10213b,#142b49);padding:20px}.cp-spotlight h3{margin:4px 0}.cp-spotlight a{flex-shrink:0}.cp-pixels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cp-pixels i{position:absolute;width:12px;height:12px;background:#38bdf8;opacity:.13;animation:cpDrift 12s linear infinite;transform:rotate(15deg)}@keyframes cpDrift{from{translate:0 40px;rotate:0deg}to{translate:0 -120px;rotate:90deg}}@media(prefers-reduced-motion:reduce){.cp-pixels i{animation:none}.cp-tool{transition:none!important}}@media(max-width:850px){.cp-lab-grid{grid-template-columns:1fr}.cp-spotlight{flex-wrap:wrap}}
 </style></head>
 <body><style>
-#helpDesk{background:#101d31;color:white;border:1px solid #335070;border-radius:20px;padding:24px;width:min(94vw,600px);margin:auto;max-height:92dvh;overflow:auto;font:inherit}
-#helpDesk::backdrop{background:#010916da}
-#helpDesk :is(input,textarea,select,button){font:inherit;background:#203550;color:white;border:1px solid #416185;padding:9px;border-radius:10px;max-width:100%;margin:4px 0}
-#helpDesk :is(textarea,select){width:100%}#helpDesk button{cursor:pointer}#helpDesk .send{background:#38bdf8;color:#071427;font-weight:bold}
-#cpLog{max-height:36dvh;overflow:auto}#cpLog p{padding:10px 14px;border-radius:14px;background:#1a3351;white-space:pre-wrap;overflow-wrap:anywhere;width:fit-content;margin:8px 0;max-width:90%}#cpLog p.reply{margin-right:auto;background:#134056}#cpLog small{display:block;color:#9adfff}
+#helpDesk{margin:auto;inset:0;background:#09121f;color:#e5effb;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;font:inherit;direction:rtl;overflow:auto;--cyan:#51d5ff;--edge:#26374b}
+#helpDesk::backdrop{background:#07101d}
+#helpDesk *{box-sizing:border-box}
+#helpDesk [hidden]{display:none!important}
+#helpDesk :is(button,input,textarea,select){font:inherit;font-size:14px;border:1px solid #30465f;background:#101f32;color:#eaf4ff;padding:10px 13px;border-radius:10px;max-width:100%;min-width:0}
+#helpDesk button{cursor:pointer;transition:background .15s}
+#helpDesk button:hover,#helpDesk button:focus-visible{background:#204362}
+#helpDesk .hdHot{background:var(--cyan);font-weight:850;color:#041725}
+#helpDesk .hdHot:hover{background:#96eaff}
+#helpDesk :is(input,textarea){width:100%;direction:rtl}
+#helpDesk :is(input,textarea)::placeholder{color:#97abc3}
+#helpDesk :is(h2,h3,p){margin:0;line-height:1.75;letter-spacing:normal}
+#helpDesk h2{font-size:clamp(19px,2.4vw,27px)}
+#helpDesk h3{font-size:18px}
+#helpDesk small,#hdNote{color:#a6bdd5;font-size:13px}
+#helpDesk .hdBar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#helpDesk .hdWrap{max-width:1440px;margin:auto;padding:20px 4%;display:flex;flex-direction:column;min-height:100%}
+.hdLogo{width:39px;height:39px;display:grid;place-items:center;background:var(--cyan);color:#082137;clip-path:polygon(20% 0,100% 0,100% 80%,80% 100%,0 100%,0 20%);font:bold 20px monospace}
+#helpDesk .hdPush{margin-inline-start:auto}
+#hdNote{min-height:34px;padding:5px 0}
+#hdStats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+#hdStats button{display:flex;align-items:center;gap:10px;text-align:right;background:#101e31;padding:12px 16px}
+#hdStats button b{font-size:23px;margin-inline-start:auto}
+#helpDesk .hdOn{border-color:var(--cyan)!important;background:#12324a!important}
+.hdDot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
+.hdGrid{display:grid;grid-template-columns:minmax(295px,32%) 1fr;border:1px solid var(--edge);background:#0d1929;border-radius:18px;overflow:hidden;flex:1;min-height:510px}
+#hdAside{padding:16px;border-inline-end:1px solid var(--edge)}
+#hdRows{max-height:58dvh;overflow:auto;margin-top:12px}
+#hdRows button{width:100%;display:block;text-align:right;margin-bottom:8px;overflow-wrap:anywhere}
+#hdRows strong{display:block;margin:6px 0}
+#helpDesk .hdState{font-size:12px;color:var(--c);font-weight:bold}
+#hdMain{min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere}
+#hdMain form{display:grid;gap:10px}
+#hdLog{overflow:auto;max-height:43dvh;min-height:120px;flex:1;display:flex;flex-direction:column;gap:12px;padding:8px}
+#hdLog article{max-width:85%;align-self:flex-start;border-radius:15px 3px 15px 15px;padding:12px 16px;background:#1a304a;line-height:1.9}
+#hdLog article.staff{align-self:flex-end;background:#0d3a43;border-radius:3px 15px 15px}
+#hdLog p{white-space:pre-wrap;font-size:14px}
+#helpDesk .hdEmpty{margin:auto;text-align:center;padding:35px 8px;display:grid;gap:12px;justify-items:center}
+#helpDesk .hdEmpty svg{height:92px;width:110px}
+#helpDesk .hdEmpty h3{font-size:22px}
+#helpDesk .hdWarn{color:#ffc479}
+#helpDesk textarea{resize:vertical;min-height:72px}
+#hdMain .hdForm{max-width:700px;width:100%;margin:auto}
+#hdMain label{display:grid;gap:5px;font-size:14px}
+#hdMain .hdRule{border-bottom:1px solid var(--edge);padding-bottom:12px}
+#hdBack{display:none}
+@media(max-width:780px){#helpDesk .hdWrap{padding:12px}#hdStats{grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}#hdStats button{padding:7px 10px;font-size:12px}#hdStats button b{font-size:17px}.hdGrid{display:block;min-height:350px}#hdAside{border:0}#hdMain{padding:13px}#helpDesk:not(.hdDetail) #hdMain,#helpDesk.hdDetail #hdAside,#helpDesk.hdDetail #hdStats{display:none}#hdBack{display:inline-block}#hdRows{max-height:none}#hdLog{max-height:42dvh}#helpDesk .hdBar{gap:6px}#helpDesk :is(button,select){padding:8px 10px}#helpDesk input,#helpDesk textarea{font-size:16px}}
 </style>
-<dialog id="helpDesk" aria-label="پشتیبانی کرفت پلاگ"><button id="cpExit" style="float:left">بستن ×</button><h2>پشتیبانی کرفت پلاگ</h2>
-<p id="cpState" role="status"></p><div id="cpReady" hidden>
-<details id="cpRoles" hidden><summary>مدیریت پشتیبان‌ها</summary><p id="cpAgents"></p><form id="cpGrant"><input required type="email" placeholder="ایمیل حساب پشتیبان" dir="ltr"><button value="grant">افزودن</button> <button value="remove">حذف دسترسی</button></form></details>
-<select id="cpInbox" hidden aria-label="گفتگوها"></select><div id="cpLog"></div>
-<form id="cpSend"><textarea required maxlength="1500" rows="2" placeholder="پیامت رو اینجا بنویس…"></textarea><button class="send">ارسال پیام</button> <button type="button" id="cpRefresh">تازه‌سازی</button></form></div></dialog>
+<dialog id="helpDesk" aria-label="مرکز پشتیبانی کرفت پلاگ"><div class="hdWrap">
+<div class="hdBar"><span class="hdLogo" aria-hidden="true">CP</span><h2>مرکز پشتیبانی</h2><button class="hdPush" id="hdExit">بازگشت به سایت ×</button></div>
+<div class="hdBar" style="margin-top:14px"><button class="hdHot" id="hdNew">＋ درخواست جدید</button><button id="hdTeam" hidden>مدیریت پشتیبان‌ها</button><button id="hdReload">تازه‌سازی ↻</button><small id="hdRole" class="hdPush"></small></div>
+<div id="hdStats"></div><div id="hdNote" role="status"></div>
+<div class="hdGrid"><div id="hdAside"><input id="hdSearch" type="search" aria-label="جست‌وجو در درخواست‌ها" placeholder="موضوع، نام کاربر یا شماره پیگیری"><div class="hdBar" style="margin-top:9px"><select id="hdKind" aria-label="دسته"></select><select id="hdScope" aria-label="نمایش"><option value="">همه</option><option value="hot">اولویت بالا</option><option value="own">درخواست‌های من</option><option value="assigned">واگذار شده به من</option><option value="free">بدون مسئول</option></select></div><div id="hdRows"></div></div>
+<div id="hdMain"><button id="hdBack" style="align-self:start">→ فهرست درخواست‌ها</button><div id="hdView" style="display:contents"></div></div></div></div></dialog>
 <div class="top"><i class="dot"></i> فروشگاه تخصصی پلاگین‌های سرور ماینکرفت <span>•</span> بازار ایران</div>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><svg class="brandlogo" viewBox="30 -8 100 100" aria-hidden="true"><path d="M77 12H51L35 28V56L51 72H77V57H57L50 50V34L57 27H77Z" fill="#fff"/><path d="M85 12H110L125 27V44L110 58H100V72H85ZM100 27V43H106L111 38V32L106 27Z" fill="#38bdf8" fill-rule="evenodd"/></svg><span>Craft<b>Plug</b></span></a>
 <button class="menubtn" id="menubtn">☰</button>
-<nav class="navlinks" id="navlinks"><a href="#home">خانه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products">پلاگین‌ها</a><a href="#craftlab">ابزارهای سرور</a><a href="#marketplace">مارکت</a><a href="#creator">سازندگان</a><a href="#plus">Plus</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#home">خانه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products">پلاگین‌ها</a><a href="#craftlab">ابزارهای سرور</a><a href="#marketplace">مارکت</a><a href="#creator">سازندگان</a><a href="#plus">Plus</a><a href="#support" data-cphelp>پشتیبانی</a></nav>
 <button class="accountbtn" id="accountOpen" aria-label="ورود و ثبت نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>ورود / ثبت‌نام</span></button><button class="favtop" id="favTop">♡ علاقه‌مندی‌ها</button><button class="cartbtn" id="cartopen">سبد خرید <b id="count">۰</b></button>
 </div></header>
 <aside class="cp-voice" id="cpVoice" aria-label="معرفی صوتی CraftPlug">
@@ -82,7 +125,7 @@
 <section class="section faq" id="faq"><div class="wrap faqgrid"><div><div class="eyebrow dark">NEED TO KNOW</div><h2>سوالات<br><em>متداول</em></h2><p class="note">پاسخ چند سوال مهم درباره خرید و نصب پلاگین‌ها.</p></div><div><details><summary>پلاگین‌ها با چه نسخه‌هایی سازگارند؟ <b>＋</b></summary><p>نسخه‌های سازگار باید در صفحه هر محصول درج شوند. پیش از سفارش، نسخه سرور و پلتفرم مورد استفاده‌ات را بررسی کن.</p></details><details><summary>بعد از ثبت سفارش چطور فایل را دریافت می‌کنم؟ <b>＋</b></summary><p>خرید محصولات ویژه هنوز فعال نیست. پس از راه‌اندازی پرداخت، فایل فقط در اختیار خریدار قرار خواهد گرفت.</p></details><details><summary>اگر در نصب پلاگین مشکل داشتم چه کنم؟ <b>＋</b></summary><p>برای هر محصول راهنمای نصب و راه ارتباط با پشتیبانی درج خواهد شد.</p></details><details><summary>آیا CraftPlug فروشگاه رسمی Minecraft است؟ <b>＋</b></summary><p>خیر. CraftPlug فروشگاهی مستقل است و وابستگی یا تأیید رسمی از طرف Mojang یا Microsoft ندارد.</p></details></div></div></section>
 <section class="cta"><div class="wrap ctain"><div><div class="eyebrow" style="color:#102651">READY TO UPGRADE?</div><h2>سرور بعدی‌ات رو<br>هوشمندانه بساز.</h2></div><a class="btn darkbtn" href="#products">دیدن پلاگین‌ها ←</a></div></section>
 </main>
-<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="#home"><svg class="brandlogo" viewBox="30 -8 100 100" aria-hidden="true"><path d="M77 12H51L35 28V56L51 72H77V57H57L50 50V34L57 27H77Z" fill="#fff"/><path d="M85 12H110L125 27V44L110 58H100V72H85ZM100 27V43H106L111 38V32L106 27Z" fill="#38bdf8" fill-rule="evenodd"/></svg><span>Craft<b>Plug</b></span></a><p>ابزارهای بهتر برای سرورهای بهتر.<br>بازار تخصصی پلاگین‌های ماینکرفت.</p></div><div><strong>دسترسی سریع</strong><a href="#products">پلاگین‌ها</a><a href="#categories">دسته‌بندی‌ها</a><a href="#how">راهنمای خرید</a></div><div><strong>راهنما</strong><a href="#faq">سوالات متداول</a><a href="#faq">قوانین و شرایط</a></div><div><strong>پشتیبانی</strong><a href="#faq">راهنمای خرید و نصب</a><p><a href="#helpDesk" data-cphelp style="display:none">گفتگو با پشتیبانی</a></p></div></div><div class="footbottom"><span>© <span id="year"></span> CraftPlug — تمامی حقوق محفوظ است.</span><span>فروشگاه مستقل؛ بدون وابستگی رسمی به Minecraft / Mojang / Microsoft.</span></div></div></footer>
+<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="#home"><svg class="brandlogo" viewBox="30 -8 100 100" aria-hidden="true"><path d="M77 12H51L35 28V56L51 72H77V57H57L50 50V34L57 27H77Z" fill="#fff"/><path d="M85 12H110L125 27V44L110 58H100V72H85ZM100 27V43H106L111 38V32L106 27Z" fill="#38bdf8" fill-rule="evenodd"/></svg><span>Craft<b>Plug</b></span></a><p>ابزارهای بهتر برای سرورهای بهتر.<br>بازار تخصصی پلاگین‌های ماینکرفت.</p></div><div><strong>دسترسی سریع</strong><a href="#products">پلاگین‌ها</a><a href="#categories">دسته‌بندی‌ها</a><a href="#how">راهنمای خرید</a></div><div><strong>راهنما</strong><a href="#faq">سوالات متداول</a><a href="#faq">قوانین و شرایط</a></div><div><strong>پشتیبانی</strong><a href="#faq">راهنمای خرید و نصب</a><p><a href="#support" data-cphelp style="display:none">گفتگو با پشتیبانی</a></p></div></div><div class="footbottom"><span>© <span id="year"></span> CraftPlug — تمامی حقوق محفوظ است.</span><span>فروشگاه مستقل؛ بدون وابستگی رسمی به Minecraft / Mojang / Microsoft.</span></div></div></footer>
 <div class="drawerbg" id="drawerbg"></div><aside class="drawer" id="drawer"><div class="drawerhead"><h3>سبد خرید</h3><button id="close">×</button></div><div class="items" id="items"><div class="cartempty">سبد خرید خالی است.</div></div><div class="drawerfoot"><div class="total"><span>جمع سفارش</span><b id="total">۰ تومان</b></div><button class="btn primary full" id="checkout" disabled>پرداخت آنلاین (به‌زودی)</button><p class="note">درگاه بانکی آنلاین در انتظار اتصال است؛ هیچ مبلغی دریافت نمی‌شود.</p></div></aside>
 <div class="modalbg" id="modal"><div class="modal"><h3>ثبت سفارش هنوز فعال نشده</h3><p>درگاه بانکی آنلاین هنوز متصل نشده است. در حال حاضر هیچ پرداخت یا سفارشی ارسال نمی‌شود.</p><button class="btn primary" id="ok">متوجه شدم</button></div></div>
 <dialog class="download-dialog" id="downloadDialog"><button class="close-download" id="downloadClose" aria-label="بستن">×</button><h3 id="downloadTitle"></h3><p id="downloadStatus" role="status"></p><div id="downloadOptions" hidden><label for="downloadPlatform">نوع سرور</label><select id="downloadPlatform"></select><label for="gameVersion">نسخه ماینکرفت</label><select id="gameVersion"></select><label for="pluginVersion">نسخه پلاگین</label><select id="pluginVersion"></select><p id="downloadInfo"></p><a id="downloadLink" class="btn primary" target="_blank" rel="noopener noreferrer">دانلود فایل JAR ↓</a></div><div id="downloadAlternatives" class="actions"></div><p><a id="officialDownload" class="btn outline" target="_blank" rel="noopener noreferrer">صفحه رسمی دانلود ↗</a></p><p>فایل از منبع انتشار اصلی دریافت می‌شود. قبل از نصب، نسخه و پیش‌نیازهای پلاگین را بررسی کنید.</p></dialog><dialog id="accountDialog" class="download-dialog account-dialog"><button class="close-download" id="accountClose" aria-label="بستن">×</button><div class="account-heading"><div class="account-symbol">CP</div><h2 id="accountTitle">ورود به CraftPlug</h2><p>حساب کاربری آزمایشی</p></div><div class="account-tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ثبت‌نام</button></div><form id="accountForm"><label id="nameLabel" hidden>نام کاربری<input id="accountName" maxlength="40" autocomplete="username" placeholder="نام کاربری"></label><label>ایمیل<input type="email" id="accountEmail" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label><label id="passwordLabel">رمز عبور<input type="password" id="accountPassword" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="رمز عبور"></label><div id="newFields" hidden><label>رمز جدید<input id="newPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="حداقل ۱۲ کاراکتر"></label><label>تکرار رمز جدید<input id="againPass" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label></div><button type="button" class="reset-link" id="changeTab">تغییر رمز عبور</button><button type="button" class="reset-link" id="resetTab">راهنمای بازیابی رمز</button><button type="submit" class="btn primary full" id="accountSubmit">ورود به حساب</button></form><div id="accountProfile" hidden><button type="button" class="btn primary" data-cphelp style="display:none">پشتیبانی</button><p id="profileName"></p><p id="profileEmail"></p><button class="btn outline full" id="accountLogout">خروج از حساب</button></div><p class="account-notice" id="accountNotice" role="status">حساب آنلاین؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست.</p></dialog><dialog class="download-dialog detail-dialog" id="detailDialog"><button class="close-download" id="detailClose" aria-label="بستن">×</button><h3 id="detailTitle"></h3><div class="detail-cover" id="detailCover"></div><p id="detailDesc"></p><h4>نصب و پیش‌نیازها</h4><p class="detail-text" id="detailInstall"></p><h4>دستورات و رفع مشکل</h4><p class="detail-text" id="detailHelp"></p><div class="actions" id="detailActions"></div></dialog><div class="toast2" id="toast2" role="status" hidden></div><nav class="mobilebar" aria-label="منوی موبایل"><a href="#home"><b>⌂</b>خانه</a><a href="#products"><b>⌕</b>پلاگین‌ها</a><button id="mobileFav"><b>♡</b>علاقه‌مندی</button><button id="mobileCart"><b>▣</b>سبد خرید</button><button id="mobileAccount"><b>◎</b>حساب</button></nav><dialog class="download-dialog" id="cpCompareDialog"><button class="close-download" id="cpCompareClose" aria-label="بستن">×</button><h3>مقایسه پلاگین‌ها</h3><div class="cp-table" id="cpCompareTable"></div></dialog><script>
@@ -102,35 +145,94 @@ $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-download
 
 const accountDialog=$('accountDialog'),demoNotice='حساب آنلاین CraftPlug؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست. برای آزمایش از رمز اختصاصی استفاده کنید.';
 function setupDesk(){
- fetch('https://super-mouse-3628.sonic222390.workers.dev/api/health',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.supportReady&&d.authConfigured&&d.authSchemaReady)document.querySelectorAll('[data-cphelp]').forEach(a=>a.style.removeProperty('display'))}).catch(()=>{});
- const el=id=>document.getElementById(id),desk=el('helpDesk'),box=el('cpInbox'),state=el('cpState'),log=el('cpLog'),msg=el('cpSend').querySelector('textarea'),email=el('cpGrant').querySelector('input');
- let serial=0,timer;
- function clear(){serial++;clearTimeout(timer);log.replaceChildren();box.replaceChildren();msg.value=email.value=state.textContent=el('cpAgents').textContent='';el('cpReady').hidden=true}
- desk.onclose=clear;
- el('cpExit').onclick=()=>desk.close();
- async function run(body){
- const id=++serial,token=accountToken,uid=box.value;clearTimeout(timer);
- if(!currentUser()){desk.close();return}
- el('cpReady').inert=true;state.textContent='در حال ارتباط…';
- try{
- if(body){await accountRequest('support',body,token);if(id!==serial)return;if(body.body)msg.value='';else email.value=''}
- const data=await accountRequest('support?uid='+encodeURIComponent(uid),undefined,token);
- if(id!==serial||!desk.open||token!==accountToken)return;
- el('cpReady').hidden=false;el('cpRoles').hidden=!data.admin;el('cpAgents').textContent=data.agents.map(a=>a.email).join('، ');
- box.hidden=!data.staff;box.replaceChildren(new Option('پیام‌های من',''));
- for(const t of data.threads)if(t.uid!==currentUser().id)box.add(new Option((t.waiting?'● منتظر پاسخ · ':'')+t.username+' · '+t.uid.slice(0,8),t.uid));
- box.value=uid;
- log.replaceChildren();
- for(const m of data.messages){const p=document.createElement('p'),s=document.createElement('small');if(!m.customer)p.className='reply';s.textContent=(m.customer?m.username:'پشتیبانی · '+m.username)+'  '+new Date(m.at*1000).toLocaleString('fa-IR');p.append(s,document.createTextNode(m.body));log.append(p)}
- log.scrollTop=log.scrollHeight;state.textContent=body?'انجام شد.':data.messages.length?'آخرین پیام‌ها':'جواب پشتیبان رو همین‌جا می‌بینی.';
- }catch(e){if(id===serial){state.textContent=e.message;el('cpReady').hidden=true}}
- finally{if(id===serial){el('cpReady').inert=false;timer=setTimeout(()=>desk.close(),Math.max(0,accountExpiry-Date.now()))}}
+ const el=id=>document.getElementById(id),desk=el('helpDesk'),view=el('hdView'),note=el('hdNote'),search=el('hdSearch'),scope=el('hdScope'),category=el('hdKind');
+ const kinds=['عمومی','نصب و تنظیمات','حساب کاربری','سفارش','استودیو','گزارش خطا'];
+ const titles={all:'کل درخواست‌ها',open:'منتظر پشتیبان',working:'در حال بررسی',answered:'پاسخ داده شده',closed:'بسته شده'},colors={all:'#5edaff',open:'#ffc174',working:'#b2a1ff',answered:'#67e7bf',closed:'#aabfd7'};
+ const h=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false}),date=n=>new Date(n*1000).toLocaleString('fa-IR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),norm=s=>s.toLowerCase().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace('#','').trim();
+ const opts=kinds.map(k=>'<option>'+k+'</option>').join('');
+ category.innerHTML='<option value="">همه دسته‌ها</option>'+opts;
+ let data={rows:[]},id=0,mode='list',filter='all',seq=0,timer,busy=false,pending=false,owner='',drafts={},creation=null;
+ const row=()=>data.rows.find(r=>r.id===id);
+ const status=t=>'<span class="hdState" style="--c:'+colors[t.state]+'">'+titles[t.state]+'</span>';
+ function list(){
+ const rows=data.rows;
+ el('hdStats').innerHTML=['all','open','answered','closed'].map(k=>'<button data-filter="'+k+'" class="'+(filter===k?'hdOn':'')+'"><i class="hdDot" style="--c:'+colors[k]+'"></i>'+(k==='open'?'در انتظار و بررسی':titles[k])+'<b>'+num(rows.filter(r=>k==='all'||(k==='open'?['open','working'].includes(r.state):r.state===k)).length)+'</b></button>').join('');
+ let shown=rows.filter(r=>(filter==='all'||r.state===filter||filter==='open'&&r.state==='working')&&(!category.value||r.kind===category.value)&&(!scope.value||({own:r.mine,assigned:r.assigned,free:!r.agent,hot:r.priority})[scope.value])&&norm(r.subject+' '+r.username+' '+r.id).includes(norm(search.value)));
+ el('hdRows').innerHTML=shown.map(r=>'<button data-ticket="'+r.id+'" class="'+(id===r.id?'hdOn':'')+'"><div class="hdBar"><small>#'+num(r.id)+'</small>'+status(r)+(r.priority?' <span class="hdWarn">فوری</span>':'')+'</div><strong>'+h(r.subject)+'</strong><div class="hdBar"><small>'+h(data.staff?r.username:r.kind)+'</small><small class="hdPush">'+date(r.updated)+'</small></div></button>').join('')||'<p style="padding:18px 0">'+(rows.length?'درخواستی با این مشخصات پیدا نشد.':'هنوز درخواستی ثبت نشده.')+'</p>';
  }
- box.onchange=()=>{msg.value='';run()};
- el('cpRefresh').onclick=()=>run();
- el('cpSend').onsubmit=e=>{e.preventDefault();if(msg.value.trim())run({body:msg.value,uid:box.value})};
- el('cpGrant').onsubmit=e=>{e.preventDefault();run({action:e.submitter.value,email:email.value})};
- document.querySelectorAll('[data-cphelp]').forEach(a=>a.onclick=e=>{e.preventDefault();if(!currentUser()){el('accountOpen').click();el('accountNotice').textContent='بعد از ورود، پشتیبانی رو از حساب خودت باز کن.';return}accountDialog.close();clear();desk.showModal();run()});
+ function save(){
+ if(el('hdReply'))drafts[id]=el('hdReply').value;
+ if(el('hdCreate'))creation=Object.fromEntries(new FormData(el('hdCreate')));
+ }
+ function render(){
+ list();el('hdTeam').hidden=!data.admin;el('hdRole').textContent=data.admin?'مدیر سایت':data.staff?'پنل پشتیبان':'درخواست‌های من';
+ for(const o of scope.options)o.hidden=!data.staff&&['assigned','free','own'].includes(o.value);
+ const t=row();
+ if(mode==='new'){
+ view.innerHTML='<form class="hdForm" id="hdCreate"><h3>ثبت درخواست جدید</h3><label>موضوع<input required maxlength="100" name="subject" placeholder="مثلاً خطا هنگام نصب پلاگین"></label><div class="hdBar"><label>دسته<select name="kind">'+opts+'</select></label><label>اولویت<select name="priority"><option value="0">عادی</option><option value="1">فوری</option></select></label></div><label>شرح درخواست<textarea name="body" maxlength="2200" rows="6" required placeholder="نسخه سرور، نام پلاگین و متن خطا رو بنویس."></textarea></label><small>رمز، کد ورود و اطلاعات خصوصی سرور رو نفرست.</small><button class="hdHot">ثبت و دریافت شماره پیگیری</button></form>';
+ if(creation)for(const [k,v] of Object.entries(creation))el('hdCreate').elements.namedItem(k).value=v;return
+ }
+ if(mode==='team'&&data.admin){
+ view.innerHTML='<form id="hdGrant" class="hdForm"><h3>مدیریت پشتیبان‌ها</h3><p>پشتیبان به همهٔ درخواست‌ها و پیام‌های کاربران دسترسی داره. فقط حسابی رو اضافه کن که هویتش رو تأیید کردی.</p><input type="email" required name="email" aria-label="ایمیل حساب" placeholder="ایمیل حساب ثبت‌شده"><button class="hdHot">افزودن پشتیبان</button>'+data.agents.map((a,i)=>'<div class="hdBar"><bdi>'+h(a.email)+'</bdi><button class="hdPush" type="button" data-remove="'+i+'">حذف دسترسی</button></div>').join('')+'</form>';return
+ }
+ if(!t){view.innerHTML='<div class="hdEmpty"><svg viewBox="0 0 110 92" fill="none" aria-hidden="true"><path d="M37 29h63v44H86v13L67 73H37Z" fill="#163a55" stroke="#487493" stroke-width="3"/><path d="M8 8h70v48H42L23 70V56H8Z" fill="#0b2338" stroke="#51d5ff" stroke-width="4"/><path stroke="#51d5ff" stroke-width="6" stroke-dasharray="7 7" d="M26 32H65"/></svg><h3>'+(data.rows.length?'یک درخواست رو انتخاب کن':'چطور می‌تونیم کمک کنیم؟')+'</h3><small>پیام‌ها و پاسخ‌های هر درخواست رو با شماره پیگیریش اینجا می‌بینی.</small><button class="hdHot" data-new>ثبت درخواست</button></div>';return}
+ const closed=t.state==='closed',staff=data.staff&&!t.mine;
+ view.innerHTML='<div class="hdRule"><div class="hdBar"><small>#'+num(id)+' · '+h(t.kind)+'</small>'+status(t)+(t.priority?' <span class="hdWarn">فوری</span>':'')+'</div><h3>'+h(t.subject)+'</h3><small>'+h(t.username)+' · پشتیبان: '+h(t.handler||'تعیین نشده')+'</small></div><div class="hdBar">'+(data.staff&&!closed?'<select id="hdAssign" aria-label="انتخاب پشتیبان"><option value="">بدون مسئول</option>'+data.team.map(a=>'<option value="'+h(a.id)+'" '+(a.id===t.agent?'selected':'')+'>'+h(a.username)+' · '+h(a.id.slice(0,6))+'</option>').join('')+'</select><button data-state="working">در حال بررسی</button>':'')+'<button class="hdPush" data-state="'+(closed?'open':'closed')+'">'+(closed?'بازگشایی':'بستن درخواست')+'</button></div><div id="hdLog">'+data.messages.map(m=>'<article class="'+(m.staff?'staff':'')+'"><small>'+h(m.username)+(m.staff?' · پشتیبان':'')+' · '+date(m.at)+'</small><p dir="auto">'+h(m.body)+'</p></article>').join('')+'</div>'+(closed?'<div class="hdBar">'+(t.rating?'امتیاز '+num(t.rating)+' از ۵':t.mine?'امتیاز به پشتیبانی':'درخواست بسته شده')+(t.mine?[1,2,3,4,5].map(i=>'<button data-rating="'+i+'" class="'+(i===t.rating?'hdOn':'')+'">'+num(i)+' ★</button>').join(''):'')+'</div>':'<form id="hdAnswer">'+(staff?'<div class="hdBar"><small>پاسخ آماده</small><button type="button" data-quick="0">دریافت شد</button><button type="button" data-quick="1">اطلاعات بیشتر</button></div>':'')+'<textarea id="hdReply" maxlength="2200" required aria-label="پاسخ" placeholder="پاسخت رو بنویس…"></textarea><button class="hdHot">ارسال پاسخ</button></form>');
+ if(el('hdReply'))el('hdReply').value=drafts[id]||'';
+ const log=el('hdLog');log.scrollTop=log.scrollHeight
+ }
+ function reset(){scope.value=category.value=search.value='';filter='all'}
+ function change(next,n=0){if(busy)return;save();seq++;mode=next;id=n;desk.classList.toggle('hdDetail',next!=='list');note.textContent='';if(id){view.textContent='در حال دریافت…';loadDesk()}else render()}
+ async function loadDesk(action,quiet=false){
+ if(!desk.open||busy)return;
+ if(!currentUser()||currentUser().id!==owner){desk.close();return}
+ if(quiet&&(busy||document.hidden||mode==='new'||mode==='team'||desk.contains(document.activeElement)&&['TEXTAREA','INPUT','SELECT'].includes(document.activeElement.tagName)))return;
+ const mark=++seq,tok=accountToken;let ok=false;
+ if(action){busy=true;desk.querySelector('.hdGrid').inert=true;note.textContent='در حال ثبت…'}
+ try{
+ if(action){const roles=['grant','remove'].includes(action.action);const res=await accountRequest(roles?'support':'tickets',action,tok);if(mark!==seq)return;ok=true;
+ if(action.action==='create'){creation=null;id=res.id;mode='thread';desk.classList.add('hdDetail');reset()}
+ if(action.action==='reply')delete drafts[id];
+ note.textContent=action.action==='create'?'ثبت شد. شماره پیگیری '+num(id):'تغییرات ثبت شد.';view.replaceChildren()}
+ const fresh=await accountRequest('tickets?id='+id,undefined,tok);
+ if(mark!==seq||!desk.open||tok!==accountToken)return;
+ if(quiet&&JSON.stringify(fresh)===JSON.stringify(data))return;
+ if(quiet&&['TEXTAREA','INPUT','SELECT'].includes(document.activeElement?.tagName))return;
+ if(!action)save();data=fresh;render();
+ if(quiet)note.textContent='صندوق به‌روز شد.';
+ }catch(e){if(mark!==seq)return;if(e.status===401||e.status===403){desk.close();return}
+ note.textContent=ok?'ثبت شد. برای دیدن نتیجه تازه‌سازی کن.':e.status===429?'لطفاً کمی بعد دوباره تلاش کن.':'ارتباط برقرار نشد. دوباره تازه‌سازی کن.';if(el('hdAssign')&&row())el('hdAssign').value=row().agent||''}
+ finally{if(mark===seq){busy=false;desk.querySelector('.hdGrid').inert=false}}
+ }
+ desk.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ desk.onclose=()=>{seq++;clearInterval(timer);view.replaceChildren();el('hdRows').replaceChildren();data={rows:[]};creation=null;drafts={};busy=false;desk.querySelector('.hdGrid').inert=false;if(location.hash==='#support')history.replaceState(null,'',location.pathname+location.search)};
+ desk.onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const x=b.dataset;
+ if(b.id==='hdExit')desk.close();else if(b.id==='hdBack')change('list');else if(b.id==='hdNew'||'new'in x)change('new');else if(b.id==='hdTeam')change('team');else if(b.id==='hdReload'){save();note.textContent='';loadDesk()}
+ else if(x.filter){filter=x.filter;list()}else if(x.ticket)change('thread',+x.ticket);
+ else if(x.state){save();loadDesk({action:'state',state:x.state,id})}
+ else if(x.rating)loadDesk({action:'rate',rating:+x.rating,id});
+ else if(x.quick)el('hdReply').value=['سلام، درخواستت رو دریافت کردیم و داریم بررسی می‌کنیم.','لطفاً نسخهٔ سرور، نام پلاگین و متن خطا رو بدون اطلاعات خصوصی بفرست.'][+x.quick];
+ else if(x.remove&&confirm('دسترسی این پشتیبان حذف بشه؟'))loadDesk({action:'remove',email:data.agents[+x.remove].email})
+ };
+ search.oninput=category.onchange=scope.onchange=list;
+ desk.onchange=e=>{if(e.target.id==='hdAssign'){save();loadDesk({action:'assign',agent:e.target.value||null,id})}};
+ desk.onsubmit=e=>{e.preventDefault();if(busy)return;const f=e.target,v=Object.fromEntries(new FormData(f));
+ if(f.id==='hdGrant'){if(confirm('دسترسی همهٔ تیکت‌ها برای '+v.email+' فعال بشه؟'))loadDesk({action:'grant',email:v.email});return}
+ const create=f.id==='hdCreate',body=(create?v.body:el('hdReply').value).trim();
+ if(!body||(create&&!v.subject.trim())){note.textContent='متن و موضوع رو کامل کن.';return}
+ const payload=create?{...v,priority:+v.priority,body,action:'create'}:{action:'reply',id,body};
+ if(f.dataset.signature!==JSON.stringify(payload)){f.dataset.signature=JSON.stringify(payload);f.dataset.nonce=crypto.randomUUID()}
+ loadDesk({...payload,nonce:f.dataset.nonce})
+ };
+ function openDesk(){
+ if(desk.open)return;
+ if(!currentUser()){pending=true;el('accountOpen').click();el('accountNotice').textContent='برای دیدن درخواست‌ها وارد حساب شو.';return}
+ pending=false;owner=currentUser().id;accountDialog.close();reset();mode='list';id=0;desk.classList.remove('hdDetail');el('hdTeam').hidden=true;el('hdRole').textContent='';el('hdStats').replaceChildren();note.textContent='';view.textContent='در حال دریافت درخواست‌ها…';desk.showModal();history.replaceState(null,'','#support');loadDesk();timer=setInterval(()=>loadDesk(null,true),30000)
+ }
+ document.querySelectorAll('[data-cphelp]').forEach(a=>{a.style.removeProperty('display');a.onclick=e=>{e.preventDefault();openDesk()}});
+ window.addEventListener('hashchange',()=>{if(location.hash==='#support')openDesk();else if(desk.open)desk.close()});
+ window.addEventListener('cpSigned',()=>{if(pending||location.hash==='#support')openDesk()});
+ if(location.hash==='#support')setTimeout(()=>{if(!desk.open&&!accountDialog.open)openDesk()},1600);
 }
 let accountState='login',accountUser=null,accountToken=null,accountBusy=false,accountExpiry=0;
 function currentUser(){if(Date.now()>=accountExpiry){accountUser=null;accountToken=null}return accountUser}
@@ -140,7 +242,7 @@ async function refreshLogin(token){
  if(!token||accountBusy)return;
  try{const r=await accountRequest('me',undefined,token);
  if(accountBusy||!r.user||accountToken!==token)return;
- accountUser=r.user;accountExpiry=Date.now()+Math.min(r.expires_in||3600,604800)*1000;syncAccount();
+ accountUser=r.user;accountExpiry=Date.now()+Math.min(r.expires_in||3600,604800)*1000;syncAccount();window.dispatchEvent(new Event('cpSigned'));
  if(accountDialog.open&&accountState==='login'&&!$('accountEmail').value)accountMode('profile')
  }catch(e){if(!accountBusy&&accountToken===token&&e.status===401){accountToken=accountUser=null;accountExpiry=0;syncAccount();$('helpDesk').close();if(accountDialog.open)accountMode('login')}}
 }
@@ -151,7 +253,7 @@ $('changeTab').onclick=()=>{if(!accountBusy)accountMode('change')};
 function accountMode(mode){const changing=mode==='change';clearNewFields();$('changeTab').hidden=mode!=='login';$('newFields').hidden=!changing;for(const id of ['newPass','againPass'])$(id).required=changing;accountState=mode;const u=currentUser(),profile=mode==='profile'&&!!u;$('accountForm').hidden=profile;$('accountProfile').hidden=!profile;document.querySelector('.account-tabs').hidden=profile;$('accountTitle').textContent=profile?'حساب کاربری':mode==='signup'?'ساخت حساب کاربری':'ورود به CraftPlug';$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('nameLabel').hidden=mode!=='signup';$('accountName').required=mode==='signup';$('passwordLabel').hidden=false;$('resetTab').hidden=mode!=='login';$('accountSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود به حساب';$('accountPassword').autocomplete=mode==='signup'?'new-password':'current-password';$('accountPassword').value='';$('accountNotice').textContent=demoNotice;if(changing){$('accountTitle').textContent='تغییر رمز عبور';$('accountSubmit').textContent='ذخیره رمز جدید';$('accountNotice').textContent='رمز فعلی را در کادر اول رمز وارد کن. پس از تغییر، همه دستگاه‌ها از حساب خارج می‌شوند.'}$('passwordLabel').firstChild.textContent=changing?'رمز فعلی':'رمز عبور';if(profile){$('profileName').textContent=u.username;$('profileEmail').textContent=u.email}}
 async function accountRequest(path,body,token){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const headers={};if(body!==undefined)headers['Content-Type']='application/json';if(token)headers.Authorization='Bearer '+token;const response=await fetch('https://super-mouse-3628.sonic222390.workers.dev/api/auth/'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store'});const result=await response.json();if(!response.ok){const errors={unknown:'حساب کاربری پیدا نشد.',limit:'کمی بعد دوباره امتحان کن.',invalid_input:'اطلاعات نامعتبر است؛ رمز حداقل ۱۲ کاراکتر باشد.',invalid_credentials:'ایمیل یا رمز عبور اشتباه است.',too_many_attempts:'تلاش‌های زیاد؛ یک دقیقه بعد دوباره امتحان کنید.',unauthorized:'نشست منقضی شده است.'};throw Object.assign(Error(errors[result.error]||'سرویس حساب در دسترس نیست.'),{status:response.status})}return result}finally{clearTimeout(timer)}}
 $('accountOpen').onclick=()=>{syncAccount();accountMode(currentUser()?'profile':'login');accountDialog.showModal()};$('accountClose').onclick=()=>{if(!accountBusy)accountDialog.close()};accountDialog.addEventListener('cancel',e=>{if(accountBusy)e.preventDefault()});accountDialog.addEventListener('close',()=>{$('accountPassword').value=''});$('loginTab').onclick=()=>{if(!accountBusy)accountMode('login')};$('signupTab').onclick=()=>{if(!accountBusy)accountMode('signup')};$('resetTab').onclick=()=>{$('accountNotice').textContent='بازیابی رمز از طریق ایمیل هنوز فعال نیست.'};$('accountLogout').onclick=async()=>{if(accountBusy)return;accountBusy=true;try{if(accountToken)await accountRequest('logout',{},accountToken);accountToken=null;accountUser=null;accountExpiry=0;syncAccount();accountMode('login')}catch(e){$('accountNotice').textContent='خروج از سرور ناموفق بود؛ دوباره تلاش کنید.'}finally{accountBusy=false}};
-$('accountForm').onsubmit=async e=>{e.preventDefault();if(accountBusy)return;accountBusy=true;const mode=accountState,email=$('accountEmail').value.trim().toLowerCase(),username=$('accountName').value.trim(),password=$('accountPassword').value;const btn=$('accountSubmit');btn.disabled=true;try{if(mode==='change'){const newPassword=$('newPass').value;if(newPassword!==$('againPass').value)throw Error('تکرار رمز با رمز جدید یکی نیست.');if(newPassword===password)throw Error('رمز جدید باید با رمز فعلی فرق داشته باشد.');await accountRequest('change-password',{email,password,newPassword});accountToken=accountUser=null;accountExpiry=0;syncAccount();accountMode('login');$('accountNotice').textContent='رمز تغییر کرد. با رمز جدید وارد شو.'}else if(mode==='signup'){await accountRequest('register',{username,email,password});accountMode('login');$('accountNotice').textContent='درخواست ثبت‌نام ارسال شد. اکنون با ایمیل و رمز خود وارد شوید.'}else{const result=await accountRequest('login',{email,password});if(!result.user||typeof result.user.username!=='string'||!(/^[a-f0-9]{64}$/).test(result.token)||!Number.isFinite(result.expires_in))throw Error('پاسخ ورود نامعتبر است.');accountToken=result.token;accountUser=result.user;accountExpiry=Date.now()+Math.min(result.expires_in,604800)*1000;syncAccount();accountMode('profile');$('accountNotice').textContent='وارد شدی. با رفرش همین تب وارد می‌مانی.'}}catch(err){$('accountNotice').textContent=err.message==='Failed to fetch'||err.name==='AbortError'?'اتصال به سرور برقرار نشد.':err.message||'خطا در اتصال.'}finally{accountBusy=false;btn.disabled=false;clearNewFields();$('accountPassword').value=''}};setupDesk();
+$('accountForm').onsubmit=async e=>{e.preventDefault();if(accountBusy)return;accountBusy=true;const mode=accountState,email=$('accountEmail').value.trim().toLowerCase(),username=$('accountName').value.trim(),password=$('accountPassword').value;const btn=$('accountSubmit');btn.disabled=true;try{if(mode==='change'){const newPassword=$('newPass').value;if(newPassword!==$('againPass').value)throw Error('تکرار رمز با رمز جدید یکی نیست.');if(newPassword===password)throw Error('رمز جدید باید با رمز فعلی فرق داشته باشد.');await accountRequest('change-password',{email,password,newPassword});accountToken=accountUser=null;accountExpiry=0;syncAccount();accountMode('login');$('accountNotice').textContent='رمز تغییر کرد. با رمز جدید وارد شو.'}else if(mode==='signup'){await accountRequest('register',{username,email,password});accountMode('login');$('accountNotice').textContent='درخواست ثبت‌نام ارسال شد. اکنون با ایمیل و رمز خود وارد شوید.'}else{const result=await accountRequest('login',{email,password});if(!result.user||typeof result.user.username!=='string'||!(/^[a-f0-9]{64}$/).test(result.token)||!Number.isFinite(result.expires_in))throw Error('پاسخ ورود نامعتبر است.');accountToken=result.token;accountUser=result.user;accountExpiry=Date.now()+Math.min(result.expires_in,604800)*1000;syncAccount();accountMode('profile');$('accountNotice').textContent='وارد شدی. با رفرش همین تب وارد می‌مانی.';window.dispatchEvent(new Event('cpSigned'))}}catch(err){$('accountNotice').textContent=err.message==='Failed to fetch'||err.name==='AbortError'?'اتصال به سرور برقرار نشد.':err.message||'خطا در اتصال.'}finally{accountBusy=false;btn.disabled=false;clearNewFields();$('accountPassword').value=''}};setupDesk();
 try{const saved=sessionStorage.getItem(sessionKey);if(/^[a-f0-9]{64}$/.test(saved)){accountToken=saved;accountExpiry=Date.now()+20000;refreshLogin(saved)}else syncAccount()}catch{syncAccount()}
 let lastTouch=0;function touchLogin(){if(accountToken&&!accountBusy&&Date.now()-lastTouch>900000){lastTouch=Date.now();refreshLogin(accountToken)}}
 for(const ev of ['pointerdown','keydown','focus'])window.addEventListener(ev,touchLogin);
@@ -257,7 +359,7 @@ $('cpCreatorForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTar
  if(!currentUser()){status.textContent='بعد از ورود دوباره ارسال رو بزن. اطلاعات فرم حفظ می‌شه.';$('accountOpen').click();return}
  const body=['درخواست بررسی محصول | استودیوی سازندگان','نام محصول: '+d.title,'سازنده: '+d.creator,'دسته: '+d.kind,'قیمت پیشنهادی: '+d.price+' تومان','نسخه: '+(d.version||'—'),'نام فایل: '+(d.filename||'—'),'حق انتشار توسط سازنده تأیید شد.','توضیحات:',d.description].join('\n');
  if(form.inert)return;form.inert=true;status.textContent='در حال ارسال…';
- try{const res=await accountRequest('support',{body},accountToken);if(!res.ok)throw Error();form.reset();status.textContent='برای پشتیبانی ارسال شد. پاسخ رو در حساب کاربری ← پشتیبانی ببین.'}
+ try{const res=await accountRequest('tickets',{action:'create',kind:'استودیو',subject:'بررسی محصول | '+d.title,body,nonce:crypto.randomUUID()},accountToken);if(!res.ok)throw Error();form.reset();status.textContent='شماره پیگیری '+fa(res.id)+' • برای پشتیبانی ارسال شد. پاسخ رو در حساب کاربری ← پشتیبانی ببین.'}
  catch(err){if(err.status===401){accountToken=accountUser=null;accountExpiry=0;syncAccount();status.textContent='دوباره وارد شو و درخواست رو بفرست.'}else status.textContent=err.status===429?'کمی بعد دوباره تلاش کن.':'ارسال تأیید نشد. قبل از تلاش دوباره، پیام‌های پشتیبانی رو بررسی کن.'}
  finally{form.inert=false}return
 }const next=[d,...cpDrafts];if(!cpWriteLocal(cpDraftKey,next)){$('cpDraftStatus').textContent='ذخیره محلی ناموفق بود.';return}cpDrafts=next;e.currentTarget.reset();cpDraftDraw();$('cpDraftStatus').textContent='پیش‌نویس ذخیره شد؛ برای مدیر ارسال نشده است.'};
