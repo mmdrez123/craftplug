@@ -93,7 +93,7 @@
 <header><div class="wrap nav">
 <a class="brand" href="#home"><svg class="brandlogo" viewBox="30 -8 100 100" aria-hidden="true"><path d="M77 12H51L35 28V56L51 72H77V57H57L50 50V34L57 27H77Z" fill="#fff"/><path d="M85 12H110L125 27V44L110 58H100V72H85ZM100 27V43H106L111 38V32L106 27Z" fill="#38bdf8" fill-rule="evenodd"/></svg><span>Craft<b>Plug</b></span></a>
 <button class="menubtn" id="menubtn">☰</button>
-<nav class="navlinks" id="navlinks"><a href="#home">خانه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products">پلاگین‌ها</a><a href="#craftlab">ابزارهای سرور</a><a href="#marketplace">مارکت</a><a href="#creator">سازندگان</a><a href="#plus">گردونه و پنل</a><a href="#support" data-cphelp>پشتیبانی</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#home">خانه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products">پلاگین‌ها</a><a href="#craftlab">ابزارهای سرور</a><a href="#marketplace">مارکت</a><a href="#creator">سازندگان</a><a href="dashboard.html">پنل کاربری</a><a href="#support" data-cphelp>پشتیبانی</a></nav>
 <button class="accountbtn" id="accountOpen" aria-label="ورود و ثبت نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>ورود / ثبت‌نام</span></button><button class="favtop" id="favTop">♡ علاقه‌مندی‌ها</button><button class="cartbtn" id="cartopen">سبد خرید <b id="count">۰</b></button>
 </div></header>
 <aside class="cp-voice" id="cpVoice" aria-label="معرفی صوتی CraftPlug">
@@ -120,41 +120,7 @@
 <div class="catalogmeta"><span id="resultCount"></span><label>مرتب‌سازی: <select id="sortProducts"><option value="default">پیش‌فرض</option><option value="name">نام پلاگین</option><option value="paid">محصولات اختصاصی</option></select></label></div><div class="cp-compare" id="cpCompareBar"><span id="cpCompareCount">مقایسه: ۰ از ۳</span><button id="cpCompareOpen" type="button" disabled>مقایسه پلاگین‌ها</button><button id="cpCompareClear" type="button">پاک کردن</button></div><div class="cards" id="cards"></div><div class="empty hidden" id="empty">محصولی با این مشخصات پیدا نشد.</div><p class="disclaimer">ⓘ قیمت محصولات ویژه به تومان است. خرید پس از فعال‌سازی درگاه بانکی امکان‌پذیر خواهد بود. دانلود رایگان از منبع اصلی انتشار انجام می‌شود.</p></div></section>
 <section class="feature"><div class="wrap featuregrid"><div><div class="eyebrow">WHY CRAFTPLUG</div><h2>کمتر جست‌وجو کن.<br><em>بهتر انتخاب کن.</em></h2><p>هر پلاگین باید روشن و دقیق توضیح بدهد چه کاری انجام می‌دهد، با چه نسخه‌ای سازگار است و برای چه نوع سروری مناسب است.</p></div><div class="benefits"><article><b>01</b><div><strong>مشخصات قابل بررسی</strong><p>نسخه‌های سازگار، امکانات و پیش‌نیازها در صفحه محصول نمایش داده می‌شوند.</p></div><span>↗</span></article><article><b>02</b><div><strong>انتخاب متناسب با سرور</strong><p>دسته‌بندی‌ها کمک می‌کنند سریع‌تر به ابزار موردنیازت برسی.</p></div><span>↗</span></article><article><b>03</b><div><strong>راهنمای نصب</strong><p>برای هر محصول راهنمای نصب و مسیر ارتباط با پشتیبانی قرار می‌گیرد.</p></div><span>↗</span></article></div></div></section>
 <section class="cp-market" id="marketplace"><div class="wrap"><div class="cp-markethero"><div><div class="eyebrow">CRAFTPLUG MARKETPLACE</div><h2>دنیای بزرگ‌تر،<br>سرورهای حرفه‌ای‌تر.</h2><p>پلاگین، مپ، کانفیگ و پکیج سرور؛ خانه‌ای برای سازندگان ماینکرفت.</p><div class="actions"><a class="btn primary" href="#cpMarketCatalog">کشف محصولات</a><a class="btn outline" href="#creator">همکاری به‌عنوان سازنده</a></div></div><aside><small>CREATOR PROGRAM</small><strong>۹۰٪ سهم پیشنهادی سازنده</strong><span>مدل پیشنهادی همکاری • هنوز فروش و تسویه فعال نیست.</span></aside></div><div id="cpMarketCatalog" class="cp-marketnav" aria-label="دسته‌بندی مارکت"></div><p class="cp-marketnote">محصولات اصلی از کاتالوگ فعلی هستند؛ دسته‌های جدید تا دریافت فایل و بررسی مجوز انتشار، در وضعیت به‌زودی قرار دارند.</p><p id="cpApiStatus" class="cp-marketnote" role="status">در حال اتصال به دیتابیس…</p><button id="cpApiRefresh" class="cp-secondary" type="button">به‌روزرسانی اطلاعات محصولات</button><div id="cpMarketCards" class="cp-marketgrid"></div></div></section>
-<section class="cp-plus" id="plus"><div class="wrap"><div class="head"><div><div class="eyebrow">MEMBERSHIP / PLUS</div><h2>پنل کاربری و گردونه شانس</h2></div><span class="note">باشگاه کرفت پلاگ</span></div><style>
-#plus{scroll-margin-top:94px;--glow:#52e0bf}
-#plus .club-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
-#plus .club-card{background:radial-gradient(ellipse at 10% 0%,#183959,transparent 70%),#0c182b;border:1px solid #264666;border-radius:22px;padding:clamp(16px,3vw,32px);color:#eff9ff;min-width:0}
-#plus .club-card h3{margin:0 0 12px;font-size:23px}
-#plus .club-card p,#plus .club-card small{color:#c1d6e8;font-size:13px;line-height:2}
-#plus .club-card strong{color:var(--glow)}
-#plus .club-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-#plus .club-links button{border:1px solid #385878;color:white;background:#0d2038;padding:10px 14px;border-radius:11px;cursor:pointer;font:inherit;font-size:13px}
-#plus .club-links button[aria-pressed=true]{color:var(--glow);border-color:currentColor}
-#plus button:disabled{opacity:.6;cursor:default}
-#plus .club-card progress{accent-color:var(--glow);width:100%;height:12px}
-#plus .club-wheel{text-align:center}
-#cpRim{position:relative;width:min(78%,260px);margin:24px auto 16px;aspect-ratio:1;border:6px solid #41628e;border-radius:50%;box-shadow:0 0 0 4px #081226,0 0 32px #36bcfc33}
-#cpRim:after{content:'';position:absolute;left:50%;top:-14px;transform:translateX(-50%);border:16px solid transparent;border-top:32px solid #fff3ac}
-#cpDisc{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -22.5deg,#126194 0deg 45deg,#233a66 45deg 90deg,#107374 90deg 135deg,#5947aa 135deg 180deg);transition:transform 3s cubic-bezier(.15,.72,.07,1)}
-#cpDisc b{position:absolute;inset:0;padding-top:10%;font:bold clamp(14px,4vw,20px) Tahoma}
-#cpRim strong{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;background:#081729;border:4px solid #98d7ff;font:bold 22px monospace}
-#cpHistory{padding:0;list-style:none;font-size:13px;color:#c1d6e8}
-#cpHistory li{padding:6px 0;border-bottom:1px solid #253b54}
-@media(max-width:760px){#plus .club-grid{grid-template-columns:1fr}}
-</style>
-<div class="club-grid">
-<article class="club-card"><h3 id="cpWho">پنل کاربری</h3>
-<p id="cpTier"></p><progress id="cpBar" max="100" value="0"></progress>
-<div class="club-links"><button id="cpManage">ورود / ثبت‌نام</button><button id="cpFav">♡ علاقه‌مندی‌ها</button><button id="cpBag">سبد خرید</button><button data-cphelp>پیگیری درخواست‌ها</button><button id="cpPlans">اشتراک Plus</button></div>
-<strong>رنگ پنل</strong><div class="club-links" id="cpColors"></div>
-<strong>جوایز اخیر</strong><ul id="cpHistory"></ul>
-<small>امتیاز و رنگ پنل برای هر حساب فقط در همین مرورگر ذخیره می‌شن و ارزش نقدی ندارن.</small>
-</article>
-<article class="club-card club-wheel"><h3>گردونه شانس روزانه</h3><small>هر روز یک بار رایگان • هر ۱۰۰ امتیاز، یک سطح بالاتر</small>
-<div id="cpRim" aria-hidden="true"><div id="cpDisc"></div><strong>XP</strong></div>
-<button class="btn primary" id="cpSpin">گردونه رو بچرخون</button>
-<p id="cpResult" role="status"></p></article></div>
-<h2 id="cpMembership">اشتراک CraftPlug Plus</h2><div class="cp-plusgrid"><article class="cp-plan"><h3>FREE</h3><strong>رایگان</strong><ul><li>دسترسی به کاتالوگ و منابع رایگان</li><li>مقایسه پلاگین‌ها</li><li>راهنمای CraftAI</li></ul><a class="btn outline" href="#products">مشاهده پلاگین‌ها</a></article><article class="cp-plan premium"><div class="eyebrow">★ PREMIUM</div><h3>CRAFTPLUG PLUS</h3><strong>۹۹٬۰۰۰ تومان / ماه</strong><p class="cp-marketnote">قیمت و امکانات پیشنهادی؛ هنوز قابل خرید نیست.</p><ul><li>محصولات منتخب ویژه</li><li>تخفیف‌های اختصاصی</li><li>کانفیگ‌های منتخب</li><li>نشان ویژه و پشتیبانی اولویت‌دار</li></ul><button class="btn primary" id="cpJoin" type="button">درخواست اشتراک ماهانه</button><p class="cp-marketnote" role="status" id="cpJoinStatus"></p><button class="btn outline" id="cpPlusInterest" type="button">ذخیره علاقه‌مندی به Plus</button><p class="cp-marketnote" id="cpPlusStatus" role="status">علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.</p></article></div></div></section>
+<section class="cp-plus" id="plus"><div class="wrap"><a class="btn primary" href="dashboard.html">پنل کاربری، گردونه و اشتراک</a></div></section>
 <section class="cp-studio" id="creator"><div class="wrap cp-studiobox"><div class="eyebrow">CREATOR STUDIO</div><h2>استودیوی سازندگان</h2><p>مشخصات محصول رو برای بررسی به پشتیبانی بفرست. جواب رو در بخش پشتیبانی حسابت ببین. فقط نام فایل ارسال می‌شه و محصول خودکار منتشر نمی‌شه.</p><form class="cp-studioform" id="cpCreatorForm"><label>نام سازنده<input name="creator" required maxlength="60" placeholder="نام یا برند"></label><label>نام محصول<input name="title" required maxlength="80"></label><label>دسته<select name="kind"><option>پلاگین</option><option>مپ و لابی</option><option>سرور آماده</option><option>کانفیگ</option><option>ریسورس پک</option></select></label><label>قیمت پیشنهادی (تومان)<input name="price" type="number" min="0" max="100000000" step="1" required></label><label>نسخه ماینکرفت<input name="version" maxlength="60" placeholder="1.21"></label><label>نام فایل محصول (اختیاری)<input name="filename" maxlength="120" placeholder="example.zip"></label><label class="wide">توضیحات<textarea name="description" rows="4" maxlength="1500" required></textarea></label><label class="wide"><span><input type="checkbox" name="rights" required style="width:auto"> حق انتشار محصول را دارم.</span></label><div class="wide"><button class="btn primary" type="submit" id="cpToStaff">ارسال به پشتیبانی</button> <button class="cp-secondary" type="submit">ذخیره پیش‌نویس</button> <button class="cp-secondary" id="cpDraftExport" type="button">خروجی JSON</button></div></form><p id="cpDraftStatus" class="cp-status" role="status"></p><h3>پیش‌نویس‌های این مرورگر</h3><div id="cpDraftList"></div></div></section><section class="section" id="how"><div class="wrap"><div class="head"><div><div class="eyebrow">HOW IT WORKS</div><h2>مسیر خرید، ساده و روشن</h2></div><p>از انتخاب پلاگین تا دریافت فایل، همه‌چیز باید شفاف باشد.</p></div><div class="steps"><article class="step"><small>01</small><span class="ico">⌕</span><strong>انتخاب پلاگین</strong><p>محصول مناسب نسخه و سبک سرورت رو پیدا کن.</p></article><article class="step"><small>02</small><span class="ico">▣</span><strong>ثبت سفارش</strong><p>محصولات ویژه رو به سبد خرید اضافه کن. پرداخت هنوز فعال نیست.</p></article><article class="step"><small>03</small><span class="ico">⇩</span><strong>دریافت و نصب</strong><p>پس از تأیید پرداخت آنلاین، فایل و راهنمای نصب رو دریافت کن.</p></article></div></div></section>
 <section class="section faq" id="faq"><div class="wrap faqgrid"><div><div class="eyebrow dark">NEED TO KNOW</div><h2>سوالات<br><em>متداول</em></h2><p class="note">پاسخ چند سوال مهم درباره خرید و نصب پلاگین‌ها.</p></div><div><details><summary>پلاگین‌ها با چه نسخه‌هایی سازگارند؟ <b>＋</b></summary><p>نسخه‌های سازگار باید در صفحه هر محصول درج شوند. پیش از سفارش، نسخه سرور و پلتفرم مورد استفاده‌ات را بررسی کن.</p></details><details><summary>بعد از ثبت سفارش چطور فایل را دریافت می‌کنم؟ <b>＋</b></summary><p>خرید محصولات ویژه هنوز فعال نیست. پس از راه‌اندازی پرداخت، فایل فقط در اختیار خریدار قرار خواهد گرفت.</p></details><details><summary>اگر در نصب پلاگین مشکل داشتم چه کنم؟ <b>＋</b></summary><p>برای هر محصول راهنمای نصب و راه ارتباط با پشتیبانی درج خواهد شد.</p></details><details><summary>آیا CraftPlug فروشگاه رسمی Minecraft است؟ <b>＋</b></summary><p>خیر. CraftPlug فروشگاهی مستقل است و وابستگی یا تأیید رسمی از طرف Mojang یا Microsoft ندارد.</p></details></div></div></section>
 <section class="cta"><div class="wrap ctain"><div><div class="eyebrow" style="color:#102651">READY TO UPGRADE?</div><h2>سرور بعدی‌ات رو<br>هوشمندانه بساز.</h2></div><a class="btn darkbtn" href="#products">دیدن پلاگین‌ها ←</a></div></section>
@@ -384,8 +350,6 @@ for(const kind of cpMarketTypes){const b=document.createElement('button');b.type
 $('cpMarketCards').onclick=e=>{const b=e.target.closest('[data-market-detail]');if(b)showDetail(b.dataset.marketDetail)};cpMarketDraw('همه');
 function cpReadLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
 function cpWriteLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
-const cpPlusKey='craftplug-plus-interest-v1';function cpPlusDraw(){const on=cpReadLocal(cpPlusKey,false)===true;$('cpPlusInterest').textContent=on?'حذف علاقه‌مندی':'ذخیره علاقه‌مندی به Plus';$('cpPlusInterest').setAttribute('aria-pressed',String(on));$('cpPlusStatus').textContent=on?'علاقه‌مندی محلی ذخیره شده؛ اشتراک فعال نیست.':'علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.'}
-$('cpPlusInterest').onclick=()=>{if(cpWriteLocal(cpPlusKey,!cpReadLocal(cpPlusKey,false)))cpPlusDraw();else $('cpPlusStatus').textContent='ذخیره محلی ممکن نیست.'};cpPlusDraw();
 const cpDraftKey='craftplug-creator-drafts-v1';let cpDrafts=cpReadLocal(cpDraftKey,[]);if(!Array.isArray(cpDrafts))cpDrafts=[];cpDrafts=cpDrafts.filter(d=>d&&typeof d.id==='string'&&typeof d.title==='string').slice(0,100);
 function cpDraftDraw(){$('cpDraftList').innerHTML=cpDrafts.length?cpDrafts.map(d=>'<div class="cp-draft"><strong>'+esc(d.title)+'</strong><small>'+esc(d.kind)+' • '+fa(d.price)+' تومان • پیش‌نویس محلی</small><button class="cp-secondary" data-editdraft="'+esc(d.id)+'" type="button">ویرایش و ارسال</button> <button class="cp-secondary" data-draft-delete="'+esc(d.id)+'" type="button">حذف</button></div>').join(''):'هنوز پیش‌نویسی ذخیره نشده است.';$('cpDraftExport').disabled=!cpDrafts.length}
 $('cpCreatorForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,send=e.submitter===$('cpToStaff'),f=new FormData(form);if(!send&&cpDrafts.length>=100){$('cpDraftStatus').textContent='حداکثر ۱۰۰ پیش‌نویس محلی.';return}const d={id:crypto.randomUUID?.()||String(Date.now()),creator:String(f.get('creator')).trim(),title:String(f.get('title')).trim(),kind:String(f.get('kind')),price:Number(f.get('price')),version:String(f.get('version')).trim(),filename:String(f.get('filename')).trim(),description:String(f.get('description')).trim(),rights:f.has('rights'),status:'local-draft'};if(!d.title||!d.creator||!d.description||!d.rights||!Number.isSafeInteger(d.price)||d.price<0||d.price>100000000){$('cpDraftStatus').textContent='اطلاعات محصول را کامل و معتبر وارد کن.';return}if(send){
@@ -475,60 +439,10 @@ const picks=data.filter(p=>p.url&&!p.paid);const p=picks[Math.floor(Date.now()/8
 const hero=document.querySelector('.hero');if(hero){const layer=document.createElement('div');layer.className='cp-pixels';layer.setAttribute('aria-hidden','true');for(let i=0;i<18;i++){const x=document.createElement('i');x.style.left=(i*37%100)+'%';x.style.top=(i*23%100)+'%';x.style.animationDelay=-(i%12)+'s';layer.append(x)}hero.prepend(layer)}
 })();
 </script><script>
-(()=>{
-const get=id=>document.getElementById(id), num=n=>Number(n).toLocaleString('fa-IR'),
-prizes=[10,40,15,75,20,50,25,100],colors=[['نعنایی',0,'#52e0bf'],['طلایی',10,'#ffcb65'],['یاسی',50,'#ceacff'],['صورتی',100,'#ff9bce']],
-day=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tehran'}),
-key=()=>{const u=currentUser();return u?'cp-club-v1:'+(u.id??u.email??u.username):null},
-read=k=>k?cpReadLocal(k,{xp:0,log:[]}):{xp:0,log:[]},
-spin=get('cpSpin'),result=get('cpResult'),req=get('cpJoin'),status=get('cpJoinStatus');
-let running='',turn=0,sending='',prev='';
-prizes.forEach((v,i)=>{const b=document.createElement('b');b.style.transform='rotate('+i*45+'deg)';b.textContent=num(v);get('cpDisc').append(b)});
-function paint(){
- const u=currentUser(),k=key(),a=read(k),done=a.day===day(),busy=!!running;
- prev=JSON.stringify([k,day()]);get('cpWho').textContent=u?'سلام، '+u.username:'پنل کاربری';
- get('cpManage').textContent=u?'مدیریت حساب':'ورود / ثبت‌نام';
- get('cpTier').textContent=u?'سطح '+num(1+Math.floor(a.xp/100))+' • '+num(a.xp)+' امتیاز • '+num(100-a.xp%100)+' تا سطح بعدی':'برای گرفتن جایزه و ثبت درخواست اشتراک وارد شو.';
- get('cpBar').value=a.xp%100;
- get('plus').style.setProperty('--glow',(colors[a.color]||colors[0])[2]);
- get('cpColors').replaceChildren();
- colors.forEach(([label,min,hex],i)=>{const b=document.createElement('button');b.textContent=label+(min>a.xp?' · '+num(min)+' XP':'');b.disabled=!k||min>a.xp||busy;b.setAttribute('aria-pressed',String((a.color||0)===i));b.onclick=()=>{if(k!==key())return paint();const v=read(k);if(v.xp>=min&&cpWriteLocal(k,{...v,color:i}))paint()};get('cpColors').append(b)});
- get('cpHistory').replaceChildren();for(const item of a.log){const li=document.createElement('li');li.textContent=item.date+' — '+num(item.points)+' امتیاز';get('cpHistory').append(li)}
- if(!a.log.length)get('cpHistory').textContent='هنوز جایزه‌ای نگرفتی.';
- spin.disabled=busy||done;spin.textContent=busy?'در حال چرخش…':done?'فردا دوباره بیا':u?'گردونه رو بچرخون':'ورود برای چرخاندن';
- result.textContent=done?'جایزه امروزت '+num(a.log[0].points)+' امتیازه. نوبت بعدی نیمه‌شب به وقت تهران.':'جایزه امروز بین ۱۰ تا ۱۰۰ امتیازه.';
- req.disabled=busy||!!sending||!!a.ticket;req.textContent=a.ticket?'درخواست ثبت شد':sending?'در حال ارسال…':u?'ارسال درخواست اشتراک ماهانه':'ورود برای درخواست اشتراک';
- status.textContent=a.ticket?'کد پیگیری '+num(a.ticket)+' • پاسخ رو از پشتیبانی ببین. ثبت درخواست به معنی فعال شدن اشتراک نیست.':'درخواست به پشتیبانی ارسال می‌شه. هیچ مبلغی پرداخت یا خودکار تمدید نمی‌شه.';
-}
-function panel(){if(accountDialog.open)accountDialog.close();get('plus').scrollIntoView();paint()}
-get('cpDashboard').onclick=panel;
-get('cpManage').onclick=()=>get('accountOpen').click();
-get('cpFav').onclick=()=>get('favTop').click();
-get('cpBag').onclick=()=>get('cartopen').click();
-get('cpPlans').onclick=()=>get('cpMembership').scrollIntoView({block:'center'});
-spin.onclick=async()=>{
- const k=key();if(!k)return get('accountOpen').click();if(running)return;
- const play=()=>{if(key()!==k)return paint();const a=read(k);if(a.day===day())return paint();
- const i=crypto.getRandomValues(new Uint8Array(1))[0]%8,points=prizes[i];
- const log=[{date:new Date().toLocaleDateString('fa-IR'),points},...a.log].slice(0,5);
- if(!cpWriteLocal(k,{...a,day:day(),xp:a.xp+points,log})){result.textContent='ذخیره جایزه ممکن نشد. دسترسی مرورگر به حافظه رو بررسی کن.';return}
- running=k;req.disabled=true;spin.disabled=true;spin.textContent='در حال چرخش…';result.textContent='';get('cpColors').querySelectorAll('button').forEach(b=>b.disabled=true);
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- turn+=1800+(360-i*45-turn%360)%360;get('cpDisc').style.transitionDuration=reduce?'0s':'3s';get('cpDisc').style.transform='rotate('+turn+'deg)';
- setTimeout(()=>{running='';paint()},reduce?0:3040)};
- if(navigator.locks)await navigator.locks.request(k,play);else play()
-};
-req.onclick=async()=>{
- const k=key();if(!k)return get('accountOpen').click();if(sending||read(k).ticket||running)return;
- const nonce=read(k).nonce||crypto.randomUUID();
- cpWriteLocal(k,{...read(k),nonce});sending=k;req.disabled=true;status.textContent='در حال ثبت…';
- try{const res=await accountRequest('tickets',{action:'create',kind:'سفارش',priority:0,subject:'درخواست اشتراک ماهانه CraftPlug Plus',body:'برای اشتراک ماهانه با قیمت پیشنهادی ۹۹٬۰۰۰ تومان درخواست بررسی دارم. لطفاً شرایط فعال‌سازی را اعلام کنید.',nonce},accountToken);
- if(!res.ok||!res.id)throw Error();
- const saved=cpWriteLocal(k,{...read(k),ticket:res.id});sending='';paint();if(!saved&&k===key())status.textContent='کد پیگیری '+num(res.id)+' را یادداشت کن.';
- }catch{sending='';paint();if(k===key())status.textContent='ثبت تأیید نشد. درخواست‌ها رو در پشتیبانی بررسی کن و در صورت نیاز دوباره تلاش کن.'}
-};
-window.addEventListener('cpSigned',paint);window.addEventListener('storage',e=>{if(e.key===key())paint()});
-setInterval(()=>{if(prev!==JSON.stringify([key(),day()]))paint()},1500);paint()
-})();
-</script>
-</body></html>
+document.getElementById('cpDashboard').onclick=()=>location.assign('dashboard.html');
+const openAccountForm=$('accountOpen').onclick;
+$('accountOpen').onclick=event=>event?.isTrusted&&currentUser()?location.assign('dashboard.html'):openAccountForm();
+$('mobileAccount').onclick=()=>currentUser()?location.assign('dashboard.html'):openAccountForm();
+if(location.hash==='#club-favorites')openFavorites();
+if(location.hash==='#club-cart')openCart();
+</script></body></html>
