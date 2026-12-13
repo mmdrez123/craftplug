@@ -23,7 +23,7 @@ export default {async fetch(request,env){
  const path=new URL(request.url).pathname,method=request.method;
  const now=Math.floor(Date.now()/1000);
  try{
- if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
+ if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',supportReady:true,authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
  if(method==='GET'&&path==='/api/products'){const {results}=await env.DB.prepare("SELECT id,title,kind,description,price_toman FROM products WHERE status='published' LIMIT 100").all();return json({products:results})}
  if(!path.startsWith('/api/auth/')&&!path.startsWith('/api/admin/'))return json({error:'not_found'},404);
  if(origin&&origin!==ORIGIN)return json({error:'forbidden'},403);
@@ -54,6 +54,41 @@ export default {async fetch(request,env){
  const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
  if(!token)return json({error:'unauthorized'},401);
  const tokenHash=await digest(token);
+ if(path==='/api/auth/support'){
+ const db=env.DB;
+ const q=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql);
+ const me=await q('SELECT u.id,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?',tokenHash,now).first();
+ if(!me)return json({error:'unauthorized'},401);
+ await q('CREATE TABLE IF NOT EXISTS cp_agents(uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE)').run();
+ await q('CREATE TABLE IF NOT EXISTS cp_messages(id INTEGER PRIMARY KEY,uid TEXT NOT NULL REFERENCES users(id),sender TEXT NOT NULL REFERENCES users(id),body TEXT NOT NULL,at INTEGER NOT NULL)').run();
+ await q('CREATE INDEX IF NOT EXISTS cp_thread ON cp_messages(uid,id)').run();
+ const admin=me.role==='admin',staff=admin||!!await q('SELECT uid FROM cp_agents WHERE uid=?',me.id).first();
+ if(method==='POST'){
+ if(!await limit(db,'support:'+me.id,60,now))return json({error:'limit'},429);
+ const raw=await request.text();if(raw.length>4500)return json({error:'size'},413);
+ let b;try{b=JSON.parse(raw)}catch{return json({error:'invalid'},400)}
+ if(b?.action==='grant'||b?.action==='remove'){
+ if(!admin)return json({error:'forbidden'},403);
+ const target=await q("SELECT id FROM users WHERE email=? AND role='user'",String(b.email).trim().toLowerCase()).first();
+ if(!target)return json({error:'unknown'},404);
+ await q(b.action==='grant'?'INSERT OR IGNORE INTO cp_agents(uid) VALUES(?)':'DELETE FROM cp_agents WHERE uid=?',target.id).run();
+ return json({ok:true});
+ }
+ if(typeof b?.body!=='string'||!b.body.trim()||b.body.length>1500)return json({error:'invalid'},400);
+ const uid=b.uid||me.id;
+ if(uid!==me.id&&(!staff||!await q('SELECT id FROM cp_messages WHERE uid=? LIMIT 1',uid).first()))return json({error:'forbidden'},403);
+ await q('INSERT INTO cp_messages(uid,sender,body,at) VALUES(?,?,?,?)',uid,me.id,b.body.trim(),now).run();
+ return json({ok:true});
+ }
+ if(method!=='GET')return json({error:'method'},405);
+ const uid=new URL(request.url).searchParams.get('uid')||me.id;
+ if(uid!==me.id&&!staff)return json({error:'forbidden'},403);
+ const threads=staff?(await q('SELECT m.uid,u.username,m.sender=m.uid AS waiting FROM cp_messages m JOIN users u ON u.id=m.uid WHERE m.id IN (SELECT MAX(id) FROM cp_messages GROUP BY uid) ORDER BY m.id DESC').all()).results:[];
+ const agents=admin?(await q('SELECT u.email FROM cp_agents a JOIN users u ON u.id=a.uid').all()).results:[];
+ const messages=(await q('SELECT m.body,m.at,m.sender=m.uid AS customer,u.username FROM cp_messages m JOIN users u ON u.id=m.sender WHERE m.uid=? ORDER BY m.id DESC LIMIT 100',uid).all()).results.reverse();
+ return json({uid,admin,staff,threads,agents,messages});
+ }
+
  if(path.startsWith('/api/admin/')){
  const admin=await env.DB.prepare("SELECT u.id FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.role='admin'").bind(tokenHash,now).first();
  if(!admin)return json({error:'forbidden'},403);
