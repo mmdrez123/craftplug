@@ -23,12 +23,12 @@ export default {async fetch(request,env){
  const path=new URL(request.url).pathname,method=request.method;
  const now=Math.floor(Date.now()/1000);
  try{
- if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',supportReady:true,authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
+ if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',passwordChangeReady:true,supportReady:true,authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
  if(method==='GET'&&path==='/api/products'){const {results}=await env.DB.prepare("SELECT id,title,kind,description,price_toman FROM products WHERE status='published' LIMIT 100").all();return json({products:results})}
  if(!path.startsWith('/api/auth/')&&!path.startsWith('/api/admin/'))return json({error:'not_found'},404);
  if(origin&&origin!==ORIGIN)return json({error:'forbidden'},403);
  if(typeof env.AUTH_PEPPER!=='string'||env.AUTH_PEPPER.length<32)return json({error:'auth_not_configured'},503);
- if(method==='POST'&&(path==='/api/auth/register'||path==='/api/auth/login')){
+ if(method==='POST'&&(path==='/api/auth/register'||path==='/api/auth/change-password'||path==='/api/auth/login')){
  const ip=request.headers.get('CF-Connecting-IP')||'unknown';
  if(!await limit(env.DB,'ip:'+ip,20,now))return json({error:'too_many_attempts'},429);
  const reader=request.body?.getReader();if(!reader)return json({error:'invalid_input'},400);
@@ -48,6 +48,16 @@ export default {async fetch(request,env){
  const user=await env.DB.prepare('SELECT id,username,email,password_hash,password_salt,role FROM users WHERE email=?').bind(email).first();
  const hash=await hashPassword(password,user?.password_salt||'00000000000000000000000000000000',env.AUTH_PEPPER);
  if(!user||!equal(hash,user.password_hash))return json({error:'invalid_credentials'},401);
+ if(path.endsWith('/change-password')){
+ const next=input.newPassword;
+ if(typeof next!=='string'||next.length<12||next.length>128||next===password)return json({error:'invalid_new_password'},400);
+ const salt=random(16),newHash=await hashPassword(next,salt,env.AUTH_PEPPER);
+ const [updated]=await env.DB.batch([
+ env.DB.prepare('UPDATE users SET password_hash=?,password_salt=? WHERE id=? AND password_hash=?').bind(newHash,salt,user.id,hash),
+ env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_hash=?)').bind(user.id,user.id,newHash)
+ ]);
+ return updated.meta.changes===1?json({ok:true}):json({error:'invalid_credentials'},401);
+ }
  const token=random(32);await env.DB.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)').bind(await digest(token),user.id,now+3600).run();
  return json({token,expires_in:3600,user:{id:user.id,username:user.username,email:user.email,role:user.role}});
  }
