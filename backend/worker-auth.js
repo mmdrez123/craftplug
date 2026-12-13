@@ -9,9 +9,9 @@ async function hashPassword(password,salt,pepper){
 }
 function equal(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
 async function limit(db,key,max,now){
- const window=Math.floor(now/900);
+ const window=Math.floor(now/60);
  const bucket=await digest(key+':'+window);
- const row=await db.prepare('INSERT INTO auth_limits(bucket,attempts,expires_at) VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,(window+1)*900).first();
+ const row=await db.prepare('INSERT INTO auth_limits(bucket,attempts,expires_at) VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,(window+1)*60).first();
  return row.attempts<=max;
 }
 export default {async fetch(request,env){
