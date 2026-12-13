@@ -51,6 +51,47 @@
 .dashboard #cpWallet,.dashboard #cpMembership,.dashboard #cpSpinCard{scroll-margin-top:24px}
 @media(max-width:890px){.dashboard .dash-layout{grid-template-columns:165px minmax(0,1fr)}.dashboard #plus .club-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.dashboard .dash-layout{grid-template-columns:1fr}.dashboard .dash-side{position:static}.dashboard .dash-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+@media(prefers-reduced-motion:no-preference){
+  @keyframes cpMotionEnter{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes cpMotionMenu{
+    from{opacity:0;transform:translateY(-7px) scale(.98)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @keyframes cpMotionShine{
+    from{opacity:.38;transform:translateY(0)}
+    to{opacity:.75;transform:translateY(-11px)}
+  }
+  @keyframes cpMotionProgress{
+    from{opacity:.5}
+    to{opacity:1}
+  }
+  .heroinside>div:first-child{animation:cpMotionEnter .65s ease-out both}
+  .heroart{animation:cpMotionEnter .8s .08s ease-out both}
+  .cp-motion-in{animation:cpMotionEnter .55s var(--cp-motion-delay,0ms) cubic-bezier(.2,.72,.24,1) both}
+  .cp-home-menu[open]>nav,.dash-side details[open]>.dash-menu,dialog[open]{
+    animation:cpMotionMenu .23s ease-out;
+    transform-origin:top right
+  }
+  .heroart::after,#cpRim::before{
+    content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse,#68eed82e,transparent 72%);
+    animation:cpMotionShine 3.8s ease-in-out infinite alternate
+  }
+  .heroart{position:relative}
+  #cpRim::before{inset:-12px;box-shadow:0 0 25px #60e7cf38}
+  #cpBar,#cpResult{animation:cpMotionProgress .5s ease-out}
+  .btn,.cp-home-menu summary,.dash-menu a,.dash-menu button{transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+  .btn:active:not(:disabled),.cp-home-menu summary:active,.dash-menu a:active,.dash-menu button:active{transform:scale(.97)}
+  @media(hover:hover) and (pointer:fine){
+    .cp-plan,.club-card,.featuretile,.cp-tool{transition:translate .24s ease,border-color .24s,box-shadow .24s}
+    .cp-plan:hover,.club-card:hover,.featuretile:hover,.cp-tool:hover{translate:0 -4px;border-color:#4bc5b180;box-shadow:0 9px 26px #0004}
+    .cp-home-menu summary:hover,.dash-menu a:hover,.dash-menu button:hover{translate:0 -1px}
+  }
+}
 </style></head><body class="dashboard"><div class="dash-layout"><aside class="dash-side"><details open><summary><span class="dash-icon" aria-hidden="true"><i></i><i></i><i></i></span>پنل کاربری</summary>
 <nav class="dash-menu" aria-label="منوی پنل"><button type="button" id="accountOpen"><span>ورود / ثبت‌نام</span></button><a href="#cpWallet">کیف پول و امتیاز</a><a href="#cpSpinCard">گردونه شانس</a><a href="#cpMembership">اشتراک Plus</a><a href="./#club-favorites">علاقه‌مندی‌ها</a><a href="./#club-cart">سبد خرید</a><a href="./#support">پیگیری درخواست‌ها</a><a href="./">بازگشت به فروشگاه</a></nav></details></aside><main id="plus"><style>
 #plus{scroll-margin-top:94px;--glow:#52e0bf}
@@ -182,4 +223,28 @@ window.addEventListener('cpSigned',paint);window.addEventListener('cpSessionChec
 setInterval(()=>{if(prev!==JSON.stringify([key(),day()]))paint()},1500);paint()
 })();
 </script>
-</body></html>
+<script>
+(() => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    visible.forEach(({target}, index) => {
+      observer.unobserve(target);
+      if (reducedMotion.matches || target.contains(document.activeElement)) return;
+      target.style.setProperty('--cp-motion-delay', Math.min(3, index) * 55 + 'ms');
+      target.classList.add('cp-motion-in');
+      target.addEventListener('animationend', () => {
+        target.classList.remove('cp-motion-in');
+        target.style.removeProperty('--cp-motion-delay');
+      }, {once: true});
+    });
+  }, {threshold: 0.12});
+
+  const targets = '.cp-markethero,.cp-command,.cp-tool,.featuretile,.cp-plan,.club-card,.cp-studiobox,.catalogmeta';
+  document.querySelectorAll(targets).forEach(target => {
+    if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
+  });
+})();
+</script></body></html>

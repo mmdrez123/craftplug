@@ -43,6 +43,47 @@
 .cp-home-menu a{padding:7px 10px;border-radius:7px;color:#deeeff;font-size:13px}
 .cp-home-menu a:hover,.cp-home-menu a:focus-visible{background:#172d47}
 @media(min-width:751px){.cp-home-menu a[href^="#"]:not([data-cphelp]){display:none}}
+</style><style>
+@media(prefers-reduced-motion:no-preference){
+  @keyframes cpMotionEnter{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes cpMotionMenu{
+    from{opacity:0;transform:translateY(-7px) scale(.98)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @keyframes cpMotionShine{
+    from{opacity:.38;transform:translateY(0)}
+    to{opacity:.75;transform:translateY(-11px)}
+  }
+  @keyframes cpMotionProgress{
+    from{opacity:.5}
+    to{opacity:1}
+  }
+  .heroinside>div:first-child{animation:cpMotionEnter .65s ease-out both}
+  .heroart{animation:cpMotionEnter .8s .08s ease-out both}
+  .cp-motion-in{animation:cpMotionEnter .55s var(--cp-motion-delay,0ms) cubic-bezier(.2,.72,.24,1) both}
+  .cp-home-menu[open]>nav,.dash-side details[open]>.dash-menu,dialog[open]{
+    animation:cpMotionMenu .23s ease-out;
+    transform-origin:top right
+  }
+  .heroart::after,#cpRim::before{
+    content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse,#68eed82e,transparent 72%);
+    animation:cpMotionShine 3.8s ease-in-out infinite alternate
+  }
+  .heroart{position:relative}
+  #cpRim::before{inset:-12px;box-shadow:0 0 25px #60e7cf38}
+  #cpBar,#cpResult{animation:cpMotionProgress .5s ease-out}
+  .btn,.cp-home-menu summary,.dash-menu a,.dash-menu button{transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+  .btn:active:not(:disabled),.cp-home-menu summary:active,.dash-menu a:active,.dash-menu button:active{transform:scale(.97)}
+  @media(hover:hover) and (pointer:fine){
+    .cp-plan,.club-card,.featuretile,.cp-tool{transition:translate .24s ease,border-color .24s,box-shadow .24s}
+    .cp-plan:hover,.club-card:hover,.featuretile:hover,.cp-tool:hover{translate:0 -4px;border-color:#4bc5b180;box-shadow:0 9px 26px #0004}
+    .cp-home-menu summary:hover,.dash-menu a:hover,.dash-menu button:hover{translate:0 -1px}
+  }
+}
 </style></head>
 <body><style>
 #helpDesk{margin:auto;inset:0;background:#09121f;color:#e5effb;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;font:inherit;direction:rtl;overflow:auto;--cyan:#51d5ff;--edge:#26374b}
@@ -493,4 +534,28 @@ if(cartEntryUrl.searchParams.get('add')===plusCartItem.id){
 }
 if(location.hash==='#club-cart')openCart();
 window.addEventListener('pageshow',event=>{if(event.persisted){try{cart=JSON.parse(localStorage.getItem('craftplug-cart')||'{}')}catch{}drawCart()}});
+</script><script>
+(() => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    visible.forEach(({target}, index) => {
+      observer.unobserve(target);
+      if (reducedMotion.matches || target.contains(document.activeElement)) return;
+      target.style.setProperty('--cp-motion-delay', Math.min(3, index) * 55 + 'ms');
+      target.classList.add('cp-motion-in');
+      target.addEventListener('animationend', () => {
+        target.classList.remove('cp-motion-in');
+        target.style.removeProperty('--cp-motion-delay');
+      }, {once: true});
+    });
+  }, {threshold: 0.12});
+
+  const targets = '.cp-markethero,.cp-command,.cp-tool,.featuretile,.cp-plan,.club-card,.cp-studiobox,.catalogmeta';
+  document.querySelectorAll(targets).forEach(target => {
+    if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
+  });
+})();
 </script></body></html>
