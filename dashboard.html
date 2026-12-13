@@ -89,32 +89,53 @@
 <article class="club-card" id="cpWallet"><h3>کیف پول</h3>
 <div class="dash-metrics"><div class="dash-metric">موجودی امتیاز<b id="cpBalance">—</b></div><div class="dash-metric">سطح کاربری<b id="cpLevel">—</b></div><div class="dash-metric">موجودی نقدی<b>غیرفعال</b></div></div>
 <p>فعال‌سازی موجودی نقدی و شارژ کیف پول به اتصال پرداخت نیاز داره.</p>
-<strong>آخرین دریافت‌ها</strong><ul id="cpHistory"></ul></article><h2 id="cpMembership">اشتراک CraftPlug Plus</h2><div class="cp-plusgrid"><article class="cp-plan"><h3>FREE</h3><strong>رایگان</strong><ul><li>دسترسی به کاتالوگ و منابع رایگان</li><li>مقایسه پلاگین‌ها</li><li>راهنمای CraftAI</li></ul><a class="btn outline" href="#products">مشاهده پلاگین‌ها</a></article><article class="cp-plan premium"><div class="eyebrow">★ PREMIUM</div><h3>CRAFTPLUG PLUS</h3><strong>۹۹٬۰۰۰ تومان / ماه</strong><p class="cp-marketnote">قیمت و امکانات پیشنهادی؛ هنوز قابل خرید نیست.</p><ul><li>محصولات منتخب ویژه</li><li>تخفیف‌های اختصاصی</li><li>کانفیگ‌های منتخب</li><li>نشان ویژه و پشتیبانی اولویت‌دار</li></ul><button class="btn primary" id="cpJoin" type="button">درخواست اشتراک ماهانه</button><p class="cp-marketnote" role="status" id="cpJoinStatus"></p><button class="btn outline" id="cpPlusInterest" type="button">ذخیره علاقه‌مندی به Plus</button><p class="cp-marketnote" id="cpPlusStatus" role="status">علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.</p></article></div></main></div><dialog id="accountDialog" class="download-dialog account-dialog"><button class="close-download" id="accountClose" aria-label="بستن">×</button><div class="account-heading"><div class="account-symbol">CP</div><h2 id="accountTitle">ورود به CraftPlug</h2><p>حساب کاربری آزمایشی</p></div><div class="account-tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ثبت‌نام</button></div><form id="accountForm"><label id="nameLabel" hidden>نام کاربری<input id="accountName" maxlength="40" autocomplete="username" placeholder="نام کاربری"></label><label>ایمیل<input type="email" id="accountEmail" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label><label id="passwordLabel">رمز عبور<input type="password" id="accountPassword" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="رمز عبور"></label><div id="newFields" hidden><label>رمز جدید<input id="newPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="حداقل ۱۲ کاراکتر"></label><label>تکرار رمز جدید<input id="againPass" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label></div><button type="button" class="reset-link" id="changeTab">تغییر رمز عبور</button><button type="button" class="reset-link" id="resetTab">راهنمای بازیابی رمز</button><button type="submit" class="btn primary full" id="accountSubmit">ورود به حساب</button></form><div id="accountProfile" hidden><p id="profileName"></p><p id="profileEmail"></p><button class="btn outline full" id="accountLogout">خروج از حساب</button></div><p class="account-notice" id="accountNotice" role="status">حساب آنلاین؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست.</p></dialog><script>
+<strong>آخرین دریافت‌ها</strong><ul id="cpHistory"></ul></article><h2 id="cpMembership">اشتراک CraftPlug Plus</h2><div class="cp-plusgrid"><article class="cp-plan"><h3>FREE</h3><strong>رایگان</strong><ul><li>دسترسی به کاتالوگ و منابع رایگان</li><li>مقایسه پلاگین‌ها</li><li>راهنمای CraftAI</li></ul><a class="btn outline" href="#products">مشاهده پلاگین‌ها</a></article><article class="cp-plan premium"><div class="eyebrow">★ PREMIUM</div><h3>CRAFTPLUG PLUS</h3><strong>۹۹٬۰۰۰ تومان / ماه</strong><p class="cp-marketnote">اشتراک یک‌ماهه • برای افزودن به سبد خرید از دکمهٔ زیر استفاده کن.</p><ul><li>محصولات منتخب ویژه</li><li>تخفیف‌های اختصاصی</li><li>کانفیگ‌های منتخب</li><li>نشان ویژه و پشتیبانی اولویت‌دار</li></ul><a class="btn primary" href="./?add=craftplug-plus-monthly#club-cart">افزودن اشتراک به سبد خرید</a><p class="cp-marketnote" role="status" id="cpJoinStatus"></p><button class="btn outline" id="cpPlusInterest" type="button">ذخیره علاقه‌مندی به Plus</button><p class="cp-marketnote" id="cpPlusStatus" role="status">علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.</p></article></div></main></div><dialog id="accountDialog" class="download-dialog account-dialog"><button class="close-download" id="accountClose" aria-label="بستن">×</button><div class="account-heading"><div class="account-symbol">CP</div><h2 id="accountTitle">ورود به CraftPlug</h2><p>حساب کاربری آزمایشی</p></div><div class="account-tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ثبت‌نام</button></div><form id="accountForm"><label id="nameLabel" hidden>نام کاربری<input id="accountName" maxlength="40" autocomplete="username" placeholder="نام کاربری"></label><label>ایمیل<input type="email" id="accountEmail" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label><label id="passwordLabel">رمز عبور<input type="password" id="accountPassword" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="رمز عبور"></label><div id="newFields" hidden><label>رمز جدید<input id="newPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="حداقل ۱۲ کاراکتر"></label><label>تکرار رمز جدید<input id="againPass" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label></div><button type="button" class="reset-link" id="changeTab">تغییر رمز عبور</button><button type="button" class="reset-link" id="resetTab">راهنمای بازیابی رمز</button><button type="submit" class="btn primary full" id="accountSubmit">ورود به حساب</button></form><div id="accountProfile" hidden><p id="profileName"></p><p id="profileEmail"></p><button class="btn outline full" id="accountLogout">خروج از حساب</button></div><p class="account-notice" id="accountNotice" role="status">حساب آنلاین؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست.</p></dialog><script>
 const $=id=>document.getElementById(id);
 const accountDialog=$('accountDialog'),demoNotice='حساب آنلاین CraftPlug؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست. برای آزمایش از رمز اختصاصی استفاده کنید.';
 let accountState='login',accountUser=null,accountToken=null,accountBusy=false,accountExpiry=0;
-function currentUser(){if(Date.now()>=accountExpiry){accountUser=null;accountToken=null}return accountUser}
+function currentUser(){return Date.now()<accountExpiry?accountUser:null}
+let accountRestore=null;
 const sessionKey='cp-session-v1';
 function saveSession(){try{if(accountToken)sessionStorage.setItem(sessionKey,accountToken);else sessionStorage.removeItem(sessionKey)}catch{}}
-async function refreshLogin(token){
- if(!token||accountBusy)return;
- try{const r=await accountRequest('me',undefined,token);
- if(accountBusy||!r.user||accountToken!==token)return;
- accountUser=r.user;accountExpiry=Date.now()+Math.min(r.expires_in||3600,604800)*1000;syncAccount();window.dispatchEvent(new Event('cpSigned'));
- if(accountDialog.open&&accountState==='login'&&!$('accountEmail').value)accountMode('profile')
- }catch(e){if(!accountBusy&&accountToken===token&&e.status===401){accountToken=accountUser=null;accountExpiry=0;syncAccount();if(accountDialog.open)accountMode('login')}}
+function refreshLogin(token){
+ if(!token||accountBusy)return Promise.resolve();
+ if(accountRestore)return accountRestore;
+ accountRestore=(async()=>{
+  try{
+   const r=await accountRequest('me',undefined,token);
+   if(accountBusy||!r.user||accountToken!==token)return;
+   accountUser=r.user;
+   const ttl=Number(r.expires_in);
+   accountExpiry=Date.now()+(ttl>0?Math.min(ttl,604800):3600)*1000;
+   syncAccount();
+   window.dispatchEvent(new Event('cpSigned'));
+   if(accountDialog.open&&accountState==='login'&&!$('accountEmail').value)accountMode('profile');
+  }catch(error){
+   if(accountBusy||accountToken!==token)return;
+   if(error.status===401){
+    accountToken=accountUser=null;
+    accountExpiry=0;
+    
+   }
+   if(accountDialog.open&&!currentUser()){
+    accountMode('login');
+    if(accountToken)$('accountNotice').textContent='بررسی نشست انجام نشد. دوباره تلاش کن.';
+   }
+  }
+ })().finally(()=>{accountRestore=null;syncAccount();window.dispatchEvent(new Event('cpSessionChecked'))});
+ return accountRestore;
 }
-function syncAccount(){const u=currentUser();saveSession();$('accountOpen').querySelector('span').textContent=u?u.username:'ورود / ثبت‌نام';$('accountOpen').setAttribute('aria-label',u?'حساب کاربری':'ورود و ثبت نام')}
+function syncAccount(){const u=currentUser();saveSession();$('accountOpen').querySelector('span').textContent=u?u.username:accountRestore?'در حال بررسی ورود…':'ورود / ثبت‌نام';$('accountOpen').setAttribute('aria-label',u?'حساب کاربری':'ورود و ثبت نام')}
 function clearNewFields(){for(const id of ['newPass','againPass'])$(id).value=''}
 accountDialog.addEventListener('close',clearNewFields);
 $('changeTab').onclick=()=>{if(!accountBusy)accountMode('change')};
 function accountMode(mode){const changing=mode==='change';clearNewFields();$('changeTab').hidden=mode!=='login';$('newFields').hidden=!changing;for(const id of ['newPass','againPass'])$(id).required=changing;accountState=mode;const u=currentUser(),profile=mode==='profile'&&!!u;$('accountForm').hidden=profile;$('accountProfile').hidden=!profile;document.querySelector('.account-tabs').hidden=profile;$('accountTitle').textContent=profile?'حساب کاربری':mode==='signup'?'ساخت حساب کاربری':'ورود به CraftPlug';$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('nameLabel').hidden=mode!=='signup';$('accountName').required=mode==='signup';$('passwordLabel').hidden=false;$('resetTab').hidden=mode!=='login';$('accountSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود به حساب';$('accountPassword').autocomplete=mode==='signup'?'new-password':'current-password';$('accountPassword').value='';$('accountNotice').textContent=demoNotice;if(changing){$('accountTitle').textContent='تغییر رمز عبور';$('accountSubmit').textContent='ذخیره رمز جدید';$('accountNotice').textContent='رمز فعلی را در کادر اول رمز وارد کن. پس از تغییر، همه دستگاه‌ها از حساب خارج می‌شوند.'}$('passwordLabel').firstChild.textContent=changing?'رمز فعلی':'رمز عبور';if(profile){$('profileName').textContent=u.username;$('profileEmail').textContent=u.email}}
 async function accountRequest(path,body,token){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const headers={};if(body!==undefined)headers['Content-Type']='application/json';if(token)headers.Authorization='Bearer '+token;const response=await fetch('https://super-mouse-3628.sonic222390.workers.dev/api/auth/'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store'});const result=await response.json();if(!response.ok){const errors={unknown:'حساب کاربری پیدا نشد.',limit:'کمی بعد دوباره امتحان کن.',invalid_input:'اطلاعات نامعتبر است؛ رمز حداقل ۱۲ کاراکتر باشد.',invalid_credentials:'ایمیل یا رمز عبور اشتباه است.',too_many_attempts:'تلاش‌های زیاد؛ یک دقیقه بعد دوباره امتحان کنید.',unauthorized:'نشست منقضی شده است.'};throw Object.assign(Error(errors[result.error]||'سرویس حساب در دسترس نیست.'),{status:response.status})}return result}finally{clearTimeout(timer)}}
-$('accountOpen').onclick=()=>{syncAccount();accountMode(currentUser()?'profile':'login');accountDialog.showModal()};$('accountClose').onclick=()=>{if(!accountBusy)accountDialog.close()};accountDialog.addEventListener('cancel',e=>{if(accountBusy)e.preventDefault()});accountDialog.addEventListener('close',()=>{$('accountPassword').value=''});$('loginTab').onclick=()=>{if(!accountBusy)accountMode('login')};$('signupTab').onclick=()=>{if(!accountBusy)accountMode('signup')};$('resetTab').onclick=()=>{$('accountNotice').textContent='بازیابی رمز از طریق ایمیل هنوز فعال نیست.'};$('accountLogout').onclick=async()=>{if(accountBusy)return;accountBusy=true;try{if(accountToken)await accountRequest('logout',{},accountToken);accountToken=null;accountUser=null;accountExpiry=0;syncAccount();accountMode('login')}catch(e){$('accountNotice').textContent='خروج از سرور ناموفق بود؛ دوباره تلاش کنید.'}finally{accountBusy=false}};
+$('accountOpen').onclick=async()=>{if(accountRestore)await accountRestore;if(accountDialog.open)return;syncAccount();accountMode(currentUser()?'profile':'login');accountDialog.showModal()};$('accountClose').onclick=()=>{if(!accountBusy)accountDialog.close()};accountDialog.addEventListener('cancel',e=>{if(accountBusy)e.preventDefault()});accountDialog.addEventListener('close',()=>{$('accountPassword').value=''});$('loginTab').onclick=()=>{if(!accountBusy)accountMode('login')};$('signupTab').onclick=()=>{if(!accountBusy)accountMode('signup')};$('resetTab').onclick=()=>{$('accountNotice').textContent='بازیابی رمز از طریق ایمیل هنوز فعال نیست.'};$('accountLogout').onclick=async()=>{if(accountBusy)return;accountBusy=true;try{if(accountToken)await accountRequest('logout',{},accountToken);accountToken=null;accountUser=null;accountExpiry=0;syncAccount();accountMode('login')}catch(e){$('accountNotice').textContent='خروج از سرور ناموفق بود؛ دوباره تلاش کنید.'}finally{accountBusy=false}};
 $('accountForm').onsubmit=async e=>{e.preventDefault();if(accountBusy)return;accountBusy=true;const mode=accountState,email=$('accountEmail').value.trim().toLowerCase(),username=$('accountName').value.trim(),password=$('accountPassword').value;const btn=$('accountSubmit');btn.disabled=true;try{if(mode==='change'){const newPassword=$('newPass').value;if(newPassword!==$('againPass').value)throw Error('تکرار رمز با رمز جدید یکی نیست.');if(newPassword===password)throw Error('رمز جدید باید با رمز فعلی فرق داشته باشد.');await accountRequest('change-password',{email,password,newPassword});accountToken=accountUser=null;accountExpiry=0;syncAccount();accountMode('login');$('accountNotice').textContent='رمز تغییر کرد. با رمز جدید وارد شو.'}else if(mode==='signup'){await accountRequest('register',{username,email,password});accountMode('login');$('accountNotice').textContent='درخواست ثبت‌نام ارسال شد. اکنون با ایمیل و رمز خود وارد شوید.'}else{const result=await accountRequest('login',{email,password});if(!result.user||typeof result.user.username!=='string'||!(/^[a-f0-9]{64}$/).test(result.token)||!Number.isFinite(result.expires_in))throw Error('پاسخ ورود نامعتبر است.');accountToken=result.token;accountUser=result.user;accountExpiry=Date.now()+Math.min(result.expires_in,604800)*1000;syncAccount();accountMode('profile');$('accountNotice').textContent='وارد شدی. با رفرش همین تب وارد می‌مانی.';window.dispatchEvent(new Event('cpSigned'))}}catch(err){$('accountNotice').textContent=err.message==='Failed to fetch'||err.name==='AbortError'?'اتصال به سرور برقرار نشد.':err.message||'خطا در اتصال.'}finally{accountBusy=false;btn.disabled=false;clearNewFields();$('accountPassword').value=''}};setupDesk();
-try{const saved=sessionStorage.getItem(sessionKey);if(/^[a-f0-9]{64}$/.test(saved)){accountToken=saved;accountExpiry=Date.now()+20000;refreshLogin(saved)}else syncAccount()}catch{syncAccount()}
-let lastTouch=0;function touchLogin(){if(accountToken&&!accountBusy&&Date.now()-lastTouch>900000){lastTouch=Date.now();refreshLogin(accountToken)}}
-for(const ev of ['pointerdown','keydown','focus'])window.addEventListener(ev,touchLogin);
+try{const saved=sessionStorage.getItem(sessionKey);if(/^[a-f0-9]{64}$/.test(saved)){accountToken=saved;refreshLogin(saved);syncAccount()}else syncAccount()}catch{syncAccount()}
+let lastTouch=0;function touchLogin(){if(accountToken&&!accountBusy&&(!currentUser()||Date.now()-lastTouch>900000)){lastTouch=Date.now();refreshLogin(accountToken)}}
+for(const ev of ['pointerdown','keydown','focus','online','pageshow'])window.addEventListener(ev,touchLogin);
 function cpReadLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
 function cpWriteLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
 const cpPlusKey='craftplug-plus-interest-v1';function cpPlusDraw(){const on=cpReadLocal(cpPlusKey,false)===true;$('cpPlusInterest').textContent=on?'حذف علاقه‌مندی':'ذخیره علاقه‌مندی به Plus';$('cpPlusInterest').setAttribute('aria-pressed',String(on));$('cpPlusStatus').textContent=on?'علاقه‌مندی محلی ذخیره شده؛ اشتراک فعال نیست.':'علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.'}
@@ -126,25 +147,24 @@ prizes=[10,40,15,75,20,50,25,100],colors=[['نعنایی',0,'#52e0bf'],['طلا�
 day=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tehran'}),
 key=()=>{const u=currentUser();return u?'cp-club-v1:'+(u.id??u.email??u.username):null},
 read=k=>k?cpReadLocal(k,{xp:0,log:[]}):{xp:0,log:[]},
-spin=get('cpSpin'),result=get('cpResult'),req=get('cpJoin'),status=get('cpJoinStatus');
-let running='',turn=0,sending='',prev='';
+spin=get('cpSpin'),result=get('cpResult'),status=get('cpJoinStatus');
+let running='',turn=0,prev='';
 prizes.forEach((v,i)=>{const b=document.createElement('b');b.style.transform='rotate('+i*45+'deg)';b.textContent=num(v);get('cpDisc').append(b)});
 function paint(){
  const u=currentUser(),k=key(),a=read(k),done=a.day===day(),busy=!!running;
  prev=JSON.stringify([k,day()]);get('cpWho').textContent=u?'سلام، '+u.username:'پنل کاربری';
  get('cpBalance').textContent=k?num(a.xp)+' XP':'—';
  get('cpLevel').textContent=k?num(1+Math.floor(a.xp/100)):'—';
- get('cpTier').textContent=u?'سطح '+num(1+Math.floor(a.xp/100))+' • '+num(a.xp)+' امتیاز • '+num(100-a.xp%100)+' تا سطح بعدی':'برای گرفتن جایزه و ثبت درخواست اشتراک وارد شو.';
+ get('cpTier').textContent=u?'سطح '+num(1+Math.floor(a.xp/100))+' • '+num(a.xp)+' امتیاز • '+num(100-a.xp%100)+' تا سطح بعدی':accountRestore?'در حال بررسی ورود…':'برای گرفتن جایزه وارد شو.';
  get('cpBar').value=a.xp%100;
  get('plus').style.setProperty('--glow',(colors[a.color]||colors[0])[2]);
  get('cpColors').replaceChildren();
  colors.forEach(([label,min,hex],i)=>{const b=document.createElement('button');b.textContent=label+(min>a.xp?' · '+num(min)+' XP':'');b.disabled=!k||min>a.xp||busy;b.setAttribute('aria-pressed',String((a.color||0)===i));b.onclick=()=>{if(k!==key())return paint();const v=read(k);if(v.xp>=min&&cpWriteLocal(k,{...v,color:i}))paint()};get('cpColors').append(b)});
  get('cpHistory').replaceChildren();for(const item of a.log){const li=document.createElement('li');li.textContent=item.date+' — '+num(item.points)+' امتیاز';get('cpHistory').append(li)}
  if(!a.log.length)get('cpHistory').textContent='هنوز جایزه‌ای نگرفتی.';
- spin.disabled=busy||done;spin.textContent=busy?'در حال چرخش…':done?'فردا دوباره بیا':u?'گردونه رو بچرخون':'ورود برای چرخاندن';
+ spin.disabled=busy||done||(!u&&!!accountRestore);spin.textContent=busy?'در حال چرخش…':done?'فردا دوباره بیا':u?'گردونه رو بچرخون':'ورود برای چرخاندن';
  result.textContent=done?'جایزه امروزت '+num(a.log[0].points)+' امتیازه. نوبت بعدی نیمه‌شب به وقت تهران.':'جایزه امروز بین ۱۰ تا ۱۰۰ امتیازه.';
- req.disabled=busy||!!sending||!!a.ticket;req.textContent=a.ticket?'درخواست ثبت شد':sending?'در حال ارسال…':u?'ارسال درخواست اشتراک ماهانه':'ورود برای درخواست اشتراک';
- status.textContent=a.ticket?'کد پیگیری '+num(a.ticket)+' • پاسخ رو از پشتیبانی ببین. ثبت درخواست به معنی فعال شدن اشتراک نیست.':'درخواست به پشتیبانی ارسال می‌شه. هیچ مبلغی پرداخت یا خودکار تمدید نمی‌شه.';
+ status.textContent=a.ticket?'درخواست قبلی • کد پیگیری '+num(a.ticket):'پرداخت آنلاین فعلاً غیرفعاله.';
 }
 spin.onclick=async()=>{
  const k=key();if(!k)return get('accountOpen').click();if(running)return;
@@ -152,22 +172,13 @@ spin.onclick=async()=>{
  const i=crypto.getRandomValues(new Uint8Array(1))[0]%8,points=prizes[i];
  const log=[{date:new Date().toLocaleDateString('fa-IR',{timeZone:'Asia/Tehran'}),points},...a.log].slice(0,12);
  if(!cpWriteLocal(k,{...a,day:day(),xp:a.xp+points,log})){result.textContent='ذخیره جایزه ممکن نشد. دسترسی مرورگر به حافظه رو بررسی کن.';return}
- running=k;req.disabled=true;spin.disabled=true;spin.textContent='در حال چرخش…';result.textContent='';get('cpColors').querySelectorAll('button').forEach(b=>b.disabled=true);
+ running=k;spin.disabled=true;spin.textContent='در حال چرخش…';result.textContent='';get('cpColors').querySelectorAll('button').forEach(b=>b.disabled=true);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  turn+=1800+(360-i*45-turn%360)%360;get('cpDisc').style.transitionDuration=reduce?'0s':'3s';get('cpDisc').style.transform='rotate('+turn+'deg)';
  setTimeout(()=>{running='';paint()},reduce?0:3040)};
  if(navigator.locks)await navigator.locks.request(k,play);else play()
 };
-req.onclick=async()=>{
- const k=key();if(!k)return get('accountOpen').click();if(sending||read(k).ticket||running)return;
- const nonce=read(k).nonce||crypto.randomUUID();
- cpWriteLocal(k,{...read(k),nonce});sending=k;req.disabled=true;status.textContent='در حال ثبت…';
- try{const res=await accountRequest('tickets',{action:'create',kind:'سفارش',priority:0,subject:'درخواست اشتراک ماهانه CraftPlug Plus',body:'برای اشتراک ماهانه با قیمت پیشنهادی ۹۹٬۰۰۰ تومان درخواست بررسی دارم. لطفاً شرایط فعال‌سازی را اعلام کنید.',nonce},accountToken);
- if(!res.ok||!res.id)throw Error();
- const saved=cpWriteLocal(k,{...read(k),ticket:res.id});sending='';paint();if(!saved&&k===key())status.textContent='کد پیگیری '+num(res.id)+' را یادداشت کن.';
- }catch{sending='';paint();if(k===key())status.textContent='ثبت تأیید نشد. درخواست‌ها رو در پشتیبانی بررسی کن و در صورت نیاز دوباره تلاش کن.'}
-};
-window.addEventListener('cpSigned',paint);window.addEventListener('storage',e=>{if(e.key===key())paint()});
+window.addEventListener('cpSigned',paint);window.addEventListener('cpSessionChecked',paint);window.addEventListener('storage',e=>{if(e.key===key())paint()});
 setInterval(()=>{if(prev!==JSON.stringify([key(),day()]))paint()},1500);paint()
 })();
 </script>
