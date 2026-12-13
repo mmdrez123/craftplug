@@ -64,7 +64,7 @@ export default {async fetch(request,env){
  const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
  if(!token)return json({error:'unauthorized'},401);
  const tokenHash=await digest(token);
- if(path==='/api/auth/support'){
+ if(path==='/api/auth/support'||path==='/api/auth/tickets'){
  const db=env.DB;
  const q=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql);
  const me=await q('SELECT u.id,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?',tokenHash,now).first();
@@ -73,6 +73,58 @@ export default {async fetch(request,env){
  await q('CREATE TABLE IF NOT EXISTS cp_messages(id INTEGER PRIMARY KEY,uid TEXT NOT NULL REFERENCES users(id),sender TEXT NOT NULL REFERENCES users(id),body TEXT NOT NULL,at INTEGER NOT NULL)').run();
  await q('CREATE INDEX IF NOT EXISTS cp_thread ON cp_messages(uid,id)').run();
  const admin=me.role==='admin',staff=admin||!!await q('SELECT uid FROM cp_agents WHERE uid=?',me.id).first();
+ if(path.endsWith('/tickets')){
+ const all=async(sql,...a)=>(await q(sql,...a).all()).results;
+ if(!await q("SELECT name FROM sqlite_master WHERE type='index' AND name='cp_ticket_ready1'").first()){
+ await db.batch([
+ q("CREATE TABLE IF NOT EXISTS cp_tickets(id INTEGER PRIMARY KEY AUTOINCREMENT,uid TEXT NOT NULL REFERENCES users(id),subject TEXT NOT NULL,kind TEXT,priority INTEGER DEFAULT 0,state TEXT DEFAULT 'open',agent TEXT,rating INTEGER,updated INTEGER,legacy TEXT UNIQUE,nonce TEXT UNIQUE)"),
+ q("CREATE TABLE IF NOT EXISTS cp_posts(id INTEGER PRIMARY KEY AUTOINCREMENT,ticket INTEGER NOT NULL REFERENCES cp_tickets(id),sender TEXT NOT NULL REFERENCES users(id),body TEXT NOT NULL,at INTEGER,staff INTEGER,nonce TEXT UNIQUE)")]);await db.batch([q("CREATE INDEX IF NOT EXISTS cp_posts_ticket ON cp_posts(ticket,id)"),
+ q("CREATE INDEX IF NOT EXISTS cp_ticket_ready1 ON cp_tickets(uid,updated)")]);
+ }
+ await q("INSERT OR IGNORE INTO cp_tickets(uid,subject,kind,updated,legacy,state) SELECT m.uid,'گفت‌وگوی قبلی','عمومی',m.at,m.uid,CASE WHEN m.sender=m.uid THEN 'open' ELSE 'answered' END FROM cp_messages m WHERE m.id IN (SELECT MAX(id) FROM cp_messages GROUP BY uid) AND NOT EXISTS(SELECT 1 FROM cp_tickets t WHERE t.legacy=m.uid)").run();
+ const denied=()=>json({error:'forbidden'},403),bad=()=>json({error:'invalid_input'},400);
+ const team=staff?await all("SELECT u.id,u.username FROM users u WHERE role='admin' OR EXISTS(SELECT 1 FROM cp_agents a WHERE a.uid=u.id)"):[];
+ const agents=admin?await all('SELECT u.email FROM cp_agents a JOIN users u ON a.uid=u.id WHERE u.role=?','user'):[];
+ const params=new URL(request.url).searchParams;
+ if(method==='GET'){
+ const rows=await all("SELECT t.id,t.subject,t.kind,t.state,t.updated,t.priority,t.rating,t.agent,t.uid=? AS mine,t.agent=? AS assigned,u.username,a.username AS handler FROM cp_tickets t JOIN users u ON u.id=t.uid LEFT JOIN users a ON a.id=t.agent "+(staff?'':'WHERE t.uid=? ')+"ORDER BY t.updated DESC,t.id DESC",me.id,me.id,...(staff?[]:[me.id]));
+ const selected=Number(params.get('id'));
+ const messages=selected&&rows.some(r=>r.id===selected)?await all("SELECT p.body,p.at,p.staff,u.username FROM (SELECT id,sender,body,at,staff,1 AS phase FROM cp_posts WHERE ticket=? UNION ALL SELECT m.id,m.sender,m.body,m.at,m.sender<>m.uid,0 FROM cp_messages m JOIN cp_tickets t ON m.uid=t.legacy WHERE t.id=?) p JOIN users u ON u.id=p.sender ORDER BY p.at,p.phase,p.id",selected,selected):[];
+ return json({staff,admin,team,agents,rows,messages});
+ }
+ if(method!=='POST'||!await limit(db,'tickets:'+me.id,30,now))return json({error:'too_many_attempts'},429);
+ const raw=await request.text();if(raw.length>16000)return bad();
+ let b;try{b=JSON.parse(raw)}catch{return bad()}
+ if(!b)return bad();
+ const body=typeof b.body==='string'?b.body.trim():'';
+ if(['create','reply'].includes(b.action)){
+ if(!body||body.length>2200||!/^[a-f0-9-]{36}$/.test(b.nonce))return bad();
+ const key=me.id+':'+b.nonce;
+ if(b.action==='create'){
+ if(typeof b.subject!=='string'||!b.subject.trim()||b.subject.length>100||!['عمومی','نصب و تنظیمات','حساب کاربری','سفارش','استودیو','گزارش خطا'].includes(b.kind))return bad();
+ await db.batch([q('INSERT OR IGNORE INTO cp_tickets(uid,subject,kind,priority,updated,nonce) VALUES(?,?,?,?,?,?)',me.id,b.subject.trim(),b.kind,b.priority===1?1:0,now,key),
+ q('INSERT OR IGNORE INTO cp_posts(ticket,sender,body,at,staff,nonce) SELECT id,?,?,?,0,? FROM cp_tickets WHERE nonce=?',me.id,body,now,key,key)]);
+ const ticket=await q('SELECT id FROM cp_tickets WHERE nonce=?',key).first();return json({ok:true,id:ticket.id});
+ }
+ }
+ if(!Number.isSafeInteger(b.id))return bad();
+ const t=await q('SELECT * FROM cp_tickets WHERE id=?',b.id).first();
+ if(!t||(!staff&&t.uid!==me.id))return denied();
+ const operator=staff&&t.uid!==me.id;
+ if(b.action==='reply'){
+ const key=me.id+':r:'+b.nonce;
+ await db.batch([q("INSERT OR IGNORE INTO cp_posts(ticket,sender,body,at,staff,nonce) SELECT id,?,?,?,?,? FROM cp_tickets WHERE id=? AND state<>'closed'",me.id,body,now,+operator,key,b.id),
+ q("UPDATE cp_tickets SET state=?,updated=?,agent=COALESCE(agent,?) WHERE id=? AND changes()=1",operator?'answered':'open',now,operator?me.id:null,b.id)]);
+ if(!await q('SELECT id FROM cp_posts WHERE nonce=? AND ticket=?',key,b.id).first())return bad();
+ }else if(b.action==='assign'&&staff&&(b.agent===null||team.some(a=>a.id===b.agent))){
+ await q("UPDATE cp_tickets SET agent=?,updated=? WHERE id=?",b.agent,now,b.id).run();
+ }else if(b.action==='rate'&&t.uid===me.id&&t.state==='closed'&&[1,2,3,4,5].includes(b.rating)){
+ await q("UPDATE cp_tickets SET rating=? WHERE id=? AND state='closed'",b.rating,b.id).run();
+ }else if(b.action==='state'&&(['closed','open'].includes(b.state)||(staff&&b.state==='working'))){
+ await q("UPDATE cp_tickets SET state=?,updated=?,rating=NULL WHERE id=? AND state<>?",b.state,now,b.id,b.state).run();
+ }else return denied();
+ return json({ok:true,id:b.id});
+ }
  if(method==='POST'){
  if(!await limit(db,'support:'+me.id,60,now))return json({error:'limit'},429);
  const raw=await request.text();if(raw.length>14000)return json({error:'size'},413);
