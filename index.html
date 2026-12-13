@@ -286,7 +286,11 @@ function setupDesk(){
  }
  document.querySelectorAll('[data-cphelp]').forEach(a=>{a.style.removeProperty('display');a.onclick=e=>{e.preventDefault();openDesk()}});
  window.addEventListener('hashchange',()=>{if(location.hash==='#support')openDesk();else if(desk.open)desk.close()});
- window.addEventListener('cpSessionChecked',()=>{if(!currentUser()&&pending)openDesk()});
+ window.addEventListener('cpSessionChecked',()=>{
+  if(currentUser()||!pending)return;
+  pending=false;
+  showAccountDialog();
+ });
  window.addEventListener('cpSigned',()=>{if(pending||location.hash==='#support')openDesk()});
  if(location.hash==='#support')setTimeout(()=>{if(!desk.open&&!accountDialog.open)openDesk()},1600);
 }
@@ -356,13 +360,29 @@ function refreshLogin(token){
  accountRestore=request;
  return request;
 }
-function syncAccount(){const u=currentUser();$('accountOpen').querySelector('span').textContent=u?u.username:accountRestore?'در حال بررسی ورود…':'ورود / ثبت‌نام';$('accountOpen').setAttribute('aria-label',u?'حساب کاربری':'ورود و ثبت نام')}
+function syncAccount(){
+ const user=currentUser(),button=$('accountOpen');
+ const label=user?user.username:accountRestore?'در حال بررسی ورود…':accountToken?'بررسی دوبارهٔ حساب':'ورود / ثبت‌نام';
+ button.querySelector('span').textContent=label;
+ button.setAttribute('aria-label',user?'حساب کاربری':label);
+}
 function clearNewFields(){for(const id of ['newPass','againPass'])$(id).value=''}
 accountDialog.addEventListener('close',clearNewFields);
 $('changeTab').onclick=()=>{if(!accountBusy)accountMode('change')};
 function accountMode(mode){const changing=mode==='change';clearNewFields();$('changeTab').hidden=mode!=='login';$('newFields').hidden=!changing;for(const id of ['newPass','againPass'])$(id).required=changing;accountState=mode;const u=currentUser(),profile=mode==='profile'&&!!u;$('accountForm').hidden=profile;$('accountProfile').hidden=!profile;document.querySelector('.account-tabs').hidden=profile;$('accountTitle').textContent=profile?'حساب کاربری':mode==='signup'?'ساخت حساب کاربری':'ورود به CraftPlug';$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('nameLabel').hidden=mode!=='signup';$('accountName').required=mode==='signup';$('passwordLabel').hidden=false;$('resetTab').hidden=mode!=='login';$('accountSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود به حساب';$('accountPassword').autocomplete=mode==='signup'?'new-password':'current-password';$('accountPassword').value='';$('accountNotice').textContent=demoNotice;if(changing){$('accountTitle').textContent='تغییر رمز عبور';$('accountSubmit').textContent='ذخیره رمز جدید';$('accountNotice').textContent='رمز فعلی را در کادر اول رمز وارد کن. پس از تغییر، همه دستگاه‌ها از حساب خارج می‌شوند.'}$('passwordLabel').firstChild.textContent=changing?'رمز فعلی':'رمز عبور';if(profile){$('profileName').textContent=u.username;$('profileEmail').textContent=u.email}}
 async function accountRequest(path,body,token){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const headers={};if(body!==undefined)headers['Content-Type']='application/json';if(token)headers.Authorization='Bearer '+token;const response=await fetch('https://super-mouse-3628.sonic222390.workers.dev/api/auth/'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store'});const result=await response.json();if(!response.ok){const errors={unknown:'حساب کاربری پیدا نشد.',limit:'کمی بعد دوباره امتحان کن.',invalid_input:'اطلاعات نامعتبر است؛ رمز حداقل ۱۲ کاراکتر باشد.',invalid_credentials:'ایمیل یا رمز عبور اشتباه است.',too_many_attempts:'تلاش‌های زیاد؛ یک دقیقه بعد دوباره امتحان کنید.',unauthorized:'نشست منقضی شده است.'};throw Object.assign(Error(errors[result.error]||'سرویس حساب در دسترس نیست.'),{status:response.status})}return result}finally{clearTimeout(timer)}}
-$('accountOpen').onclick=async()=>{if(accountToken&&!currentUser())await refreshLogin(accountToken);if(accountDialog.open)return;syncAccount();accountMode(currentUser()?'profile':'login');if(accountToken&&!currentUser())$('accountNotice').textContent='بررسی نشست انجام نشد. برای تلاش دوباره پنجره رو ببند و حساب کاربری رو باز کن.';accountDialog.showModal()};$('accountClose').onclick=()=>{if(!accountBusy)accountDialog.close()};accountDialog.addEventListener('cancel',e=>{if(accountBusy)e.preventDefault()});accountDialog.addEventListener('close',()=>{$('accountPassword').value=''});$('loginTab').onclick=()=>{if(!accountBusy)accountMode('login')};$('signupTab').onclick=()=>{if(!accountBusy)accountMode('signup')};$('resetTab').onclick=()=>{$('accountNotice').textContent='بازیابی رمز از طریق ایمیل هنوز فعال نیست.'};$('accountLogout').onclick=async()=>{if(accountBusy)return;accountBusy=true;try{const token=accountToken;if(token)await accountRequest('logout',{},token);forgetSession(token);accountToken=null;accountUser=null;accountExpiry=0;syncAccount();accountMode('login')}catch(e){$('accountNotice').textContent='خروج از سرور ناموفق بود؛ دوباره تلاش کنید.'}finally{accountBusy=false}};
+function showAccountDialog(){
+ if(accountDialog.open)return;
+ syncAccount();
+ accountMode(currentUser()?'profile':'login');
+ if(accountToken&&!currentUser())$('accountNotice').textContent='بررسی نشست انجام نشد. برای تلاش دوباره پنجره رو ببند و حساب کاربری رو باز کن.';
+ accountDialog.showModal();
+}
+$('accountOpen').onclick=async()=>{
+ if(accountToken&&!currentUser())await refreshLogin(accountToken);
+ showAccountDialog();
+};
+$('accountClose').onclick=()=>{if(!accountBusy)accountDialog.close()};accountDialog.addEventListener('cancel',e=>{if(accountBusy)e.preventDefault()});accountDialog.addEventListener('close',()=>{$('accountPassword').value=''});$('loginTab').onclick=()=>{if(!accountBusy)accountMode('login')};$('signupTab').onclick=()=>{if(!accountBusy)accountMode('signup')};$('resetTab').onclick=()=>{$('accountNotice').textContent='بازیابی رمز از طریق ایمیل هنوز فعال نیست.'};$('accountLogout').onclick=async()=>{if(accountBusy)return;accountBusy=true;try{const token=accountToken;if(token)await accountRequest('logout',{},token);forgetSession(token);accountToken=null;accountUser=null;accountExpiry=0;syncAccount();accountMode('login')}catch(e){$('accountNotice').textContent='خروج از سرور ناموفق بود؛ دوباره تلاش کنید.'}finally{accountBusy=false}};
 $('accountForm').onsubmit=async e=>{e.preventDefault();if(accountBusy)return;accountBusy=true;const mode=accountState,email=$('accountEmail').value.trim().toLowerCase(),username=$('accountName').value.trim(),password=$('accountPassword').value;const btn=$('accountSubmit');btn.disabled=true;try{if(mode==='change'){const newPassword=$('newPass').value;if(newPassword!==$('againPass').value)throw Error('تکرار رمز با رمز جدید یکی نیست.');if(newPassword===password)throw Error('رمز جدید باید با رمز فعلی فرق داشته باشد.');await accountRequest('change-password',{email,password,newPassword});forgetSession(accountToken);accountToken=accountUser=null;accountExpiry=0;syncAccount();accountMode('login');$('accountNotice').textContent='رمز تغییر کرد. با رمز جدید وارد شو.'}else if(mode==='signup'){await accountRequest('register',{username,email,password});accountMode('login');$('accountNotice').textContent='درخواست ثبت‌نام ارسال شد. اکنون با ایمیل و رمز خود وارد شوید.'}else{const result=await accountRequest('login',{email,password});if(!result.user||typeof result.user.username!=='string'||!(/^[a-f0-9]{64}$/).test(result.token)||!Number.isFinite(result.expires_in))throw Error('پاسخ ورود نامعتبر است.');accountToken=result.token;rememberSession(accountToken);accountUser=result.user;accountExpiry=Date.now()+Math.min(result.expires_in,604800)*1000;syncAccount();accountMode('profile');$('accountNotice').textContent='وارد شدی. نشست ورود در همین مرورگر ذخیره شد.';window.dispatchEvent(new Event('cpSigned'))}}catch(err){$('accountNotice').textContent=err.message==='Failed to fetch'||err.name==='AbortError'?'اتصال به سرور برقرار نشد.':err.message||'خطا در اتصال.'}finally{accountBusy=false;btn.disabled=false;clearNewFields();$('accountPassword').value=''}};setupDesk();
 restoreSavedSession();
 window.addEventListener('storage',event=>{
@@ -556,9 +576,13 @@ const hero=document.querySelector('.hero');if(hero){const layer=document.createE
 })();
 </script><script>
 document.getElementById('cpDashboard').onclick=()=>location.assign('dashboard.html');
-const openAccountForm=$('accountOpen').onclick;
-$('accountOpen').onclick=event=>event?.isTrusted&&currentUser()?location.assign('dashboard.html'):openAccountForm();
-$('mobileAccount').onclick=()=>currentUser()?location.assign('dashboard.html'):openAccountForm();
+async function openStoreAccount(){
+ if(accountToken&&!currentUser())await refreshLogin(accountToken);
+ if(currentUser()&&!$('helpDesk').open)location.assign('dashboard.html');
+ else if(!$('helpDesk').open)showAccountDialog();
+}
+$('accountOpen').onclick=event=>event?.isTrusted?openStoreAccount():showAccountDialog();
+$('mobileAccount').onclick=openStoreAccount;
 if(location.hash==='#club-favorites')openFavorites();
 const homeMenu=$('cpHomeMenu');
 homeMenu.addEventListener('click',event=>{if(event.target.closest('a'))homeMenu.open=false});
