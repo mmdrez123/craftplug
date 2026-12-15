@@ -1,0 +1,58 @@
+.workshop{--edge:#8299bd47;--tint:#649abb10;--aqua:#63eace;--ink:#ebf4ff;--paper:#101d31;color:var(--ink);font-size:14px;line-height:1.9}
+[data-theme=light] .workshop{--ink:#123252;--aqua:#00796d;--paper:white}
+.workshop .wb-summary,.workshop .wb-extras,.fit-caption,.fit-controls label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.workshop .wb-summary,.fit-caption{justify-content:space-between}
+.workshop .wb-summary{margin:12px 0}
+.workshop .wb-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.workshop :is(select,button:not(.primary),.wb-extras label){font:inherit;border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:11px;padding:7px 12px;cursor:pointer;min-height:40px}
+.workshop select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
+.workshop :is(button:not(.primary):hover,label:has(:checked)){border-color:var(--aqua);color:var(--aqua);background:var(--tint)}
+.workshop input{accent-color:#0bb89d;vertical-align:middle}
+.workshop label[hidden]{display:none}
+.workshop .wb-extras label{font-size:13px}
+#kitList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px}
+#kitList article{display:flex;align-items:center;gap:12px;position:relative;padding:16px;border:1px solid var(--edge);border-radius:14px;background:var(--tint)}
+#kitList article img{width:44px;height:44px;object-fit:contain}
+#kitList article div{flex:1;min-width:0;overflow-wrap:anywhere}
+#kitList article :is(small,strong){display:block;text-align:right}
+#kitList article small{opacity:.83;line-height:1.6}
+#kitList article button{font-size:12px;padding:5px 9px}
+#kitList article span{position:absolute;top:3px;right:4px;background:#0f3753;color:white;border-radius:20px;min-width:20px;line-height:20px;text-align:center;font-size:11px}
+#kitWarning{white-space:pre-line;font-size:13px}
+#kitWarning:empty{display:none}
+#fitting{width:min(1160px,96vw);max-width:96vw;max-height:92dvh;overflow:auto;background:var(--paper);border:1px solid var(--edge);border-radius:22px;padding:clamp(12px,2vw,26px);margin:auto;color:var(--ink)}
+#fitting::backdrop{background:#030b1bcc;backdrop-filter:blur(5px)}
+#fitting h2{margin:0;font-size:clamp(18px,2vw,26px)}
+#fitting .wb-summary{margin-top:0}
+#fitting p{font-size:13px;margin:0 0 15px}
+#fitClose{font-size:20px;line-height:1}
+#fitPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#fitPair section{min-width:0;display:grid;gap:10px}
+.fit-photo{border-radius:14px;overflow:hidden;background:#081222;height:clamp(210px,30vw,410px);display:grid;place-items:center;min-width:0;position:relative}
+.fit-photo.magnified{touch-action:none;cursor:grab}
+.fit-photo.magnified:active{cursor:grabbing}
+.fit-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+#fitScale{direction:ltr;min-width:42px}
+#fitting .fit-controls{justify-content:flex-start;background:var(--tint);padding:10px;border-radius:12px}
+#fitting .fit-controls label{flex:1;min-width:165px}
+#fitZoom{flex:1;min-width:50px}
+body:has(#fitting[open]){overflow:hidden}
+@media(max-width:680px){
+ .workshop .wb-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .workshop .wb-options label:first-child{grid-column:1/-1}
+ .workshop .wb-extras{gap:5px}
+ .workshop .wb-extras label{font-size:12px;padding:6px}
+ #kitList article{gap:7px;padding:12px}
+ #kitList article img{width:32px;height:32px}
+ #fitPair{grid-template-columns:1fr;gap:12px}
+ #fitPair section{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ #fitPair .fit-photo{grid-row:2;grid-column:1/-1;height:clamp(140px,24dvh,240px)}
+ #fitPair small{display:none}
+ #fitting select,#fitting button:not(#fitClose){font-size:12px;padding:5px 8px;min-height:35px;margin:0}
+ #fitting .fit-controls{gap:5px;padding:6px}
+ #fitting .fit-controls label{flex-basis:100%}
+}
+#builder .workshop p{color:var(--ink)}
+#builder .workshop label[hidden]{display:none}
+#kitList article strong{line-height:1.55}
+#fitting .fit-photo:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
