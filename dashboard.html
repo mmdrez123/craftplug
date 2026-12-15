@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://mmdrez123.github.io/craftplug/dashboard.html"><meta name="theme-color" content="#080f1e">
 <meta name="description" content="کرفت پلاگ (CraftPlug)؛ فروشگاه تخصصی پلاگین‌های ماینکرفت برای سرورهای ایرانی.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="robots" content="noindex,follow">
 <title>پنل کاربری | CraftPlug</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
@@ -93,8 +95,8 @@
   }
 }
 </style><script src="theme.js"></script>
-<link rel="stylesheet" href="theme.css"></head><body class="dashboard"><div class="dash-layout"><aside class="dash-side"><details open><summary><span class="dash-icon" aria-hidden="true"><i></i><i></i><i></i></span>پنل کاربری</summary>
-<nav class="dash-menu" aria-label="منوی پنل"><button type="button" id="accountOpen"><span>ورود / ثبت‌نام</span></button><a href="#cpWallet">کیف پول و امتیاز</a><a href="#cpSpinCard">گردونه شانس</a><a href="#cpMembership">اشتراک Plus</a><a href="./#club-favorites">علاقه‌مندی‌ها</a><a href="./#club-cart">سبد خرید</a><a href="./#support">پیگیری درخواست‌ها</a><a href="./#products">بازگشت به فروشگاه</a></nav></details><button type="button" id="themeSwitch" aria-label="تغییر تم"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button></aside><main id="plus"><style>
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="store.css"></head><body class="dashboard"><div class="dash-layout"><aside class="dash-side"><details open><summary><span class="dash-icon" aria-hidden="true"><i></i><i></i><i></i></span>پنل کاربری</summary>
+<nav class="dash-menu" aria-label="منوی پنل"><button type="button" id="accountOpen"><span>ورود / ثبت‌نام</span></button><a href="#profile">پروفایل سرور</a><a href="#orders">سفارش‌ها</a><a href="#inbox">اعلان‌ها <b id="unread"></b></a><a hidden id="adminLink" href="#admin">مدیریت فروشگاه</a><a href="#cpWallet">کیف پول و امتیاز</a><a href="#cpSpinCard">گردونه شانس</a><a href="#cpMembership">اشتراک Plus</a><a href="./#club-favorites">علاقه‌مندی‌ها</a><a href="./#club-cart">سبد خرید</a><a href="./#support">پیگیری درخواست‌ها</a><a href="./#products">بازگشت به فروشگاه</a></nav></details><button type="button" id="themeSwitch" aria-label="تغییر تم"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button></aside><main id="plus"><style>
 #plus{scroll-margin-top:94px;--glow:#52e0bf}
 #plus .club-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
 #plus .club-card{background:radial-gradient(ellipse at 10% 0%,#183959,transparent 70%),#0c182b;border:1px solid #264666;border-radius:22px;padding:clamp(16px,3vw,32px);color:#eff9ff;min-width:0}
@@ -116,6 +118,7 @@
 #cpHistory li{padding:6px 0;border-bottom:1px solid #253b54}
 @media(max-width:760px){#plus .club-grid{grid-template-columns:1fr}}
 </style>
+<div id="profile" class="cp2 sheet"></div>
 <div class="club-grid">
 <article class="club-card"><h3 id="cpWho">پنل کاربری</h3>
 <p id="cpTier"></p><progress id="cpBar" max="100" value="0"></progress>
@@ -125,13 +128,16 @@
 <small>امتیاز و رنگ پنل برای هر حساب فقط در همین مرورگر ذخیره می‌شن و ارزش نقدی ندارن.</small>
 </article>
 <article class="club-card club-wheel" id="cpSpinCard"><h3>گردونه شانس روزانه</h3><small>هر روز یک بار رایگان • هر ۱۰۰ امتیاز، یک سطح بالاتر</small>
-<div id="cpRim" aria-hidden="true"><div id="cpDisc"></div><strong>XP</strong></div>
+<small id="streak"></small><div id="cpRim" aria-hidden="true"><div id="cpDisc"></div><strong>XP</strong></div>
 <button class="btn primary" id="cpSpin">گردونه رو بچرخون</button>
 <p id="cpResult" role="status"></p></article></div>
 <article class="club-card" id="cpWallet"><h3>کیف پول</h3>
 <div class="dash-metrics"><div class="dash-metric">موجودی امتیاز<b id="cpBalance">—</b></div><div class="dash-metric">سطح کاربری<b id="cpLevel">—</b></div><div class="dash-metric">موجودی نقدی<b>غیرفعال</b></div></div>
 <p>فعال‌سازی موجودی نقدی و شارژ کیف پول به اتصال پرداخت نیاز داره.</p>
-<strong>آخرین دریافت‌ها</strong><ul id="cpHistory"></ul></article><h2 id="cpMembership">اشتراک CraftPlug Plus</h2><div class="cp-plusgrid"><article class="cp-plan"><h3>FREE</h3><strong>رایگان</strong><ul><li>دسترسی به کاتالوگ و منابع رایگان</li><li>مقایسه پلاگین‌ها</li><li>راهنمای CraftAI</li></ul><a class="btn outline" href="./#products">مشاهده پلاگین‌ها</a></article><article class="cp-plan premium"><div class="eyebrow">★ PREMIUM</div><h3>CRAFTPLUG PLUS</h3><strong>۹۹٬۰۰۰ تومان / ماه</strong><p class="cp-marketnote">اشتراک یک‌ماهه • برای افزودن به سبد خرید از دکمهٔ زیر استفاده کن.</p><ul><li>محصولات منتخب ویژه</li><li>تخفیف‌های اختصاصی</li><li>کانفیگ‌های منتخب</li><li>نشان ویژه و پشتیبانی اولویت‌دار</li></ul><a class="btn primary" href="./?add=craftplug-plus-monthly#club-cart">افزودن اشتراک به سبد خرید</a><p class="cp-marketnote" role="status" id="cpJoinStatus"></p><button class="btn outline" id="cpPlusInterest" type="button">ذخیره علاقه‌مندی به Plus</button><p class="cp-marketnote" id="cpPlusStatus" role="status">علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.</p></article></div></main></div><dialog id="accountDialog" class="download-dialog account-dialog"><button class="close-download" id="accountClose" aria-label="بستن">×</button><div class="account-heading"><div class="account-symbol">CP</div><h2 id="accountTitle">ورود به CraftPlug</h2><p>حساب کاربری آزمایشی</p></div><div class="account-tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ثبت‌نام</button></div><form id="accountForm"><label id="nameLabel" hidden>نام کاربری<input id="accountName" maxlength="40" autocomplete="username" placeholder="نام کاربری"></label><label>ایمیل<input type="email" id="accountEmail" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label><label id="passwordLabel">رمز عبور<input type="password" id="accountPassword" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="رمز عبور"></label><div id="newFields" hidden><label>رمز جدید<input id="newPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="حداقل ۱۲ کاراکتر"></label><label>تکرار رمز جدید<input id="againPass" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label></div><button type="button" class="reset-link" id="changeTab">تغییر رمز عبور</button><button type="button" class="reset-link" id="resetTab">راهنمای بازیابی رمز</button><button type="submit" class="btn primary full" id="accountSubmit">ورود به حساب</button></form><div id="accountProfile" hidden><p id="profileName"></p><p id="profileEmail"></p><button class="btn outline full" id="accountLogout">خروج از حساب</button></div><p class="account-notice" id="accountNotice" role="status">حساب آنلاین؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست.</p></dialog><script>
+<strong>آخرین دریافت‌ها</strong><ul id="cpHistory"></ul></article><div class="cp2 sheet" id="inbox"></div>
+<div class="cp2 sheet" id="orders"></div>
+<div class="cp2 sheet" id="admin" hidden></div>
+<h2 id="cpMembership">اشتراک CraftPlug Plus</h2><div class="cp-plusgrid"><article class="cp-plan"><h3>FREE</h3><strong>رایگان</strong><ul><li>دسترسی به کاتالوگ و منابع رایگان</li><li>مقایسه پلاگین‌ها</li><li>راهنمای CraftAI</li></ul><a class="btn outline" href="./#products">مشاهده پلاگین‌ها</a></article><article class="cp-plan premium"><div class="eyebrow">★ PREMIUM</div><h3>CRAFTPLUG PLUS</h3><strong>۹۹٬۰۰۰ تومان / ماه</strong><p class="cp-marketnote">اشتراک یک‌ماهه • برای افزودن به سبد خرید از دکمهٔ زیر استفاده کن.</p><ul><li>محصولات منتخب ویژه</li><li>تخفیف‌های اختصاصی</li><li>کانفیگ‌های منتخب</li><li>نشان ویژه و پشتیبانی اولویت‌دار</li></ul><a class="btn primary" href="./?add=craftplug-plus-monthly#club-cart">افزودن اشتراک به سبد خرید</a><p class="cp-marketnote" role="status" id="cpJoinStatus"></p><button class="btn outline" id="cpPlusInterest" type="button">ذخیره علاقه‌مندی به Plus</button><p class="cp-marketnote" id="cpPlusStatus" role="status">علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.</p></article></div></main></div><dialog id="accountDialog" class="download-dialog account-dialog"><button class="close-download" id="accountClose" aria-label="بستن">×</button><div class="account-heading"><div class="account-symbol">CP</div><h2 id="accountTitle">ورود به CraftPlug</h2><p>حساب کاربری آزمایشی</p></div><div class="account-tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ثبت‌نام</button></div><form id="accountForm"><label id="nameLabel" hidden>نام کاربری<input id="accountName" maxlength="40" autocomplete="username" placeholder="نام کاربری"></label><label>ایمیل<input type="email" id="accountEmail" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label><label id="passwordLabel">رمز عبور<input type="password" id="accountPassword" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="رمز عبور"></label><div id="newFields" hidden><label>رمز جدید<input id="newPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="حداقل ۱۲ کاراکتر"></label><label>تکرار رمز جدید<input id="againPass" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label></div><button type="button" class="reset-link" id="changeTab">تغییر رمز عبور</button><button type="button" class="reset-link" id="resetTab">راهنمای بازیابی رمز</button><button type="submit" class="btn primary full" id="accountSubmit">ورود به حساب</button></form><div id="accountProfile" hidden><p id="profileName"></p><p id="profileEmail"></p><button class="btn outline full" id="accountLogout">خروج از حساب</button></div><p class="account-notice" id="accountNotice" role="status">حساب آنلاین؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست.</p></dialog><script>
 const $=id=>document.getElementById(id);
 const accountDialog=$('accountDialog'),demoNotice='حساب آنلاین CraftPlug؛ تأیید ایمیل و بازیابی رمز هنوز فعال نیست. برای آزمایش از رمز اختصاصی استفاده کنید.';
 let accountState='login',accountUser=null,accountToken=null,accountBusy=false,accountExpiry=0;
@@ -198,6 +204,7 @@ function refreshLogin(token){
  return request;
 }
 function syncAccount(){
+ window.dispatchEvent(new Event('cpIdentity'));
  const user=currentUser(),button=$('accountOpen');
  const label=user?user.username:accountToken?'حساب کاربری':'ورود / ثبت‌نام';
  button.querySelector('span').textContent=label;
@@ -257,14 +264,18 @@ function paint(){
  if(!a.log.length)get('cpHistory').textContent='هنوز جایزه‌ای نگرفتی.';
  spin.disabled=busy||done||(!u&&!!accountRestore);spin.textContent=busy?'در حال چرخش…':done?'فردا دوباره بیا':u?'گردونه رو بچرخون':'ورود برای چرخاندن';
  result.textContent=done?'جایزه امروزت '+num(a.log[0].points)+' امتیازه. نوبت بعدی نیمه‌شب به وقت تهران.':'جایزه امروز بین ۱۰ تا ۱۰۰ امتیازه.';
+ get('streak').textContent='حضور پیاپی: '+num(done?a.streak||1:0)+' روز • هر هفت روز متوالی ۵۰ امتیاز اضافه';
  status.textContent=a.ticket?'درخواست قبلی • کد پیگیری '+num(a.ticket):'پرداخت آنلاین فعلاً غیرفعاله.';
 }
 spin.onclick=async()=>{
  const k=key();if(!k)return get('accountOpen').click();if(running)return;
  const play=()=>{if(key()!==k)return paint();const a=read(k);if(a.day===day())return paint();
  const i=crypto.getRandomValues(new Uint8Array(1))[0]%8,points=prizes[i];
- const log=[{date:new Date().toLocaleDateString('fa-IR',{timeZone:'Asia/Tehran'}),points},...a.log].slice(0,12);
- if(!cpWriteLocal(k,{...a,day:day(),xp:a.xp+points,log})){result.textContent='ذخیره جایزه ممکن نشد. دسترسی مرورگر به حافظه رو بررسی کن.';return}
+ const yesterday=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()-86400000));
+ const streak=a.day===yesterday?(a.streak||1)+1:1;
+ const bonus=streak%7===0?50:0;
+ const log=[{date:new Date().toLocaleDateString('fa-IR',{timeZone:'Asia/Tehran'}),points:points+bonus},...a.log].slice(0,12);
+ if(!cpWriteLocal(k,{...a,day:day(),streak,xp:a.xp+points+bonus,log})){result.textContent='ذخیره جایزه ممکن نشد. دسترسی مرورگر به حافظه رو بررسی کن.';return}
  running=k;spin.disabled=true;spin.textContent='در حال چرخش…';result.textContent='';get('cpColors').querySelectorAll('button').forEach(b=>b.disabled=true);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  turn+=1800+(360-i*45-turn%360)%360;get('cpDisc').style.transitionDuration=reduce?'0s':'3s';get('cpDisc').style.transform='rotate('+turn+'deg)';
@@ -299,4 +310,4 @@ setInterval(()=>{if(prev!==JSON.stringify([key(),day()]))paint()},1500);paint()
     if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
   });
 })();
-</script></body></html>
+</script><script src="store.js"></script></body></html>

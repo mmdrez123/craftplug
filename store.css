@@ -1,0 +1,79 @@
+:root {
+  --surface:#112137;--field:#0b1829;--edge:#2b4662;--focus:#55e2c6;--sub:#abc0d7;
+}
+:root[data-theme=light] {
+  --surface:#fff;--field:#f0f7fd;--edge:#c9deed;--focus:#006e62;--sub:#405e77;
+}
+#adminLink[hidden],.cp2[hidden]{display:none!important}
+.cp2 {font:inherit;color:var(--txt);line-height:1.9;overflow-wrap:anywhere;min-width:0}
+.sheet,.finder,.opinions {
+  margin:16px 0;padding:clamp(14px,2.4vw,28px);border:1px solid var(--edge);
+  background:var(--surface);border-radius:20px;scroll-margin-top:28px
+}
+body .cp2 :is(input,textarea,select,button) {
+  font:inherit;font-size:13px;border:1px solid var(--edge);
+  border-radius:11px;background:var(--field);color:var(--txt);padding:9px 13px;
+  min-height:44px;width:100%;min-width:0;max-width:100%;
+}
+.cp2 :is(input,textarea,select):focus-visible,.cp2 button:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+body .cp2 button {
+  background:linear-gradient(115deg,#55e2c6,#67c7ff);border:0;
+  color:#071c2a;font-weight:800;cursor:pointer;width:auto;transition:filter .15s,transform .15s
+}
+.cp2 button:hover {filter:brightness(1.09)}
+.cp2 button:disabled {opacity:.55;cursor:wait}
+.cp2 button + button {margin-inline-start:8px}
+.cp2 label {font-size:12px;display:grid;gap:4px;min-width:0;color:var(--sub)}
+.cp2 small,.cp2 p,.cp2 article small {display:block;color:var(--sub);font-size:13px;margin:6px 0}
+.cp2 small:empty {display:none}
+.cp2 h2,.cp2 h4 {margin:0;font-size:clamp(18px,2vw,24px)}
+.cp2 article {padding:16px 0;border-top:1px solid var(--edge);margin-top:12px}
+.cp2 article b,.cp2 .fresh,.cp2 strong,.orderLink {color:var(--focus)}
+.cp2 .split,.person {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cp2 .split {justify-content:space-between}
+.person span {height:44px;min-width:44px;padding:0 6px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#55e2c6,#66bcff);color:#082239;font-weight:900}
+#inbox a {display:block;font-size:14px;padding-block:12px;border-top:1px solid var(--edge);margin-top:10px}
+#inbox a.fresh:before {content:'●';margin-inline-end:9px}
+#inbox .seen {color:var(--sub)}
+.cp2 details {padding:12px;margin:12px 0;border:1px solid var(--edge);border-radius:14px}
+.cp2 summary {cursor:pointer;font-weight:700}
+.preferences,.productEditor,.finder,#discount {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.preferences,.productEditor {margin-top:14px}
+.productEditor {grid-template-columns:repeat(2,minmax(0,1fr))}
+.productEditor :is(label:first-child,label:last-of-type,small) {grid-column:1/-1}
+.finder {grid-template-columns:repeat(2,minmax(0,1fr)) auto auto;padding:16px;margin-block:12px}
+.finder small {grid-column:1/-1;margin:0}
+#clearFit,.cp2 .split button,.cp2 article button {background:var(--field);color:var(--focus);border:1px solid var(--edge);margin:0}
+.cp2 article button+button {margin-inline-start:8px}
+#discount {grid-template-columns:1fr auto;margin-bottom:12px}
+#orderStatus {overflow-wrap:anywhere}
+.orderLink {display:block;font-size:13px;margin-top:8px}
+#drawer {overflow:auto;overscroll-behavior:contain}
+#items {min-height:110px}
+#checkout:disabled {opacity:.6;cursor:not-allowed}
+#detailDialog .opinions {padding:14px}
+.opinions form {display:grid;gap:8px;margin-top:12px}
+.opinions article p {white-space:pre-wrap}
+body #cards .chips .compatible {background:#bbf6eb!important;color:#08544d!important}
+#cards .card {content-visibility:auto;contain-intrinsic-size:auto 480px}
+@media (max-width:860px) {
+  .finder,.preferences {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cp2.finder button {margin:0;width:100%}
+  .mobilebar :is(a,button) {min-height:46px;min-width:42px}
+  .mobilebar {backdrop-filter:blur(16px)}
+  .filters button {min-height:40px}
+}
+@media(max-width:540px){
+  .productEditor {grid-template-columns:1fr}
+  .cp2 :is(input,textarea,select) {font-size:16px!important;padding-inline:7px!important}
+  .finder,.preferences {gap:8px}
+  .cp2 small {font-size:12px}
+  #drawer {padding:16px}
+  #admin .preferences {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .cp2 button:active {transform:scale(.97)}
+  .cp2 details[open]>*:not(summary),.cp2 .fresh,.opinions article {animation:cpShow .24s ease-out}
+  @keyframes cpShow {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

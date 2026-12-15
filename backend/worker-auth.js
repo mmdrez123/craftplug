@@ -25,6 +25,10 @@ export default {async fetch(request,env){
  try{
  if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',creatorReady:true,passwordChangeReady:true,supportReady:true,authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
  if(method==='GET'&&path==='/api/products'){const {results}=await env.DB.prepare("SELECT id,title,kind,description,price_toman FROM products WHERE status='published' LIMIT 100").all();return json({products:results})}
+ if(path.startsWith('/api/store/')){
+  if(origin&&origin!==ORIGIN&&path!=='/api/store/return')return json({error:'forbidden'},403);
+  return await shop(request,env,json,now);
+ }
  if(!path.startsWith('/api/auth/')&&!path.startsWith('/api/admin/'))return json({error:'not_found'},404);
  if(origin&&origin!==ORIGIN)return json({error:'forbidden'},403);
  if(typeof env.AUTH_PEPPER!=='string'||env.AUTH_PEPPER.length<32)return json({error:'auth_not_configured'},503);
@@ -180,3 +184,152 @@ export default {async fetch(request,env){
  return json({error:'not_found'},404);
  }catch(e){console.error('CraftPlug API failure');return json({error:'service_unavailable'},503)}
 }};
+
+// Store v2. Price, ownership and fulfillment decisions stay on the Worker.
+const plusId='craftplug-plus-monthly';
+const knownPlugins=new Set('luckperms essentialsx worldedit worldguard coreprotect vault viaversion geyser placeholderapi mythicmobs shopgui chestshop tab discordsrv decentholograms gsit spark betterrtp'.split(' '));
+const fileKey=id=>'releases/'+id+'.zip';
+const canPay=env=>!!(env.FILES && env.ZARINPAL_MERCHANT && env.CHECKOUT_ENABLED==='yes');
+async function gateway(env,action,input){
+ const response=await fetch('https://api.zarinpal.com/pg/v4/payment/'+action+'.json',{
+  method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({merchant_id:env.ZARINPAL_MERCHANT,...input}),signal:AbortSignal.timeout(12000)
+ });
+ if(!response.ok)throw Error('gateway');
+ return (await response.json()).data;
+}
+async function shop(request,env,json,now){
+ const url=new URL(request.url),route=url.pathname.slice('/api/store/'.length);
+ const post=request.method==='POST',get=request.method==='GET';
+ const q=(sql,...args)=>args.length?env.DB.prepare(sql).bind(...args):env.DB.prepare(sql);
+ const rows=async(...args)=>(await q(...args).all()).results;
+ const error=(name='invalid',status=400)=>json({error:name},status);
+ const product=url.searchParams.get('product');
+ if(route==='status'&&get){
+  await q('SELECT id FROM cp_orders LIMIT 1').first();
+  return json({version:2,checkout:canPay(env)});
+ }
+ if(route==='reviews'&&get){
+  const summary=await q("SELECT count(*) AS count,avg(rating) AS average FROM cp_reviews WHERE product=? AND state='published'",product).first();
+  return json({...summary,rows:await rows("SELECT rating,comment,updated FROM cp_reviews WHERE product=? AND state='published' ORDER BY updated DESC LIMIT 20",product)});
+ }
+ if(route==='return'&&get){
+  const authority=url.searchParams.get('Authority');
+  const order=await q('SELECT id,total,state FROM cp_orders WHERE authority=?',authority).first();
+  if(!order)return error();
+  if(order.state==='pending'&&url.searchParams.get('Status')==='OK'&&env.ZARINPAL_MERCHANT){
+   await settle(order,authority);
+  }
+  return Response.redirect(ORIGIN+'/craftplug/dashboard.html#orders',303);
+ }
+ async function settle(order,authority){
+  const result=await gateway(env,'verify',{amount:order.total*10,authority});
+  if([100,101].includes(result?.code)&&result.ref_id){
+   await q("UPDATE cp_orders SET state='paid',receipt=?,updated=? WHERE id=? AND authority=? AND state='pending'",String(result.ref_id),now,order.id,authority).run();
+  }
+ }
+ const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
+ const me=token&&await q('SELECT u.id,u.role FROM users u JOIN sessions s ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?',await digest(token),now).first();
+ if(!me)return error('login',401);
+ const admin=me.role==='admin',uid=me.id;
+ if(route.startsWith('admin/')&&!admin)return error('forbidden',403);
+ const fields='id,items,total,coupon,state,created,updated,receipt';
+ const unpack=order=>({...order,items:JSON.parse(order.items)});
+ if(route==='account'&&get){
+  const orders=(await rows('SELECT '+fields+' FROM cp_orders WHERE uid=? ORDER BY created DESC LIMIT 100',uid)).map(unpack);
+  const profile=await q('SELECT platform,version,mode FROM cp_profiles WHERE uid=?',uid).first();
+  const reviews=await rows('SELECT product,state,updated,rating FROM cp_reviews WHERE uid=? ORDER BY updated DESC',uid);
+  const plus=await rows("SELECT updated FROM cp_orders WHERE uid=? AND state='paid' AND EXISTS (SELECT 1 FROM json_each(items) WHERE json_extract(value,'$.id')=?) ORDER BY updated",uid,plusId);
+  return json({orders,profile,reviews,plusUntil:plus.reduce((t,o)=>Math.max(t,o.updated)+30*86400,0)});
+ }
+ if(route==='download'&&get){
+  const order=await q("SELECT items FROM cp_orders WHERE id=? AND uid=? AND state='paid'",url.searchParams.get('order'),uid).first();
+  const item=order&&JSON.parse(order.items).find(x=>x.id===product);
+  if(!item||!item.etag)return error('forbidden',403);
+  const file=await env.FILES?.get(fileKey(product),{onlyIf:{etagMatches:item.etag}});
+  if(!file?.body)return error('file',409);
+  return new Response(file.body,{headers:{'Content-Type':'application/zip','Content-Disposition':'attachment; filename="'+product+'.zip"','Cache-Control':'private, no-store','Access-Control-Allow-Origin':ORIGIN}});
+ }
+ if(route==='admin/overview'&&get){
+  const before=Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER;
+  return json({
+   orders:(await rows('SELECT rowid AS cursor,uid,'+fields+' FROM cp_orders WHERE rowid<? ORDER BY rowid DESC LIMIT 50',before)).map(unpack),
+   coupons:await rows('SELECT * FROM cp_coupons ORDER BY expires DESC LIMIT 100'),
+   reviews:await rows("SELECT * FROM cp_reviews WHERE state='pending' ORDER BY updated LIMIT 100")
+  });
+ }
+ if(!post)return error('not_found',404);
+ if(!await limit(env.DB,'store:'+uid,36,now))return error('busy',429);
+ if(Number(request.headers.get('Content-Length')||0)>8192)return error();
+ const raw=await request.text();
+ if(raw.length>4096)return error();
+ let b;try{b=JSON.parse(raw)}catch{return error()}
+ if(!b||typeof b!=='object')return error();
+ if(route==='profile'){
+  if(!['paper','spigot','bukkit','purpur','folia','velocity','bungeecord','waterfall'].includes(b.platform)||
+    !['Survival','Roleplay','SkyBlock','RPG','Lobby'].includes(b.mode)||typeof b.version!=='string'||!/^\d{1,2}\.\d{1,2}(\.\d{1,2})?$/.test(b.version))return error();
+  await q('INSERT OR REPLACE INTO cp_profiles(uid,platform,version,mode) VALUES(?,?,?,?)',uid,b.platform,b.version,b.mode).run();
+  return json({ok:true});
+ }
+ if(route==='review'){
+  if(typeof b.product!=='string'||typeof b.comment!=='string'||!b.comment.trim()||b.comment.length>600||
+    !Number.isInteger(b.rating)||b.rating<1||b.rating>5)return error();
+  if(!knownPlugins.has(b.product)&&!await q("SELECT id FROM products WHERE id=? AND status='published'",b.product).first())return error();
+  await q("INSERT OR REPLACE INTO cp_reviews VALUES(?,?,?,?,'pending',?)",uid,b.product,b.rating,b.comment.trim(),now).run();
+  return json({ok:true});
+ }
+ if(route==='admin/moderate'){
+  if(!['published','rejected'].includes(b.state))return error();
+  const result=await q("UPDATE cp_reviews SET state=? WHERE uid=? AND product=? AND updated=? AND comment=? AND rating=? AND state='pending'",b.state,b.uid,b.product,b.updated,b.comment,b.rating).run();
+  return result.meta.changes?json({ok:true}):error('stale',409);
+ }
+ if(route==='admin/coupon'){
+  if(typeof b.code!=='string'||!/^[A-Z0-9_-]{3,24}$/.test(b.code)||!Number.isInteger(b.percent)||b.percent<1||b.percent>90||!Number.isSafeInteger(b.expires)||b.expires<0)return error();
+  await q('INSERT OR REPLACE INTO cp_coupons VALUES(?,?,?)',b.code,b.percent,b.expires).run();
+  return json({ok:true});
+ }
+ if(route==='cancel'||route==='verify'){
+  const order=await q('SELECT * FROM cp_orders WHERE id=? AND (uid=? OR ?=1)',b.id,uid,admin?1:0).first();
+  if(!order)return error('missing',404);
+  if(route==='cancel'){
+   const result=await q("UPDATE cp_orders SET state='cancelled',updated=? WHERE id=? AND state='requested'",now,b.id).run();
+   if(!result.meta.changes)return error('stale',409);
+  }else if(order.state==='pending'&&order.authority)await settle(order,order.authority);
+  return json({ok:true});
+ }
+ if(route!=='quote'&&route!=='order')return error('not_found',404);
+ if(!Array.isArray(b.ids)||!b.ids.length||b.ids.length>20||new Set(b.ids).size!==b.ids.length||
+  b.ids.some(id=>typeof id!=='string'||!/^[a-z0-9-]{1,80}$/.test(id)))return error();
+ const items=await rows("SELECT id,title,price_toman AS price FROM products WHERE status='published' AND id IN (SELECT value FROM json_each(?)) ORDER BY id",JSON.stringify(b.ids.filter(id=>id!==plusId)));
+ if(b.ids.includes(plusId))items.push({id:plusId,title:'CraftPlug Plus',price:99000});
+ if(items.length!==b.ids.length||items.some(x=>x.price<1))return error('unavailable',409);
+ const code=String(b.code||'').trim().toUpperCase();
+ const coupon=code&&await q('SELECT percent FROM cp_coupons WHERE code=? AND expires>?',code,now).first();
+ if(code&&!coupon)return error('coupon');
+ const subtotal=items.reduce((sum,x)=>sum+x.price,0);
+ const total=subtotal-Math.floor(subtotal*(coupon?.percent||0)/100);
+ if(!Number.isSafeInteger(total)||total>1e9)return error();
+ let payable=canPay(env)&&!b.ids.includes(plusId);
+ if(payable)for(const item of items){
+  const file=await env.FILES.head(fileKey(item.id));
+  if(!file?.size){payable=false;break}
+  item.etag=file.etag;
+ }
+ if(route==='quote')return json({total,subtotal,payable});
+ if(total!==b.total||payable!==b.payable)return error('stale',409);
+ if(typeof b.nonce!=='string'||!/^[a-f0-9-]{36}$/.test(b.nonce))return error();
+ const id=crypto.randomUUID();
+ const created=await q('INSERT OR IGNORE INTO cp_orders(id,uid,nonce,items,total,coupon,created,updated) VALUES(?,?,?,?,?,?,?,?)',id,uid,b.nonce,JSON.stringify(items),total,code,now,now).run();
+ if(!created.meta.changes){
+  const old=await q('SELECT id,state FROM cp_orders WHERE uid=? AND nonce=?',uid,b.nonce).first();
+  return json(old);
+ }
+ if(payable){
+  const result=await gateway(env,'request',{amount:total*10,currency:'IRR',description:'CraftPlug '+id,callback_url:url.origin+'/api/store/return'});
+  if(result?.code!==100||!/^A[0-9A-Za-z]{35}$/.test(result.authority))return error('gateway',503);
+  const change=await q("UPDATE cp_orders SET authority=?,state='pending' WHERE id=? AND state='requested'",result.authority,id).run();
+  if(!change.meta.changes)return error('stale',409);
+  return json({id,payment:'https://www.zarinpal.com/pg/StartPay/'+result.authority});
+ }
+ return json({id,state:'requested'});
+}
