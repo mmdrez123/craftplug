@@ -83,3 +83,104 @@ body .cp-voice {position:relative;inset:auto;width:fit-content;margin-top:16px;z
 }
 [data-theme=light] #helpDesk .hdOn,[data-theme=light] #hdLog article.staff {background:#c9f3ee!important;color:#083e44}
 [data-theme=light] #helpDesk .hdWarn {color:#924400}
+
+
+/* CraftPlug light-blue visual system */
+:root[data-theme=light] {
+  --bg:#f4f8ff;
+  --light:#edf4fc;
+  --panel:#ffffff;
+  --panel2:#f7fbff;
+  --txt:#102a43;
+  --text:#102a43;
+  --ink:#1d3852;
+  --muted:#526b84;
+  --line:#d5e2ef;
+  --lime:#2563eb;
+  --green:#0f766e;
+  --cp-accent:#2563eb;
+  --soft:#edf5ff;
+  --teal:#2563eb;
+  --blue-ink:#1d4ed8;
+}
+[data-theme=light] body {
+  background:var(--bg);
+  color:var(--txt);
+}
+[data-theme=light] body header {
+  background:rgba(255,255,255,.94);
+  color:var(--txt);
+  border-color:var(--line);
+  box-shadow:0 5px 22px #1e47700a;
+}
+[data-theme=light] .hero {
+  background:
+    radial-gradient(ellipse at 18% 44%,#c9e8ff 0,transparent 46%),
+    linear-gradient(120deg,#fbfdff,#e7f1ff);
+}
+[data-theme=light] header.nav + .hero {background:transparent}
+[data-theme=light] .hero h1,
+[data-theme=light] body :is(h1,h2,h3,.brand,.navlinks) {color:var(--txt)}
+[data-theme=light] .hero p {color:var(--muted)}
+[data-theme=light] .visual {
+  background:radial-gradient(circle at 50% 60%,#d8eaff,#eff6ff 70%);
+}
+[data-theme=light] .visual:before {
+  background-image:
+    linear-gradient(#2563eb0b 1px,transparent 1px),
+    linear-gradient(90deg,#2563eb0b 1px,transparent 1px);
+}
+[data-theme=light] .glyph,
+[data-theme=light] .symbol {color:#2563eb;text-shadow:none}
+[data-theme=light] .art {
+  background:radial-gradient(ellipse at center,#d9edff,#f4f8ff 72%);
+}
+[data-theme=light] .art.purple {
+  background:radial-gradient(ellipse at center,#e6e5ff,#f4f8ff 72%);
+}
+[data-theme=light] .art small {color:#526b84}
+[data-theme=light] .code {
+  background:#f5f9ff!important;
+  color:#163a5d!important;
+  border-color:#cbdced!important;
+}
+[data-theme=light] .mini {
+  background:#f5f9ff;
+  color:var(--txt);
+  border-color:var(--line);
+}
+[data-theme=light] .pill {
+  background:#f1f7ff;
+  color:#315b7e;
+  border-color:#cbdced;
+}
+[data-theme=light] .price {color:#2563eb}
+[data-theme=light] body :is(.primary,.copy,.btn:not(.outline),.cartbtn b) {
+  background:linear-gradient(110deg,#1d4ed8,#2563eb);
+  color:#fff;
+}
+[data-theme=light] body :is(.outline,.btn.outline) {
+  background:#f7fbff;
+  color:#174561;
+  border-color:#cbdced;
+}
+[data-theme=light] .step {background:#fff}
+[data-theme=light] body :is(.warning,.command-pending) {
+  background:#fff7e6;
+  color:#784d0a;
+  border-color:#efd7a7;
+}
+[data-theme=light] body :is(.footer,.foot,.footbottom) {color:#526b84}
+[data-theme=light] body :is(.footer a,.foot a) {color:#2563eb}
+[data-theme=light] .tag {
+  background:#ffffffdd;
+  color:#245078;
+  border-color:#b9d5f0;
+  box-shadow:0 5px 18px #204a700d;
+}
+[data-theme=light] .ring,
+[data-theme=light] .ring:after {border-color:#2563eb20}
+@media (prefers-reduced-motion: reduce) {
+  .blockcube {animation:none!important}
+  * {scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
