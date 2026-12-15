@@ -1,0 +1,1963 @@
+{
+  "version": 1,
+  "size": [
+    17,
+    17,
+    15
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        0,
+        14
+      ],
+      "block": "minecraft:smooth_stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        0,
+        13
+      ],
+      "block": "minecraft:oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        1,
+        2
+      ],
+      "to": [
+        16,
+        4,
+        2
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        1,
+        14
+      ],
+      "to": [
+        16,
+        4,
+        14
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        1,
+        3
+      ],
+      "to": [
+        0,
+        4,
+        13
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        1,
+        3
+      ],
+      "to": [
+        16,
+        4,
+        13
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        2
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        9,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        2
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        2,
+        14
+      ],
+      "to": [
+        5,
+        3,
+        14
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        2,
+        14
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        1,
+        2
+      ],
+      "to": [
+        8,
+        3,
+        2
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        10
+      ],
+      "to": [
+        6,
+        3,
+        10
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        1,
+        10
+      ],
+      "to": [
+        3,
+        2,
+        10
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        10,
+        1,
+        10
+      ],
+      "to": [
+        15,
+        3,
+        10
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        1,
+        10
+      ],
+      "to": [
+        13,
+        2,
+        10
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        1,
+        5
+      ],
+      "to": [
+        6,
+        1,
+        7
+      ],
+      "block": "minecraft:cyan_carpet"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        1,
+        5
+      ],
+      "to": [
+        2,
+        1,
+        7
+      ],
+      "block": "minecraft:spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        1,
+        8
+      ],
+      "to": [
+        6,
+        1,
+        8
+      ],
+      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        13,
+        1,
+        4
+      ],
+      "to": [
+        15,
+        1,
+        4
+      ],
+      "block": "minecraft:polished_andesite"
+    },
+    {
+      "op": "fill",
+      "from": [
+        15,
+        1,
+        5
+      ],
+      "to": [
+        15,
+        1,
+        8
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        0,
+        11
+      ],
+      "to": [
+        5,
+        0,
+        13
+      ],
+      "block": "minecraft:birch_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        0,
+        11
+      ],
+      "to": [
+        14,
+        0,
+        13
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        1,
+        11
+      ],
+      "to": [
+        6,
+        2,
+        13
+      ],
+      "block": "minecraft:bookshelf"
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        1,
+        13
+      ],
+      "block": "minecraft:chest[facing=north,type=single,waterlogged=false]"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        4,
+        14
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        14,
+        4,
+        14
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        0,
+        3,
+        7
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        16,
+        3,
+        7
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        1,
+        12
+      ],
+      "block": "minecraft:blue_bed[facing=south,occupied=false,part=foot]"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        1,
+        13
+      ],
+      "block": "minecraft:blue_bed[facing=south,occupied=false,part=head]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0,
+        2
+      ],
+      "block": "minecraft:smooth_stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        1,
+        4,
+        2
+      ],
+      "block": "minecraft:spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        15,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        4,
+        2
+      ],
+      "block": "minecraft:spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        2,
+        4
+      ],
+      "to": [
+        16,
+        3,
+        6
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        2,
+        10
+      ],
+      "to": [
+        16,
+        3,
+        12
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        4,
+        3
+      ],
+      "to": [
+        8,
+        4,
+        3
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        1,
+        0
+      ],
+      "to": [
+        0,
+        4,
+        0
+      ],
+      "block": "minecraft:quartz_pillar"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        1,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        0
+      ],
+      "block": "minecraft:quartz_pillar"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        5,
+        2
+      ],
+      "to": [
+        16,
+        5,
+        14
+      ],
+      "block": "minecraft:smooth_stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        5,
+        3
+      ],
+      "to": [
+        15,
+        5,
+        13
+      ],
+      "block": "minecraft:oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        6,
+        2
+      ],
+      "to": [
+        16,
+        9,
+        2
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        6,
+        14
+      ],
+      "to": [
+        16,
+        9,
+        14
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        6,
+        3
+      ],
+      "to": [
+        0,
+        9,
+        13
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        6,
+        3
+      ],
+      "to": [
+        16,
+        9,
+        13
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        7,
+        2
+      ],
+      "to": [
+        6,
+        8,
+        2
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        9,
+        7,
+        2
+      ],
+      "to": [
+        14,
+        8,
+        2
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        7,
+        14
+      ],
+      "to": [
+        5,
+        8,
+        14
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        7,
+        14
+      ],
+      "to": [
+        14,
+        8,
+        14
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        6,
+        2
+      ],
+      "to": [
+        8,
+        8,
+        2
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        6,
+        10
+      ],
+      "to": [
+        6,
+        8,
+        10
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        6,
+        10
+      ],
+      "to": [
+        3,
+        7,
+        10
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        10,
+        6,
+        10
+      ],
+      "to": [
+        15,
+        8,
+        10
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        6,
+        10
+      ],
+      "to": [
+        13,
+        7,
+        10
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        6,
+        5
+      ],
+      "to": [
+        6,
+        6,
+        7
+      ],
+      "block": "minecraft:cyan_carpet"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        6,
+        5
+      ],
+      "to": [
+        2,
+        6,
+        7
+      ],
+      "block": "minecraft:spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        6,
+        8
+      ],
+      "to": [
+        6,
+        6,
+        8
+      ],
+      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        13,
+        6,
+        4
+      ],
+      "to": [
+        15,
+        6,
+        4
+      ],
+      "block": "minecraft:polished_andesite"
+    },
+    {
+      "op": "fill",
+      "from": [
+        15,
+        6,
+        5
+      ],
+      "to": [
+        15,
+        6,
+        8
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        5,
+        11
+      ],
+      "to": [
+        5,
+        5,
+        13
+      ],
+      "block": "minecraft:birch_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        5,
+        11
+      ],
+      "to": [
+        14,
+        5,
+        13
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        6,
+        11
+      ],
+      "to": [
+        6,
+        7,
+        13
+      ],
+      "block": "minecraft:bookshelf"
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        6,
+        13
+      ],
+      "block": "minecraft:chest[facing=north,type=single,waterlogged=false]"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        9,
+        14
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        14,
+        9,
+        14
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        0,
+        8,
+        7
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        16,
+        8,
+        7
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        6,
+        12
+      ],
+      "block": "minecraft:blue_bed[facing=south,occupied=false,part=foot]"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        6,
+        13
+      ],
+      "block": "minecraft:blue_bed[facing=south,occupied=false,part=head]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        5,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        2
+      ],
+      "block": "minecraft:smooth_stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        6,
+        2
+      ],
+      "to": [
+        1,
+        9,
+        2
+      ],
+      "block": "minecraft:spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        15,
+        6,
+        2
+      ],
+      "to": [
+        15,
+        9,
+        2
+      ],
+      "block": "minecraft:spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        7,
+        4
+      ],
+      "to": [
+        16,
+        8,
+        6
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        7,
+        10
+      ],
+      "to": [
+        16,
+        8,
+        12
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        9,
+        3
+      ],
+      "to": [
+        8,
+        9,
+        3
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        5,
+        8
+      ],
+      "to": [
+        8,
+        5,
+        11
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        0
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        6,
+        1
+      ],
+      "to": [
+        0,
+        6,
+        1
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        6,
+        1
+      ],
+      "to": [
+        16,
+        6,
+        1
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        6,
+        0
+      ],
+      "to": [
+        0,
+        9,
+        0
+      ],
+      "block": "minecraft:quartz_pillar"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        9,
+        0
+      ],
+      "block": "minecraft:quartz_pillar"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        10,
+        2
+      ],
+      "to": [
+        16,
+        10,
+        14
+      ],
+      "block": "minecraft:smooth_stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        10,
+        3
+      ],
+      "to": [
+        15,
+        10,
+        13
+      ],
+      "block": "minecraft:oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        11,
+        2
+      ],
+      "to": [
+        16,
+        14,
+        2
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        11,
+        14
+      ],
+      "to": [
+        16,
+        14,
+        14
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        11,
+        3
+      ],
+      "to": [
+        0,
+        14,
+        13
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        11,
+        3
+      ],
+      "to": [
+        16,
+        14,
+        13
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        12,
+        2
+      ],
+      "to": [
+        6,
+        13,
+        2
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        9,
+        12,
+        2
+      ],
+      "to": [
+        14,
+        13,
+        2
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        12,
+        14
+      ],
+      "to": [
+        5,
+        13,
+        14
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        12,
+        14
+      ],
+      "to": [
+        14,
+        13,
+        14
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        11,
+        2
+      ],
+      "to": [
+        8,
+        13,
+        2
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        11,
+        10
+      ],
+      "to": [
+        6,
+        13,
+        10
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        11,
+        10
+      ],
+      "to": [
+        3,
+        12,
+        10
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        10,
+        11,
+        10
+      ],
+      "to": [
+        15,
+        13,
+        10
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        11,
+        10
+      ],
+      "to": [
+        13,
+        12,
+        10
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        11,
+        5
+      ],
+      "to": [
+        6,
+        11,
+        7
+      ],
+      "block": "minecraft:cyan_carpet"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        11,
+        5
+      ],
+      "to": [
+        2,
+        11,
+        7
+      ],
+      "block": "minecraft:spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        11,
+        8
+      ],
+      "to": [
+        6,
+        11,
+        8
+      ],
+      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        13,
+        11,
+        4
+      ],
+      "to": [
+        15,
+        11,
+        4
+      ],
+      "block": "minecraft:polished_andesite"
+    },
+    {
+      "op": "fill",
+      "from": [
+        15,
+        11,
+        5
+      ],
+      "to": [
+        15,
+        11,
+        8
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        10,
+        11
+      ],
+      "to": [
+        5,
+        10,
+        13
+      ],
+      "block": "minecraft:birch_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        10,
+        11
+      ],
+      "to": [
+        14,
+        10,
+        13
+      ],
+      "block": "minecraft:white_concrete"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        11,
+        11
+      ],
+      "to": [
+        6,
+        12,
+        13
+      ],
+      "block": "minecraft:bookshelf"
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        11,
+        13
+      ],
+      "block": "minecraft:chest[facing=north,type=single,waterlogged=false]"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        14,
+        14
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        14,
+        14,
+        14
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        0,
+        13,
+        7
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        16,
+        13,
+        7
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        11,
+        12
+      ],
+      "block": "minecraft:blue_bed[facing=south,occupied=false,part=foot]"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        11,
+        13
+      ],
+      "block": "minecraft:blue_bed[facing=south,occupied=false,part=head]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        2
+      ],
+      "block": "minecraft:smooth_stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        11,
+        2
+      ],
+      "to": [
+        1,
+        14,
+        2
+      ],
+      "block": "minecraft:spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        15,
+        11,
+        2
+      ],
+      "to": [
+        15,
+        14,
+        2
+      ],
+      "block": "minecraft:spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        12,
+        4
+      ],
+      "to": [
+        16,
+        13,
+        6
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        12,
+        10
+      ],
+      "to": [
+        16,
+        13,
+        12
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        14,
+        3
+      ],
+      "to": [
+        8,
+        14,
+        3
+      ],
+      "block": "minecraft:sea_lantern"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        10,
+        8
+      ],
+      "to": [
+        8,
+        10,
+        11
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        0
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        11,
+        1
+      ],
+      "to": [
+        0,
+        11,
+        1
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        11,
+        1
+      ],
+      "to": [
+        16,
+        11,
+        1
+      ],
+      "block": "minecraft:light_blue_stained_glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        0,
+        14,
+        0
+      ],
+      "block": "minecraft:quartz_pillar"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        0
+      ],
+      "block": "minecraft:quartz_pillar"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        15,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        14
+      ],
+      "block": "minecraft:smooth_stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        15,
+        1
+      ],
+      "to": [
+        15,
+        15,
+        13
+      ],
+      "block": "minecraft:polished_andesite"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        16,
+        0
+      ],
+      "to": [
+        0,
+        16,
+        14
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        16,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        16,
+        0
+      ],
+      "to": [
+        15,
+        16,
+        0
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        16,
+        14
+      ],
+      "to": [
+        15,
+        16,
+        14
+      ],
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        5,
+        8
+      ],
+      "to": [
+        8,
+        5,
+        11
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        8,
+        1,
+        7
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        2,
+        8
+      ],
+      "to": [
+        8,
+        2,
+        8
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        3,
+        9
+      ],
+      "to": [
+        8,
+        3,
+        9
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        4,
+        10
+      ],
+      "to": [
+        8,
+        4,
+        10
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        5,
+        11
+      ],
+      "to": [
+        8,
+        5,
+        11
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        10,
+        8
+      ],
+      "to": [
+        8,
+        10,
+        11
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        6,
+        7
+      ],
+      "to": [
+        8,
+        6,
+        7
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        7,
+        8
+      ],
+      "to": [
+        8,
+        7,
+        8
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        8,
+        9
+      ],
+      "to": [
+        8,
+        8,
+        9
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        9,
+        10
+      ],
+      "to": [
+        8,
+        9,
+        10
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        10,
+        11
+      ],
+      "to": [
+        8,
+        10,
+        11
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        15,
+        8
+      ],
+      "to": [
+        8,
+        15,
+        11
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        11,
+        7
+      ],
+      "to": [
+        8,
+        11,
+        7
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        12,
+        8
+      ],
+      "to": [
+        8,
+        12,
+        8
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        13,
+        9
+      ],
+      "to": [
+        8,
+        13,
+        9
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        14,
+        10
+      ],
+      "to": [
+        8,
+        14,
+        10
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        15,
+        11
+      ],
+      "to": [
+        8,
+        15,
+        11
+      ],
+      "block": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    }
+  ]
+}
