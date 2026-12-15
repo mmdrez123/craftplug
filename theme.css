@@ -1,0 +1,85 @@
+:root {color-scheme:dark}
+#themeSwitch {
+  display:grid;place-items:center;flex:none;width:38px;height:38px;
+  padding:0;border:1px solid #6391b577;border-radius:12px;
+  color:#ffe49e;background:#13243a;cursor:pointer
+}
+#themeSwitch:hover {border-color:currentColor}
+#themeSwitch:focus-visible {outline:3px solid #218fd1;outline-offset:2px}
+[data-theme=light] #themeSwitch {background:#fff;color:#155684}
+[data-theme=light] .sun,[data-theme=dark] .moon {display:none}
+body > .top:has(#themeSwitch) {height:auto;min-height:46px;padding:4px 12px;flex-wrap:wrap}
+body > .top #themeSwitch {margin-inline-start:8px}
+header.nav {align-items:center;gap:8px;flex-wrap:wrap}
+.dash-side #themeSwitch {margin:8px auto 0}
+.hero,.panel,.step,.nav,.card {overflow-wrap:anywhere}
+.step > * {min-width:0}
+@media(max-width:520px) {
+  body > .top:has(#themeSwitch) {font-size:10px;gap:4px}
+  header.nav {font-size:12px}
+  .wrap.nav {gap:4px}
+  .wrap.nav .brand {font-size:16px;gap:3px}
+  .wrap.nav .brandlogo {width:30px}
+}
+@media(min-width:1051px) and (max-width:1399px) {
+  .wrap.nav {gap:8px}
+  .wrap.nav .navlinks {gap:9px;font-size:11px}
+}
+@media(max-width:1100px) {header .wrap.nav .navlinks {display:none}}
+body .cp-voice {position:relative;inset:auto;width:fit-content;margin-top:16px;z-index:1}
+#resetCatalog[hidden] {display:none}
+#resetCatalog {margin:0 auto 16px;display:flex}
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#f3f7fc;--light:#eaf2fa;--panel:#fff;--panel2:#edf5fc;
+  --txt:#132b44;--text:#132b44;--ink:#1d3852;--muted:#465e75;--line:#cbdbe8;
+  --lime:#0868a4;--green:#066953;--cp-accent:#007363;
+  --soft:#eaf4fc;--teal:#007263;--blue-ink:#086096;
+}
+[data-theme=light] body {background:var(--bg);color:var(--txt)}
+[data-theme=light] body > .top {background:#dceef9;color:#284f6d}
+[data-theme=light] body header {background:#fffffffa;color:var(--txt);border-color:var(--line)}
+[data-theme=light] header.nav {background:transparent}
+[data-theme=light] .hero {background:radial-gradient(ellipse at 18% 44%,#b5f2ee,transparent 46%),linear-gradient(120deg,#f7fcff,#e5efff)}
+[data-theme=light] header.nav + .hero {background:transparent}
+[data-theme=light] :is(.brandlogo,.hero-logo) path[fill="#fff"] {fill:#143a60}
+[data-theme=light] .gridbg {background-image:linear-gradient(#3176aa12 1px,transparent 1px),linear-gradient(90deg,#3176aa12 1px,transparent 1px)}
+[data-theme=light] body :is(.navlinks,.brand,.hero h1,.hero-metrics b,h2,h3,.dash-side summary,.account-heading,.cp-tool label) {color:var(--txt)}
+[data-theme=light] body :is(.brand b,.hero h1 em,h2 em,.eyebrow,.price,.category,.nav>a:not(.brand),.hero a:not(.btn),.footer a,.foot a) {color:var(--teal)}
+[data-theme=light] body :is(.hero p,.hero-metrics span,.note,.desc,.cp-marketnote,.panel p,.panel li,.step p,.disclaimer,.foot,.footer,.footbottom,.empty,.cartempty,.cp-voice-copy small,.cp-tool p,.cp-command small,.dash-metric small) {color:var(--muted)}
+[data-theme=light] body :is(.trust,.products,.feature,.cp-lab,.cp-builder,.cp-market,.cp-plus,.cp-studio,.cta,footer,.drawerfoot,.craftai-log,.craftai-form,.mobilebar) {
+  background:var(--soft);color:var(--txt);border-color:var(--line)
+}
+[data-theme=light] body :is(.panel,.card,.step,.cat,.featuretile,.cp-builderbox,.cp-pick,.cp-tool,.cp-spotlight,.cp-command,.cp-compare,.cp-markethero,.cp-marketcard,.cp-plan,.cp-studiobox,.cp-draft,.craftai,.craftai-head,.craftai-msg,.cp-voice,.cp-voice-status,.benefits article,.modal,.drawer,dialog,.dash-side,.club-card,.dash-metric,details:not(.cp-home-menu),.cp-home-menu nav,.catalogmeta,.local-ai-controls,.notice) {
+  background:#fff!important;color:var(--txt)!important;border-color:var(--line)!important;
+  box-shadow:0 6px 24px #204a700a
+}
+[data-theme=light] body :is(input:not([type=range]),textarea,select,.pill,.chips span,.cp-key,.accountbtn,.favtop,.cartbtn,.outline,.detailbtn,.filter,.add,.cp-home-menu summary,.dash-menu a,.dash-menu button,.cp-presets button,.cp-marketnav button,.craftai-suggestions button,.cp-secondary,.account-tabs button,.close-download,.cp-voice button:not(.primary-voice),.drawerhead button) {
+  color:#174561!important;background:#f2f8fe!important;border-color:#c4d9ea!important
+}
+[data-theme=light] body :is(.filter.active,.account-tabs button.active,.cp-presets button[aria-pressed=true],.cp-marketnav button[aria-pressed=true],.add:hover,.dash-menu a:hover,.dash-menu button:hover) {color:white!important;background:#096397!important}
+[data-theme=light] body :is(.primary,.copy,.btn:not(.outline),.cartbtn b) {background:linear-gradient(110deg,#49e5c1,#55b9ff);color:#08273c}
+[data-theme=light] body :is(.warning,.command-pending) {background:#fff6df;color:#714500}
+[data-theme=light] body :is(input,textarea)::placeholder {color:#587085}
+[data-theme=light] .cp-home-menu summary i,[data-theme=light] .dash-icon i {background:#007263}
+[data-theme=light] body :is(.trustrow div,.featuretile p,.featuretile small,.cat small,.cp-pick small,.benefits p,.step small,details p,.cp-lab p,.cp-marketcard p,.cp-marketcard small,.cp-markethero p,.cp-studio p,.cp-studioform label,.cp-studioform label span,.craftai-head small,#localAiStatus,footer p,footer a,.head p,dialog p,dialog h4,.mobilebar button,.mobilebar a,.cp-home-menu nav a) {color:var(--muted)!important}
+[data-theme=light] body :is(.category,.cat em,.mobilebar b,.step a,.cp-home-menu nav a:hover,.reset-link,.cp-plan strong,details summary b) {color:var(--teal)!important}
+[data-theme=light] body :is(.category,.search,.tools,.cp-markethero aside,#labConfigOut,.account-symbol) {background:#e2f2fa;color:#174561;border-color:var(--line)}
+[data-theme=light] body .cp-markethero aside :is(small,strong,span) {color:var(--teal)}
+[data-theme=light] body :is(.cp-tool button,.cp-spotlight a,#cpToStaff,#checkout,#accountSubmit,#cpSpin) {background:#086793!important;color:#fff!important}
+[data-theme=light] #plus :is(.club-card p,.club-card small,.club-card ul,.dash-metric b,.club-card>strong,.cp-plan li,.cp-plan p) {color:#21455f}
+[data-theme=light] #plus #cpColors button {background:#eaf5ff;color:#204360;opacity:1;border-color:#a1bccd}
+[data-theme=light] #plus #cpColors button[aria-pressed=true] {border-color:var(--teal);color:var(--teal)}
+[data-theme=light] #cpDisc b {color:white}
+[data-theme=light] .cp-table th {color:var(--teal)}
+[data-theme=light] .cp-table :is(th,td) {border-color:var(--line)}
+[data-theme=light] .cp-tool output {color:var(--txt)}
+[data-theme=light] :is(.cp-tool,.cp-compare) button:disabled {opacity:.65;cursor:not-allowed}
+[data-theme=light] #helpDesk {--edge:#bcd3e6}
+[data-theme=light] #helpDesk :is(small,#hdNote,.hdState) {color:var(--muted)}
+[data-theme=light] #helpDesk .hdGrid {background:#f7fbff}
+[data-theme=light] #helpDesk button:not(.hdHot),[data-theme=light] #hdLog article {
+  background:#e9f2fc;color:var(--txt);border-color:var(--edge)
+}
+[data-theme=light] #helpDesk .hdOn,[data-theme=light] #hdLog article.staff {background:#c9f3ee!important;color:#083e44}
+[data-theme=light] #helpDesk .hdWarn {color:#924400}
