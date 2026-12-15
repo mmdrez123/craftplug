@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 112">
+<defs>
+ <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#65ffe1"/><stop offset="1" stop-color="#00b6fc"/></linearGradient>
+ <path id="c" d="M58 6H32L16 22V50L32 66H58V51H38L31 44V28L38 21H58Z"/>
+ <path id="p" fill-rule="evenodd" d="M66 6H91L106 21V38L91 52H81V66H66ZM81 21V37H87L92 32V26L87 21Z"/>
+</defs>
+<path fill="#23345f" d="M2 62l60-22 60 22v18l-17 6v6l-43 16-43-16v-6L2 80Z"/>
+<path fill="#445689" d="M2 62l60 22v24L19 92v-6L2 80Z"/>
+<path fill="#13856c" d="M2 62h120v10L62 94 2 72Z"/>
+<path fill="#35be80" d="M2 62l60 22v10L2 72Z"/>
+<path fill="#92ed7e" d="M2 62l60-22 60 22-60 22Z"/>
+<path fill="url(#mint)" d="M64 68l12 4-25 8v29l-12-5V76Z"/>
+<path fill="#c6ffff" d="M41 78l3 1v21l-3-1Z"/>
+<g fill="#064e83" stroke="#11365a" stroke-linejoin="round" stroke-width="7">
+ <use href="#c" y="5"/><use href="#p" y="5"/><use href="#c"/><use href="#p"/>
+</g>
+<use href="#c" fill="#f3fbff"/><use href="#p" fill="url(#mint)"/>
+<path fill="#15d9b8" d="M112 2h4v5h5v4h-5v5h-4v-5h-5V7h5ZM4 29h4v4h4v4H8v4H4v-4H0v-4h4Z"/>
+</svg>
