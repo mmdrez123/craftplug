@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<title>ابزارهای سرور و CraftAI | CraftPlug</title>
+<meta name="description" content="ابزارهای سرور و CraftAI در کرفت‌پلاگ، مرجع فارسی ابزارهای ماینکرفت جاوا">
+<link rel="canonical" href="https://mmdrez123.github.io/craftplug/tools.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2230%20-8%20100%20100%22%3E%3Crect%20x%3D%2230%22%20y%3D%22-8%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23080f1e%22%2F%3E%3Cpath%20d%3D%22M77%2012H51L35%2028V56L51%2072H77V57H57L50%2050V34L57%2027H77Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M85%2012H110L125%2027V44L110%2058H100V72H85ZM100%2027V43H106L111%2038V32L106%2027Z%22%20fill%3D%22%2338bdf8%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="workshop.css">
+<link rel="stylesheet" href="scenery.css">
+
+</head>
+<body data-page="tools">
+<main><section class="cp-lab" id="craftlab"><div class="wrap"><div class="eyebrow">CRAFTPLUG / SERVER LAB</div><h2>ابزارهای رایگان ساخت سرور</h2><p>پکیج بساز، تنظیمات اولیه بگیر و پیش‌نیازهای پلاگین‌ها را بررسی کن.</p><div class="cp-lab-grid">
+<article class="cp-tool"><div class="eyebrow">01 / BUILD</div><h3>CraftBuilder</h3><label>سبک سرور<select id="labType"><option>Survival</option><option>Roleplay</option><option>SkyBlock</option><option>RPG</option><option>Lobby</option></select></label><label>نسخه ماینکرفت<input id="labVersion" value="1.21.1" maxlength="20"></label><label>تعداد بازیکنان<input id="labPlayers" type="number" min="1" max="1000" value="20"></label><label>بودجه<select id="labBudget"><option value="free">فقط رایگان</option><option value="all">همه گزینه‌ها</option></select></label><button class="btn primary" id="labBuild">ساخت پکیج</button><button class="btn outline" id="labSave" disabled>دانلود لیست</button><output id="labBuildOut" aria-live="polite"></output></article>
+<article class="cp-tool"><div class="eyebrow">02 / CONFIG</div><h3>CraftConfig</h3><p>تولید فایل اولیه server.properties برای سرور Java.</p><label>نام سرور<input id="labName" value="CraftPlug Server" maxlength="80"></label><label>حداکثر بازیکنان<input id="labMax" type="number" min="1" max="1000" value="20"></label><label>حالت بازی<select id="labMode"><option>survival</option><option>creative</option><option>adventure</option></select></label><label>درجه سختی<select id="labDifficulty"><option>normal</option><option>easy</option><option>hard</option><option>peaceful</option></select></label><button class="btn primary" id="labConfig">تولید تنظیمات</button><button class="btn outline" id="labConfigSave" disabled>دانلود فایل</button><pre id="labConfigOut"># server.properties</pre></article>
+<article class="cp-tool"><div class="eyebrow">03 / CHECK</div><h3>CraftCheck</h3><p>بررسی اولیه وابستگی‌های شناخته‌شده؛ نه تست قطعی سازگاری نسخه‌ها.</p><div class="cp-checklist" id="labChecks"></div><button class="btn primary" id="labCheck">بررسی پلاگین‌ها</button><output id="labCheckOut" aria-live="polite"></output></article></div>
+<div class="cp-spotlight"><div><div class="eyebrow">DAILY PICK / CRAFTDAILY</div><h3 id="labDailyName"></h3><p id="labDailyDesc"></p></div><a class="btn primary" id="labDailyLink" target="_blank" rel="noopener noreferrer">صفحه رسمی پلاگین ↗</a></div></div></section><div class="wrap cp-ai-inline" id="craftai"><div class="eyebrow">CRAFTAI / ASSISTANT</div><h2>از CraftAI بپرس.</h2><button id="craftaiLaunch" class="craftai-launch" aria-expanded="true" aria-controls="craftaiPanel">✦ CraftAI</button><section id="craftaiPanel" class="craftai" aria-label="دستیار CraftAI"><div class="craftai-head"><div><strong>✦ CraftAI</strong><small>دستیار هوشمند ماینکرفت</small></div><button id="craftaiClose" aria-label="بستن">×</button></div><div class="local-ai-controls"><div class="local-ai-row"><button type="button" id="localAiStart">فعال‌سازی هوش مصنوعی واقعی</button><button type="button" id="localAiStop" hidden>توقف پاسخ</button><button type="button" id="localAiOff" hidden>حالت ساده</button></div><div id="localAiStatus" role="status">راهنمای پلاگین‌ها آماده است؛ مدل هوش مصنوعی در دستگاه‌های سازگار خودکار بارگیری می‌شود.</div><progress id="localAiProgress" max="1" value="0" hidden></progress></div><div class="ai-settings"><label>نوع سرور<select id="aiServer"><option value="">انتخاب نشده</option><option>Survival</option><option>Roleplay</option><option>SkyBlock</option><option>RPG</option><option>Lobby</option></select></label><label>نسخه سرور<input id="aiMC" placeholder="1.21.4" maxlength="24"></label><button id="aiClear" type="button">گفت‌وگوی جدید</button></div><div class="craftai-log" id="craftaiLog" role="log" aria-live="polite"></div><div class="craftai-suggestions" id="craftaiSuggestions"><button>پیشنهاد پلاگین برای سرورم</button><button>رفع خطای نصب</button><button>مقایسه WorldEdit و WorldGuard</button><button>پلاگین‌های رایگان</button></div><form class="craftai-form" id="craftaiForm"><input id="craftaiInput" maxlength="3000" required aria-label="سوال شما" placeholder="سؤالت را درباره ماینکرفت بنویس..."><button>ارسال</button></form></section></div></main>
+<script src="shell.js"></script>
+<script src="releases.js"></script>
+<script src="catalog.js"></script>
+<script src="store.js"></script>
+<script src="tools.js"></script>
+</body></html>

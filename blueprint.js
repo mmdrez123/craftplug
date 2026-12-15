@@ -1,0 +1,1 @@
+document.getElementById('copyPrompt').addEventListener('click',async()=>{const t=document.getElementById('promptText').textContent;const s=document.getElementById('copyStatus');try{await navigator.clipboard.writeText(t);s.textContent='متن کپی شد.'}catch(e){s.textContent='کپی خودکار ممکن نشد؛ متن را انتخاب و کپی کن.'}});

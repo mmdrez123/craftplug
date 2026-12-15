@@ -1,5 +1,6 @@
 (()=>{
  const byId=new Map(data.map(p=>[p.id,p]));
+ if($('builder')){
  const profiles={
   survival:['griefprevention','coreprotect','chunky','huskhomes'],
   roleplay:['gsit','simple-voice-chat','skinsrestorer','axtrade'],
@@ -81,6 +82,8 @@
  compose();
 
  if(!Object.keys(releases).length)$('kitWarning').textContent='اطلاعات نسخه‌ها بارگیری نشد. صفحه را دوباره باز کن.';
+ }
+ if(!$("fitting"))return;
  const packs=data.filter(p=>p.cat==='packs'&&artwork[p.id].preview);
  const room=$('fitting'),pair=$('fitPair'),zoom=$('fitZoom');
  const panels=['اول','دوم'].map((label,i)=>{
@@ -147,18 +150,6 @@
   const first=random(candidates),second=random(packs.filter(p=>p!==first&&p.tags[0]===first.tags[0]));
   choose(first.id,second.id);
  };
- function openRoom(){
-  if(!room.open)room.showModal();
-  room.scrollTop=0;
-  if(!panels[0].id)choose('bare-bones','faithful-32x');
-  else panels.forEach(paint);
- }
- $('fitClose').onclick=()=>room.close();
- room.onclose=()=>{
-  if(location.hash==='#fitting')history.replaceState(null,'',location.pathname+location.search);
-  markSection(location.hash);
- };
- window.addEventListener('hashchange',()=>{if(location.hash==='#fitting')openRoom();else if(room.open)room.close()});
- window.addEventListener('resize',()=>{if(room.open)panels.forEach(paint)});
- if(location.hash==='#fitting')openRoom();
+ choose('bare-bones','faithful-32x');
+ window.addEventListener('resize',()=>panels.forEach(paint));
 })();

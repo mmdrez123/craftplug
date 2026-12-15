@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<title>استودیوی سازندگان | CraftPlug</title>
+<meta name="description" content="استودیوی سازندگان در کرفت‌پلاگ، مرجع فارسی ابزارهای ماینکرفت جاوا">
+<link rel="canonical" href="https://mmdrez123.github.io/craftplug/creator.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2230%20-8%20100%20100%22%3E%3Crect%20x%3D%2230%22%20y%3D%22-8%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23080f1e%22%2F%3E%3Cpath%20d%3D%22M77%2012H51L35%2028V56L51%2072H77V57H57L50%2050V34L57%2027H77Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M85%2012H110L125%2027V44L110%2058H100V72H85ZM100%2027V43H106L111%2038V32L106%2027Z%22%20fill%3D%22%2338bdf8%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="workshop.css">
+<link rel="stylesheet" href="scenery.css">
+
+</head>
+<body data-page="creator">
+<main><section class="cp-studio" id="creator"><div class="wrap cp-studiobox"><div class="eyebrow">CREATOR STUDIO</div><h2>استودیوی سازندگان</h2><p>مشخصات محصول رو برای بررسی به پشتیبانی بفرست. جواب رو در بخش پشتیبانی حسابت ببین. فقط نام فایل ارسال می‌شه و محصول خودکار منتشر نمی‌شه.</p><form class="cp-studioform" id="cpCreatorForm"><label>نام سازنده<input name="creator" required maxlength="60" placeholder="نام یا برند"></label><label>نام محصول<input name="title" required maxlength="80"></label><label>دسته<select name="kind"><option>پلاگین</option><option>مپ و لابی</option><option>سرور آماده</option><option>کانفیگ</option><option>ریسورس پک</option></select></label><label>قیمت پیشنهادی (تومان)<input name="price" type="number" min="0" max="100000000" step="1" required></label><label>نسخه ماینکرفت<input name="version" maxlength="60" placeholder="1.21"></label><label>نام فایل محصول (اختیاری)<input name="filename" maxlength="120" placeholder="example.zip"></label><label class="wide">توضیحات<textarea name="description" rows="4" maxlength="1500" required></textarea></label><label class="wide"><span><input type="checkbox" name="rights" required style="width:auto"> حق انتشار محصول را دارم.</span></label><div class="wide"><button class="btn primary" type="submit" id="cpToStaff">ارسال به پشتیبانی</button> <button class="cp-secondary" type="submit">ذخیره پیش‌نویس</button> <button class="cp-secondary" id="cpDraftExport" type="button">خروجی JSON</button></div></form><p id="cpDraftStatus" class="cp-status" role="status"></p><h3>پیش‌نویس‌های این مرورگر</h3><div id="cpDraftList"></div></div></section></main>
+<script src="shell.js"></script>
+<script src="releases.js"></script>
+<script src="catalog.js"></script>
+<script src="store.js"></script>
+<script src="creator.js"></script>
+</body></html>

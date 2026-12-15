@@ -8,7 +8,7 @@ from pathlib import Path
 
 loaders = {"paper","spigot","bukkit","purpur","folia","velocity","bungeecord","waterfall"}
 decode = json.JSONDecoder().raw_decode
-projects = decode(Path("index.html").read_text().split("const downloadProjects=")[1])[0]
+projects = decode(Path("store.js").read_text().split("const downloadProjects=")[1])[0]
 additions = decode(Path("catalog.js").read_text().split("const additions = ")[1])[0]
 projects.update({row["id"]: row["id"] for row in additions})
 packs = {row["id"] for row in additions if row["cat"]=="packs"}
