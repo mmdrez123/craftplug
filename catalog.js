@@ -378,6 +378,766 @@ const additions = [
       "با دو حساب دارای آمار متفاوت، بعد از دورهٔ به‌روزرسانی ترتیب را بررسی کن. اگر متن خام برگشت، نصب و بارگذاری بستهٔ Statistic را بررسی کن.",
       "به PlaceholderAPI و منبع عددی نیاز دارد. برای نمایش شناور از پلاگین هولوگرام سازگار استفاده کن."
     ]
+  },
+  {
+    "id": "chunkyborder",
+    "name": "Chunky Border",
+    "cat": "management",
+    "label": "مدیریت سرور",
+    "tags": [
+      "مرز جهان",
+      "Modrinth"
+    ],
+    "desc": "برای ناحیهٔ انتخاب‌شده در Chunky مرز می‌سازد.",
+    "usage": "برای شروع فصل جدید، مرز را با زمین از قبل تولیدشده هماهنگ کن تا بازیکنان از محدوده خارج نشوند.",
+    "guide": [
+      "جهان، مرکز، شکل و شعاع را در Chunky انتخاب کن. پیش از اضافه کردن مرز مطمئن شو اسپاون داخل منطقه است.",
+      "/chunky border add",
+      "با حساب معمولی به لبه نزدیک شو. اگر مرز در جای نادرست بود، نام جهان و مرکز انتخاب را بازبینی کن.",
+      "Chunky سازگار باید نصب باشد. تنظیمات مرز اصلی بازی را هم بررسی کن."
+    ],
+    "url": "https://modrinth.com/plugin/chunkyborder/versions"
+  },
+  {
+    "id": "multiverse-portals",
+    "name": "Multiverse-Portals",
+    "cat": "gameplay",
+    "label": "گیم‌پلی",
+    "tags": [
+      "دروازه",
+      "Modrinth"
+    ],
+    "desc": "بین جهان‌های سرور دروازهٔ قابل عبور می‌سازد.",
+    "usage": "ورودی لابی را به اسپاون جهان بقا وصل کن تا بازیکن بدون نوشتن دستور بین دو جهان حرکت کند.",
+    "guide": [
+      "با ابزار انتخاب پورتال، دو گوشهٔ فضای عبور را مشخص کن. نام یکتا و مقصد معتبر بده. برای مسیر برگشت دروازهٔ جدا بساز.",
+      "/mvp wand و سپس /mvp create lobbygate w:survival",
+      "به جای survival نام جهان خودت را بنویس. عبور و برگشت را با کاربر معمولی تست کن و دسترسی ورود به جهان را ببین.",
+      "به Multiverse-Core و جهان مقصد بارگذاری‌شده نیاز دارد."
+    ],
+    "url": "https://modrinth.com/plugin/multiverse-portals/versions"
+  },
+  {
+    "id": "advancedserverlist",
+    "name": "AdvancedServerList",
+    "cat": "management",
+    "label": "مدیریت سرور",
+    "tags": [
+      "لیست سرور",
+      "Modrinth"
+    ],
+    "desc": "متن معرفی، آیکون و اطلاعات فهرست سرور را شخصی‌سازی می‌کند.",
+    "usage": "برای کاربران نسخه‌های مختلف پیام ورود متناسب نمایش بده یا هنگام تعمیرات متن فهرست را تغییر بده.",
+    "guide": [
+      "در لایهٔ پاسخ‌دهنده به درخواست فهرست، یک پروفایل پایه بساز. آیکون و متن دوخطی را تعیین کن و بعد شرط‌ها را یکی‌یکی اضافه کن.",
+      "در صفحهٔ Multiplayer گزینهٔ Refresh را بزن.",
+      "اگر پیام درست نبود، ترتیب پروفایل‌ها و وجود ابزارهای مشابه مثل MiniMOTD را بررسی کن.",
+      "فایل مناسب پروکسی یا سرور مستقل را بگیر. جایگزین‌های پویا ممکن است وابستگی جدا داشته باشند."
+    ],
+    "url": "https://modrinth.com/plugin/advancedserverlist/versions"
+  },
+  {
+    "id": "interactivechat",
+    "name": "InteractiveChat",
+    "cat": "gameplay",
+    "label": "گیم‌پلی",
+    "tags": [
+      "چت تعاملی",
+      "Modrinth"
+    ],
+    "desc": "نمایش آیتم و موجودی در پیام‌های چت.",
+    "usage": "بازیکن می‌تواند قبل از معامله جزئیات آیتم دستش را برای دیگران بفرستد تا نام و افسون‌های آن را ببینند.",
+    "guide": [
+      "وابستگی‌ها را نصب کن. در تنظیمات فقط الگوهای مجاز برای بازیکنان را فعال کن و فاصلهٔ زمانی پیام‌ها را تنظیم کن.",
+      "با آیتم در دست، الگوی پیش‌فرض [item] را در چت بفرست.",
+      "با حساب دوم روی پیام مکث کن. اگر متن خام ماند، مجوز الگو و ترتیب پردازش پلاگین چت را بررسی کن.",
+      "روی سرور بازی به PlaceholderAPI و Vault و یکی از دو گزینهٔ ProtocolLib یا PacketEvents همراه ماژول InteractiveChat نیاز داری."
+    ],
+    "url": "https://modrinth.com/plugin/interactivechat/versions"
+  },
+  {
+    "id": "simplescore",
+    "name": "SimpleScore",
+    "cat": "management",
+    "label": "مدیریت سرور",
+    "tags": [
+      "اسکوربورد",
+      "Modrinth"
+    ],
+    "desc": "تابلوی کناری متحرک برای آمار بازیکنان می‌سازد.",
+    "usage": "در لابی تعداد افراد آنلاین را نمایش بده و در دنیای بقا تابلویی با اطلاعات متفاوت بساز.",
+    "guide": [
+      "ابتدا یک عنوان و دو خط ثابت تعریف کن. پس از نمایش درست، متغیرها و فاصلهٔ به‌روزرسانی را تنظیم کن.",
+      "وارد دو جهان با پروفایل متفاوت شو و تغییر عنوان را ببین.",
+      "اگر تابلو چشمک می‌زند، نمایش هم‌زمان اسکوربورد TAB و پلاگین‌های دیگر را بررسی کن.",
+      "برای متغیرهای خارجی، PlaceholderAPI و بستهٔ مربوط به هر متغیر لازم است."
+    ],
+    "url": "https://modrinth.com/plugin/simplescore/versions"
+  },
+  {
+    "id": "treeharvester",
+    "name": "TreeHarvester",
+    "cat": "gameplay",
+    "label": "گیم‌پلی",
+    "tags": [
+      "قطع درخت",
+      "Modrinth"
+    ],
+    "desc": "با شکستن تنهٔ پایین، برداشت یک درخت را آسان‌تر می‌کند.",
+    "usage": "در سرور بقا زمان جمع‌آوری چوب را کاهش بده و با شناسایی درخت طبیعی، احتمال آسیب به سازه‌های چوبی را کم کن.",
+    "guide": [
+      "ابتدا در دنیای آزمایشی محدودیت ابزار و مجوزها را بررسی کن. یک درخت طبیعی را دور از سازه‌ها انتخاب کن.",
+      "با تبر پایین‌ترین کنده را بشکن.",
+      "نتیجه را روی یک درخت طبیعی و یک ستون آزمایشی چوب مقایسه کن. قبل از فعال‌سازی عمومی، سازگاری با حفاظت زمین را بسنج.",
+      "نسخهٔ مخصوص Bukkit یا Paper را بگیر. پوشش درخت‌های سفارشی را جداگانه تست کن."
+    ],
+    "url": "https://modrinth.com/plugin/treeharvester/versions"
+  },
+  {
+    "id": "crazycrates",
+    "name": "CrazyCrates",
+    "cat": "gameplay",
+    "label": "گیم‌پلی",
+    "tags": [
+      "صندوق جایزه",
+      "Modrinth"
+    ],
+    "desc": "برای مأموریت‌ها صندوق پاداش با کلید و پیش‌نمایش می‌سازد.",
+    "usage": "پس از تکمیل رویداد یک کلید رایگان به بازیکن بده تا بتواند جایزه‌اش را در لابی دریافت کند.",
+    "guide": [
+      "از نمونهٔ همراه یک صندوق آزمایشی بساز. جایزه‌ها و وزن انتخاب را مشخص کن و محل صندوق را در منطقهٔ عمومی قرار بده.",
+      "/cc help",
+      "با یک کلید آزمایشی بررسی کن فقط یک بار جایزه داده شود. حالت موجودی پر و بازگشت بازیکن را هم امتحان کن.",
+      "برای پاداش‌های وابسته به پلاگین دیگر، دستور همان پلاگین باید از کنسول قابل اجرا باشد."
+    ],
+    "url": "https://modrinth.com/plugin/crazycrates/versions"
+  },
+  {
+    "id": "packetevents",
+    "name": "PacketEvents",
+    "cat": "management",
+    "label": "مدیریت سرور",
+    "tags": [
+      "کتابخانه شبکه",
+      "Modrinth"
+    ],
+    "desc": "کتابخانهٔ مشترک برای افزونه‌های وابسته به رویدادهای شبکهٔ بازی.",
+    "usage": "ابزارهایی مثل برخی ماژول‌های چت برای نمایش درست پیام در نسخه‌های مختلف به این کتابخانه متکی هستند.",
+    "guide": [
+      "نسخهٔ درخواست‌شده توسط پلاگین وابسته را با نوع پلتفرم تطبیق بده. فقط یک نسخهٔ مستقل در پوشهٔ افزونه‌ها نگه دار.",
+      "در کنسول، وضعیت بارگذاری PacketEvents و سپس افزونهٔ وابسته را بخوان.",
+      "اگر خطای ناسازگاری دیدی، نسخهٔ مورد انتظار افزونه و فایل مربوط به پروکسی یا سرور را دوباره بررسی کن.",
+      "این کتابخانه به‌تنهایی منوی بازی اضافه نمی‌کند. بعضی پلاگین‌ها نسخهٔ داخلی دارند و به نصب جدا نیاز ندارند."
+    ],
+    "url": "https://modrinth.com/plugin/packetevents/versions"
+  },
+  {
+    "id": "squaremap",
+    "name": "squaremap",
+    "cat": "gameplay",
+    "label": "گیم‌پلی",
+    "tags": [
+      "نقشه وب",
+      "Modrinth"
+    ],
+    "desc": "نقشهٔ دوبعدی سبک از دنیای سرور در مرورگر نمایش می‌دهد.",
+    "usage": "برای راهنمای مسیر میان روستاها، یک نقشهٔ قابل بزرگ‌نمایی بساز و فقط جهان‌های عمومی را در آن نشان بده.",
+    "guide": [
+      "در تنظیمات نقشه، جهان و پورت وب را تعیین کن. یک محدودهٔ کوچک را برای رندر آزمایشی انتخاب کن.",
+      "/squaremap help",
+      "نقشه را در مرورگر باز کن و تغییر یک بلوک را پس از پردازش ببین. اگر نقشه خالی است، بارگذاری جهان و گزارش رندر را بررسی کن.",
+      "برای فایل‌های نقشه به دیسک آزاد و برای نمایش وب به پورت تخصیص‌یافته نیاز داری. قبل از انتشار، نمایش موقعیت افراد را تنظیم کن."
+    ],
+    "url": "https://modrinth.com/plugin/squaremap/versions"
+  },
+  {
+    "id": "veinminer",
+    "name": "VeinMiner",
+    "cat": "gameplay",
+    "label": "گیم‌پلی",
+    "tags": [
+      "استخراج رگه",
+      "Modrinth"
+    ],
+    "desc": "چند بلوک متصل از یک رگهٔ سنگ معدن را با هم استخراج می‌کند.",
+    "usage": "برای کاهش کار تکراری معدن، فقط چند نوع سنگ را مجاز کن و تعداد بلوک هر نوبت را محدود نگه دار.",
+    "guide": [
+      "فایل پلاگین سرور را انتخاب کن. گروه بلوک‌ها، نیاز به ابزار مناسب و روش فعال‌سازی را در تنظیمات بخوان و سقف برداشت کمی تعیین کن.",
+      "در محیط آزمایشی چند سنگ معدن هم‌نوع کنار هم بگذار و با کلنگ مناسب از حالت استخراج گروهی استفاده کن.",
+      "تعداد آیتم‌ها، دوام ابزار و محدودیت زمین حفاظت‌شده را بررسی کن. اگر فقط یک بلوک شکسته شد، حالت فعال‌سازی و گروه بلوک را ببین.",
+      "این پروژه برای چند پلتفرم عرضه شده است. برای سرور Paper فایل مخصوص همان پلتفرم را بگیر."
+    ],
+    "url": "https://modrinth.com/plugin/veinminer/versions"
+  },
+  {
+    "id": "fresh-animations",
+    "name": "Fresh Animations",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "انیمیشن",
+      "Java • ZIP"
+    ],
+    "desc": "حرکت و حالت چهرهٔ موجودات را طبیعی‌تر می‌کند.",
+    "usage": "کنار روستایی‌ها راه برو و حرکت سر، چشم و بدنشان را با حالت عادی مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "به پشتیبانی مدل‌های سفارشی نیاز دارد. OptiFine یا ترکیب EMF و ETF سازگار را نصب کن. چشم‌های سفید معمولاً نشانهٔ مشکل در همین بخش هستند."
+    ],
+    "url": "https://modrinth.com/resourcepack/fresh-animations/versions"
+  },
+  {
+    "id": "better-leaves",
+    "name": "Motschen's Better Leaves",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "طبیعت",
+      "Java • ZIP"
+    ],
+    "desc": "با افزودن شاخه‌های کوچک، حجم تاج درخت‌ها را بیشتر می‌کند.",
+    "usage": "لبه‌های برگ بلوط و توس را از کنار نگاه کن. در جنگل متراکم، نرخ فریم را هم مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "اگر برگ‌ها همچنان مکعبی دیده می‌شوند، پک‌های تغییر مدل برگ را موقتاً غیرفعال کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/better-leaves/versions"
+  },
+  {
+    "id": "low-on-fire",
+    "name": "Low On Fire",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "دید بازی",
+      "Java • ZIP"
+    ],
+    "desc": "ارتفاع شعلهٔ روی صفحه را هنگام آتش گرفتن کم می‌کند.",
+    "usage": "در یک دنیای آزمایشی به پایین صفحه نگاه کن. شعله باید فضای کمتری بگیرد، ولی آسیب بازی تغییری نمی‌کند.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "بدون OptiFine هم کار می‌کند. ترتیب آن را با پک‌هایی که بافت آتش را تغییر می‌دهند بررسی کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/low-on-fire/versions"
+  },
+  {
+    "id": "fast-better-grass",
+    "name": "Fast Better Grass",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "طبیعت",
+      "Java • ZIP"
+    ],
+    "desc": "بافت روی چمن را تا کنار بلوک ادامه می‌دهد.",
+    "usage": "یک تپهٔ پلکانی از بلوک چمن بساز و دیواره‌ها را از روبه‌رو ببین.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "در صورت استفاده از پک بافت اصلی، این پک را بالاتر بگذار. این تغییر سراسری است و به ارتفاع بلوک همسایه وابسته نیست."
+    ],
+    "url": "https://modrinth.com/resourcepack/fast-better-grass/versions"
+  },
+  {
+    "id": "dramatic-skys",
+    "name": "Dramatic Skys",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "آسمان",
+      "Java • ZIP"
+    ],
+    "desc": "آسمان، ابرها و نور غروب را با تصاویر پرجزئیات تغییر می‌دهد.",
+    "usage": "طلوع و غروب را در فضای باز ببین. اگر آسمان معمولی ماند، تنظیمات آسمان سفارشی و شیدر را بررسی کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای نمایش کامل به پشتیبانی Skybox سفارشی مثل Skyboxify، OptiFine، Nuit یا Celestial نیاز داری."
+    ],
+    "url": "https://modrinth.com/resourcepack/dramatic-skys/versions"
+  },
+  {
+    "id": "new-glowing-ores",
+    "name": "New Glowing Ores",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "معدن",
+      "Java • ZIP"
+    ],
+    "desc": "با حاشیه‌های پیوسته و درخشان به تشخیص سنگ معدن کمک می‌کند.",
+    "usage": "دو بلوک یکسان سنگ معدن را کنار هم قرار بده و اتصال حاشیه‌ها را در نور کم ببین.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای بافت‌های درخشان و متصل از OptiFine یا نسخهٔ سازگار Continuity استفاده کن. قوانین سرور را بررسی کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/new-glowing-ores/versions"
+  },
+  {
+    "id": "fancy-crops",
+    "name": "(Bee's) Fancy Crops",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "کشاورزی",
+      "Java • ZIP"
+    ],
+    "desc": "ظاهر محصول‌های مزرعه را پرتر و متنوع‌تر می‌کند.",
+    "usage": "چند ردیف محصول در مراحل رشد متفاوت بکار تا فرم برگ و ساقه را کنار هم ببینی.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "مود لازم ندارد. اگر مدل‌ها تغییر نکردند، اولویت آن را نسبت به سایر پک‌های محصول بالاتر ببر."
+    ],
+    "url": "https://modrinth.com/resourcepack/fancy-crops/versions"
+  },
+  {
+    "id": "default-dark-mode",
+    "name": "Default Dark Mode",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "منوها و پنجره‌های روشن بازی را تیره می‌کند.",
+    "usage": "منوی تنظیمات و موجودی را باز کن و خوانایی متن‌ها و نوارها را بسنج.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای صفحهٔ بارگذاری تیره به OptiFine نیاز داری. منوهای اصلی را جداگانه بررسی کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/default-dark-mode/versions"
+  },
+  {
+    "id": "bare-bones",
+    "name": "Bare Bones",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "بافت کامل",
+      "Java • ZIP"
+    ],
+    "desc": "با شکل‌های ساده و رنگ‌های یکدست، ظاهر بازی را شبیه تریلرها می‌کند.",
+    "usage": "در یک روستا سنگ، چوب و چمن را کنار هم ببین. برای ظاهر یکپارچه، ابتدا پک را به‌تنهایی فعال کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "پک‌هایی که بافت بلوک‌ها را بازنویسی می‌کنند می‌توانند بخشی از سبک سادهٔ آن را تغییر دهند."
+    ],
+    "url": "https://modrinth.com/resourcepack/bare-bones/versions"
+  },
+  {
+    "id": "faithful-64x",
+    "name": "Faithful 64x",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "بافت کامل",
+      "Java • ZIP"
+    ],
+    "desc": "بافت‌های ۶۴×۶۴ با جزئیات بیشتر و رنگ‌بندی نزدیک به بازی اصلی.",
+    "usage": "از نزدیک آجر، الوار و ابزارها را ببین و سپس با همان تنظیمات گرافیکی در شهر حرکت کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "در صورت افت فریم یا کمبود حافظهٔ گرافیکی، نسخهٔ ۳۲×۳۲ را امتحان کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/faithful-64x/versions"
+  },
+  {
+    "id": "mandalas-gui-dark-mode",
+    "name": "Mandala's GUI - Dark mode",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "تم تیرهٔ Mandala برای پنجره‌ها، قاب‌ها و بخش‌های رابط بازی.",
+    "usage": "میز کار و موجودی را باز کن. برای صفحه‌های کوچک، مقیاس رابط را یک درجه کم کن و قاب‌ها را بررسی کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "در صورت ترکیب با پک‌های دیگر، تم رابط را بالاتر از پک اصلی قرار بده."
+    ],
+    "url": "https://modrinth.com/resourcepack/mandalas-gui-dark-mode/versions"
+  },
+  {
+    "id": "simple-grass-flowers",
+    "name": "Simple Grass Flowers",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "طبیعت",
+      "Java • ZIP"
+    ],
+    "desc": "روی چمن و چند نوع زمین دیگر، گل‌های ریز و پراکنده اضافه می‌کند.",
+    "usage": "یک دشت را از نزدیک ببین و تنوع گل‌ها را روی چند بلوک مقایسه کن. گل‌ها بخشی از بافت‌اند و چیده نمی‌شوند.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای حالت پایه مود لازم نیست. بخشی از تنوع زیست‌بوم‌ها به OptiFine یا Continuity وابسته است."
+    ],
+    "url": "https://modrinth.com/resourcepack/simple-grass-flowers/versions"
+  },
+  {
+    "id": "low-shield-pack",
+    "name": "Low Shield",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "دید بازی",
+      "Java • ZIP"
+    ],
+    "desc": "محل نمایش سپر را پایین‌تر می‌آورد تا بخش بیشتری از محیط دیده شود.",
+    "usage": "سپر را در دست دوم بگیر و دید اول‌شخص را در حالت عادی و دفاع مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "اگر مدل جابه‌جا نشد، تداخل با پک مدل ابزار و مود انیمیشن دست را بررسی کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/low-shield-pack/versions"
+  },
+  {
+    "id": "enchant-icons-countxd",
+    "name": "Enchant Icons",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "برای تشخیص سریع‌تر افسون‌ها از آیکون و رنگ کنار نام آن‌ها استفاده می‌کند.",
+    "usage": "نشانگر را روی دو کتاب افسون‌شده ببر و آیکون کنار توضیحات را ببین.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "اگر به جای آیکون مربع دیدی، پک‌های تغییر فونت یا زبان را موقتاً خاموش کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/enchant-icons-countxd/versions"
+  },
+  {
+    "id": "enhanced-boss-bars",
+    "name": "Enhanced Boss Bars",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "برای نوار سلامت باس‌ها قاب‌های متمایز طراحی می‌کند.",
+    "usage": "در یک مبارزهٔ آزمایشی، نوار بالای صفحه را با حالت اصلی مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "باس‌های مودشده ممکن است نوار مستقل داشته باشند و از طرح این پک استفاده نکنند."
+    ],
+    "url": "https://modrinth.com/resourcepack/enhanced-boss-bars/versions"
+  },
+  {
+    "id": "faithful-32x",
+    "name": "Faithful 32x",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "بافت کامل",
+      "Java • ZIP"
+    ],
+    "desc": "سبک کلاسیک بازی را با بافت‌های ۳۲×۳۲ حفظ می‌کند.",
+    "usage": "سطح سنگ، چوب و لبهٔ ابزار را از نزدیک مقایسه کن. برای بررسی تفاوت، مدتی پک‌های تکمیلی را خاموش کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای جزئیات بیشتر می‌توانی به‌جای این نسخه Faithful 64x را فعال کنی."
+    ],
+    "url": "https://modrinth.com/resourcepack/faithful-32x/versions"
+  },
+  {
+    "id": "cubic-sun-moon",
+    "name": "Cubic Sun & Moon",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "آسمان",
+      "Java • ZIP"
+    ],
+    "desc": "به خورشید و ماه ظاهری مکعبی و سه‌بعدی می‌دهد.",
+    "usage": "در آسمان صاف، خورشید را نزدیک افق و ماه را در شب ببین.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "اگر شیدر خورشید اختصاصی دارد، برای آزمایش آن را خاموش کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/cubic-sun-moon/versions"
+  },
+  {
+    "id": "icons",
+    "name": "Icons",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "به بخش‌های مختلف رابط و نوشته‌های بازی نشانه‌های تصویری اضافه می‌کند.",
+    "usage": "منوی بازی و گزینه‌های تنظیمات را باز کن و نمایش نمادها کنار متن را بررسی کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "پک‌های تغییر فونت ممکن است بعضی علامت‌ها را بازنویسی کنند. ترتیب بارگذاری را تغییر بده."
+    ],
+    "url": "https://modrinth.com/resourcepack/icons/versions"
+  },
+  {
+    "id": "recolourful-containers-gui",
+    "name": "Recolourful Containers GUI + HUD",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "رنگ پنجره‌های صندوق‌ها و نوارهای روی صفحه را تغییر می‌دهد.",
+    "usage": "صندوق، کوره و میز کار را یکی‌یکی باز کن و تفاوت قاب‌ها را ببین.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای تجربهٔ کامل از OptiGUI یا OptiFine استفاده کن. نسخهٔ مناسب رابط موردنظرت را از فایل‌های انتشار انتخاب کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/recolourful-containers-gui/versions"
+  },
+  {
+    "id": "round-trees",
+    "name": "Round Trees",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "طبیعت",
+      "Java • ZIP"
+    ],
+    "desc": "تنهٔ درختان را گردتر می‌کند و ظاهر جنگل را تغییر می‌دهد.",
+    "usage": "کنار تنهٔ بلوط بایست و مقطع یک کنده را از بالا ببین. برخورد بازیکن با بلوک تغییری نمی‌کند.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "با پک‌های دیگری که مدل تنه را عوض می‌کنند جداگانه آزمایش کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/round-trees/versions"
+  },
+  {
+    "id": "better-lanterns",
+    "name": "Better Lanterns",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "ساخت‌وساز",
+      "Java • ZIP"
+    ],
+    "desc": "به فانوس‌ها و زنجیرها جزئیات سه‌بعدی می‌دهد.",
+    "usage": "یک فانوس روی زمین و یکی زیر زنجیر بگذار و اتصال و قاب آن‌ها را از کنار ببین.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "اگر مدل قدیمی دیده می‌شود، ترتیب پک‌های تغییر مدل روشنایی را عوض کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/better-lanterns/versions"
+  },
+  {
+    "id": "3d-crops",
+    "name": "3D crops Revamped",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "کشاورزی",
+      "Java • ZIP"
+    ],
+    "desc": "برای محصولات مزرعه مدل‌های حجمی می‌سازد.",
+    "usage": "چند ردیف محصول بکار و از زاویهٔ پایین نگاه کن تا عمق مدل‌ها مشخص شود.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای مقایسه با Fancy Crops فقط یکی را در هر نوبت فعال کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/3d-crops/versions"
+  },
+  {
+    "id": "rays-3d-rails",
+    "name": "RAY's 3D Rails",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "ساخت‌وساز",
+      "Java • ZIP"
+    ],
+    "desc": "ریل‌های قطار را از سطح تخت به مدل‌های دارای عمق تبدیل می‌کند.",
+    "usage": "چند ریل مستقیم، شیب‌دار و پیچ‌دار کنار هم بگذار و از پهلو به محل اتصال نگاه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای جلوهٔ درخشان بعضی مدل‌ها به پشتیبانی بافت نورانی نیاز داری. مسیر حرکت واگن همان مسیر قبلی است."
+    ],
+    "url": "https://modrinth.com/resourcepack/rays-3d-rails/versions"
+  },
+  {
+    "id": "enhanced-audio",
+    "name": "Enhanced Audio (Sound Pack)",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "صدا",
+      "Java • ZIP"
+    ],
+    "desc": "صدای بخش‌هایی از بازی را با نمونه‌های طبیعی‌تر جایگزین می‌کند.",
+    "usage": "با هدفون در محیط‌های مختلف قدم بزن و صدای محیط و بلوک‌ها را در یک سطح ثابت مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "اگر تفاوتی نشنیدی، ابتدا تنظیمات صدا و سپس اولویت پک‌های صوتی را بررسی کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/enhanced-audio/versions"
+  },
+  {
+    "id": "fresh-flower-pots",
+    "name": "Fresh Flower Pots",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "ساخت‌وساز",
+      "Java • ZIP"
+    ],
+    "desc": "مدل گلدان و خاک را با توجه به گیاه داخل آن متنوع می‌کند.",
+    "usage": "روی یک طاقچه چند گیاه متفاوت در گلدان بگذار و شکل ظرف‌ها را مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "ابتدا بستهٔ اصلی را فعال کن. بستهٔ تکمیلی به نسخهٔ اصلی وابسته است."
+    ],
+    "url": "https://modrinth.com/resourcepack/fresh-flower-pots/versions"
+  },
+  {
+    "id": "fresh-food",
+    "name": "Fresh Food",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "انیمیشن",
+      "Java • ZIP"
+    ],
+    "desc": "خوراکی‌ها را سه‌بعدی می‌کند و برای خوردن آن‌ها حرکت اضافه می‌کند.",
+    "usage": "یک خوراکی را در دست بگیر و هنگام خوردن به تغییر مدل آن دقت کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "در نسخهٔ ۱٫۲۱٫۵ و پایین‌تر، فهرست مودهای لازم از جمله Modefite و Puzzle را برای لودر خود در صفحهٔ انتشار ببین."
+    ],
+    "url": "https://modrinth.com/resourcepack/fresh-food/versions"
+  },
+  {
+    "id": "animated-items",
+    "name": "Animated Items",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "انیمیشن",
+      "Java • ZIP"
+    ],
+    "desc": "بافت تعدادی از آیتم‌ها را متحرک می‌کند.",
+    "usage": "موجودی را باز نگه دار و چند ثانیه به آیکون آیتم‌های پشتیبانی‌شده در گالری نگاه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "برای انیمیشن پایه OptiFine لازم نیست. در تنظیمات بهینه‌سازی، پخش بافت‌های متحرک را فعال نگه دار."
+    ],
+    "url": "https://modrinth.com/resourcepack/animated-items/versions"
+  },
+  {
+    "id": "default-hd-128x",
+    "name": "Default HD 128x",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "بافت کامل",
+      "Java • ZIP"
+    ],
+    "desc": "بافت ۱۲۸×۱۲۸ برای نمای نزدیک و عکاسی از سازه‌ها.",
+    "usage": "قبل و بعد از فعال‌سازی، از یک نما عکس بگیر و کیفیت دیوارها و کف را مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "به حافظهٔ گرافیکی بیشتری نیاز دارد. برای اولین آزمایش شیدر را خاموش کن و فاصلهٔ نمایش را پایین بیاور."
+    ],
+    "url": "https://modrinth.com/resourcepack/default-hd-128x/versions"
+  },
+  {
+    "id": "unique-dark",
+    "name": "Unique Dark",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "پنجره‌های تیره با طراحی متفاوت برای بلوک‌های کاربردی ارائه می‌دهد.",
+    "usage": "کوره و میز کار را باز کن. اگر فقط قاب عمومی را می‌بینی، پشتیبانی پنجرهٔ اختصاصی را بررسی کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "بعضی طرح‌ها به OptiGUI وابسته‌اند. فهرست مودهای پشتیبانی‌شده در صفحهٔ سازنده آمده است."
+    ],
+    "url": "https://modrinth.com/resourcepack/unique-dark/versions"
+  },
+  {
+    "id": "visual-armor-trims",
+    "name": "Visual: Armor Trims",
+    "cat": "packs",
+    "label": "ریسورس‌پک",
+    "tags": [
+      "رابط کاربری",
+      "Java • ZIP"
+    ],
+    "desc": "نقش تزئینی زره را روی آیکون موجودی هم نشان می‌دهد.",
+    "usage": "دو زره هم‌نوع با نقش متفاوت را کنار هم بگذار و آیکون آن‌ها را در موجودی مقایسه کن.",
+    "guide": [
+      "نسخهٔ دقیق Minecraft Java را انتخاب کن. فایل ZIP را بدون استخراج در پوشهٔ resourcepacks همان پروفایل بگذار. در بازی پک را از ستون Available به Selected منتقل کن و Done را بزن.",
+      "Options → Resource Packs → Open Pack Folder",
+      "اگر پک ظاهر نشد، نسخهٔ بازی و پوشهٔ پروفایل را بررسی کن. برای تشخیص تداخل، پک را بالاتر از بقیه بگذار و با F3 + T منابع بازی را دوباره بارگذاری کن.",
+      "در نسخه‌های جدید مثل ۱٫۲۱٫۵ پشتیبانی پایه وجود دارد. برای نسخه‌های قدیمی‌تر، جدول سازگاری و مودهای لازم را بررسی کن."
+    ],
+    "url": "https://modrinth.com/resourcepack/visual-armor-trims/versions"
   }
 ];
 const artwork = {
@@ -579,10 +1339,247 @@ const artwork = {
   "roleplay-pack": {
     "icon": "art/roleplay-pack.svg",
     "docs": "roleplay-pack.html"
+  },
+  "chunkyborder": {
+    "icon": "art/chunkyborder.webp",
+    "docs": "https://github.com/pop4959/ChunkyBorder/wiki/Configuration",
+    "preview": "art/chunkyborder-view.webp",
+    "source": "https://cdn.modrinth.com/data/s86X568j/images/045b495214641989a7628433ae0bb4507f352767_350.webp"
+  },
+  "multiverse-portals": {
+    "icon": "art/multiverse-portals.webp",
+    "docs": "https://mvplugins.org/portals/",
+    "preview": "art/multiverse-portals-view.webp",
+    "source": "https://cdn.modrinth.com/data/8VMk6P0I/images/7fa4091fffea00c318fa46096ce012b66502b35a_350.webp"
+  },
+  "advancedserverlist": {
+    "icon": "art/advancedserverlist.png",
+    "docs": "https://asl.andre601.ch",
+    "preview": "art/advancedserverlist-view.webp",
+    "source": "https://cdn.modrinth.com/data/xss83sOY/images/5c541d3888a15a4bef810d8418a543f1e79bcb31_350.webp"
+  },
+  "interactivechat": {
+    "icon": "art/interactivechat.png",
+    "docs": "https://modrinth.com/plugin/interactivechat"
+  },
+  "simplescore": {
+    "icon": "art/simplescore.png",
+    "docs": "https://github.com/RuiPereiraDev/SimpleScore/wiki",
+    "preview": "art/simplescore-view.png",
+    "source": "https://cdn.modrinth.com/data/qG43Afem/images/95d8d3443d46209be4f50350e627e223770efa0e.png"
+  },
+  "treeharvester": {
+    "icon": "art/treeharvester.webp",
+    "docs": "https://github.com/ITZKILLER2/TreeHarvester/blob/master/README.md"
+  },
+  "crazycrates": {
+    "icon": "art/crazycrates.webp",
+    "docs": "https://docs.crazycrew.us/mods/crazycrates",
+    "preview": "art/crazycrates-view.gif",
+    "source": "https://cdn.modrinth.com/data/r3BBZyf3/images/fa3e88e59f449b92a5f1769471d9a7a70a5b0767.gif"
+  },
+  "packetevents": {
+    "icon": "art/packetevents.webp",
+    "docs": "https://github.com/retrooper/packetevents/wiki/Depending-on-pre%E2%80%90built-PacketEvents",
+    "preview": "art/packetevents-view.png",
+    "source": "https://cdn.modrinth.com/data/HYKaKraK/images/2879e98a100c8e28d785d38fa849b0ed511f46d2.png"
+  },
+  "squaremap": {
+    "icon": "art/squaremap.webp",
+    "docs": "https://github.com/jpenilla/squaremap/wiki",
+    "preview": "art/squaremap-view.webp",
+    "source": "https://cdn.modrinth.com/data/PFb7ZqK6/images/9b99ffe375d49b727b60ab9e0016a3642d8e6155_350.webp"
+  },
+  "veinminer": {
+    "icon": "art/veinminer.png",
+    "docs": "https://mutils.net/veinminer",
+    "preview": "art/veinminer-view.png",
+    "source": "https://cdn.modrinth.com/data/OhduvhIc/images/5ed63b5c5bfffadc782bde4a140ec8674f2d49a4.png"
+  },
+  "fresh-animations": {
+    "icon": "art/fresh-animations.webp",
+    "docs": "https://modrinth.com/resourcepack/fresh-animations",
+    "preview": "art/fresh-animations-view.webp",
+    "source": "https://cdn.modrinth.com/data/50dA9Sha/images/26e5c0a8a65d421b1111e2c68880f1d657fdc920_350.webp"
+  },
+  "better-leaves": {
+    "icon": "art/better-leaves.webp",
+    "docs": "https://midnightdust.eu/wiki/betterleaves",
+    "preview": "art/better-leaves-view.webp",
+    "source": "https://cdn.modrinth.com/data/uvpymuxq/images/769f109a7d5a753ea93c8520bbaaace9f3059ea2_350.webp"
+  },
+  "low-on-fire": {
+    "icon": "art/low-on-fire.png",
+    "docs": "https://modrinth.com/resourcepack/low-on-fire",
+    "preview": "art/low-on-fire-view.webp",
+    "source": "https://cdn.modrinth.com/data/RRxvWKNC/images/67e073e6149cfb9dd46c7a53cf9b8a995f774595_350.webp"
+  },
+  "fast-better-grass": {
+    "icon": "art/fast-better-grass.png",
+    "docs": "https://fabulously-optimized.gitbook.io/modpack/readme/changed-options#resource-packs",
+    "preview": "art/fast-better-grass-view.webp",
+    "source": "https://cdn.modrinth.com/data/dspVZXKP/images/44b46fae71c21058a904311d99f63d4881d24b1c_350.webp"
+  },
+  "dramatic-skys": {
+    "icon": "art/dramatic-skys.webp",
+    "docs": "https://modrinth.com/resourcepack/dramatic-skys",
+    "preview": "art/dramatic-skys-view.webp",
+    "source": "https://cdn.modrinth.com/data/2YyNMled/images/87c986c172dd772947444c4650cef8208433a77a_350.webp"
+  },
+  "new-glowing-ores": {
+    "icon": "art/new-glowing-ores.png",
+    "docs": "https://modrinth.com/resourcepack/new-glowing-ores",
+    "preview": "art/new-glowing-ores-view.webp",
+    "source": "https://cdn.modrinth.com/data/oL18adaQ/images/293c5b6ac00a647d39a47afc369c5ad7234f471f_350.webp"
+  },
+  "fancy-crops": {
+    "icon": "art/fancy-crops.webp",
+    "docs": "https://modrinth.com/resourcepack/fancy-crops",
+    "preview": "art/fancy-crops-view.webp",
+    "source": "https://cdn.modrinth.com/data/UGEVQ6t9/images/fe7f0087456ec89960044225105f2b220ba4f2a2_350.webp"
+  },
+  "default-dark-mode": {
+    "icon": "art/default-dark-mode.png",
+    "docs": "https://modrinth.com/resourcepack/default-dark-mode",
+    "preview": "art/default-dark-mode-view.webp",
+    "source": "https://cdn.modrinth.com/data/6SLU7tS5/images/72dad114b1d88964780d933d83e31e382c37cc48_350.webp"
+  },
+  "bare-bones": {
+    "icon": "art/bare-bones.webp",
+    "docs": "https://modrinth.com/resourcepack/bare-bones",
+    "preview": "art/bare-bones-view.webp",
+    "source": "https://cdn.modrinth.com/data/rox3U8B6/images/08d508fd38c9ed1dd73e20f2b69c2b709eef8524_350.webp"
+  },
+  "faithful-64x": {
+    "icon": "art/faithful-64x.png",
+    "docs": "https://faithfulpack.net",
+    "preview": "art/faithful-64x-view.webp",
+    "source": "https://cdn.modrinth.com/data/r4GILswZ/images/336b7507a4e27b3abb29ecb678bdf3055b3f7015_350.webp"
+  },
+  "mandalas-gui-dark-mode": {
+    "icon": "art/mandalas-gui-dark-mode.png",
+    "docs": "https://modrinth.com/resourcepack/mandalas-gui-dark-mode",
+    "preview": "art/mandalas-gui-dark-mode-view.webp",
+    "source": "https://cdn.modrinth.com/data/h6zxsNVF/images/7dde2c7aef393e1076ca8815ffa94145c65937cd_350.webp"
+  },
+  "simple-grass-flowers": {
+    "icon": "art/simple-grass-flowers.gif",
+    "docs": "https://modrinth.com/resourcepack/simple-grass-flowers",
+    "preview": "art/simple-grass-flowers-view.webp",
+    "source": "https://cdn.modrinth.com/data/ti9KkMHm/images/6c063c00e2af4f4689b3d48ee3b45d88aaa8f5aa_350.webp"
+  },
+  "low-shield-pack": {
+    "icon": "art/low-shield-pack.png",
+    "docs": "https://modrinth.com/resourcepack/low-shield-pack",
+    "preview": "art/low-shield-pack-view.webp",
+    "source": "https://cdn.modrinth.com/data/CZrLuVQo/images/d5c7c07ef008e0a82f5786a17eb45ca30a1d5f3e_350.webp"
+  },
+  "enchant-icons-countxd": {
+    "icon": "art/enchant-icons-countxd.gif",
+    "docs": "https://modrinth.com/resourcepack/enchant-icons-countxd",
+    "preview": "art/enchant-icons-countxd-view.webp",
+    "source": "https://cdn.modrinth.com/data/6vhHOIKw/images/3d108fcb745c27a2fca30004d48fdad76156a3fa_350.webp"
+  },
+  "enhanced-boss-bars": {
+    "icon": "art/enhanced-boss-bars.png",
+    "docs": "https://modrinth.com/resourcepack/enhanced-boss-bars",
+    "preview": "art/enhanced-boss-bars-view.webp",
+    "source": "https://cdn.modrinth.com/data/U5SedJ9S/images/fabf695d7e372091622e8a9a5c290e14eec16309_350.webp"
+  },
+  "faithful-32x": {
+    "icon": "art/faithful-32x.png",
+    "docs": "https://faithfulpack.net",
+    "preview": "art/faithful-32x-view.webp",
+    "source": "https://cdn.modrinth.com/data/w0TnApzs/images/8326664336340fe1919056f86d8d6009d06ad2e8_350.webp"
+  },
+  "cubic-sun-moon": {
+    "icon": "art/cubic-sun-moon.webp",
+    "docs": "https://modrinth.com/resourcepack/cubic-sun-moon",
+    "preview": "art/cubic-sun-moon-view.webp",
+    "source": "https://cdn.modrinth.com/data/g4bSYbrU/images/60a70d9d2efc665ed5cde1d0c464c0e698648aea_350.webp"
+  },
+  "icons": {
+    "icon": "art/icons.webp",
+    "docs": "https://modrinth.com/resourcepack/icons",
+    "preview": "art/icons-view.webp",
+    "source": "https://cdn.modrinth.com/data/O7z3QKAG/images/85f1bf6c0331717ea78fffef26dc38c0ddfc20f2_350.webp"
+  },
+  "recolourful-containers-gui": {
+    "icon": "art/recolourful-containers-gui.webp",
+    "docs": "https://modrinth.com/resourcepack/recolourful-containers-gui",
+    "preview": "art/recolourful-containers-gui-view.gif",
+    "source": "https://cdn.modrinth.com/data/lewweaHO/images/63b33cf69f865b10983d21d5dbffccd6e3da8b2f.gif"
+  },
+  "round-trees": {
+    "icon": "art/round-trees.webp",
+    "docs": "https://modrinth.com/resourcepack/round-trees",
+    "preview": "art/round-trees-view.webp",
+    "source": "https://cdn.modrinth.com/data/XlqZTP4W/images/de5f9d9e49153983bd970c70d227edb849438858_350.webp"
+  },
+  "better-lanterns": {
+    "icon": "art/better-lanterns.webp",
+    "docs": "https://modrinth.com/resourcepack/better-lanterns",
+    "preview": "art/better-lanterns-view.webp",
+    "source": "https://cdn.modrinth.com/data/PGGrfcvL/images/44a3d8e75a253801ac61a5f37d2feb1e00e0aefb_350.webp"
+  },
+  "3d-crops": {
+    "icon": "art/3d-crops.webp",
+    "docs": "https://modrinth.com/resourcepack/3d-crops",
+    "preview": "art/3d-crops-view.webp",
+    "source": "https://cdn.modrinth.com/data/PgpTtNoI/images/44f2dba2396242183afacaa95356a4ac7887cc16_350.webp"
+  },
+  "rays-3d-rails": {
+    "icon": "art/rays-3d-rails.webp",
+    "docs": "https://modrinth.com/resourcepack/rays-3d-rails",
+    "preview": "art/rays-3d-rails-view.webp",
+    "source": "https://cdn.modrinth.com/data/jKa9Ievs/images/4f6088646ecd45a1c7ad9d873aa8ac050b0486ce_350.webp"
+  },
+  "enhanced-audio": {
+    "icon": "art/enhanced-audio.webp",
+    "docs": "https://modrinth.com/resourcepack/enhanced-audio",
+    "preview": "art/enhanced-audio-view.webp",
+    "source": "https://cdn.modrinth.com/data/UinPYBF7/images/39b3d4543e50a9f9a7684df7f3318b4e9a088e64_350.webp"
+  },
+  "fresh-flower-pots": {
+    "icon": "art/fresh-flower-pots.png",
+    "docs": "https://modrinth.com/resourcepack/fresh-flower-pots",
+    "preview": "art/fresh-flower-pots-view.webp",
+    "source": "https://cdn.modrinth.com/data/CmEN0T1m/images/183d24c4a518972920ebbd086e265e2c1dc2ffb7_350.webp"
+  },
+  "fresh-food": {
+    "icon": "art/fresh-food.gif",
+    "docs": "https://github.com/iamcyberia/fresh-food/wiki/Nameable-Variants",
+    "preview": "art/fresh-food-view.webp",
+    "source": "https://cdn.modrinth.com/data/UoLAbzII/images/e7c435a446d60e96cd4e81261d12cc4d3baa84e6_350.webp"
+  },
+  "animated-items": {
+    "icon": "art/animated-items.webp",
+    "docs": "https://modrinth.com/resourcepack/animated-items",
+    "preview": "art/animated-items-view.webp",
+    "source": "https://cdn.modrinth.com/data/uBBepXuH/images/9c24128997c8065b0f0c8d12cc17c7073320c2d8_350.webp"
+  },
+  "default-hd-128x": {
+    "icon": "art/default-hd-128x.webp",
+    "docs": "https://modrinth.com/resourcepack/default-hd-128x",
+    "preview": "art/default-hd-128x-view.webp",
+    "source": "https://cdn.modrinth.com/data/orfTV6nk/images/7e1a7f8e01410f97a5b4e7bf853277bf11aaaaf4_350.webp"
+  },
+  "unique-dark": {
+    "icon": "art/unique-dark.webp",
+    "docs": "https://modrinth.com/resourcepack/unique-dark",
+    "preview": "art/unique-dark-view.webp",
+    "source": "https://cdn.modrinth.com/data/BaY1UdGV/images/b8bdad633ddbdac74093d2ed5e2835a7f67aeda3_350.webp"
+  },
+  "visual-armor-trims": {
+    "icon": "art/visual-armor-trims.png",
+    "docs": "https://modrinth.com/resourcepack/visual-armor-trims",
+    "preview": "art/visual-armor-trims-view.png",
+    "source": "https://cdn.modrinth.com/data/tPtjib62/images/ffad0a4fec9af6567cc16f570d6d63e6701d5fd3.png"
   }
 };
 function pluginImage(p){
  const a=artwork[p.id];
+ if(p.cat==='packs')return '<img loading="lazy" class="plugin-image packshot" src="'+a.preview+'" alt="'+p.name+'">';
  return '<img class="plugin-image '+(p.paid?'cover':'icon')+'" src="'+a.icon+'" alt="'+p.name+'">';
 }
 function showGuide(p){
@@ -603,13 +1600,17 @@ function showGuide(p){
   else {el.target='_blank';el.rel='noopener noreferrer'}
   links.append(el);
  }
- if(p.usage){
+ if(p.cat==='packs'){
+  add('h4','بعد از فعال‌سازی');
+  add('p',p.usage);
+  link(a.source,'تصویر اصلی سازنده ↗');
+ }else if(p.usage){
   add('h4','کاربرد در سرور');
   add('p',p.usage);
   add('h4','قبل از شروع');
   add('p','در انتخاب نسخه، پلتفرم و نسخهٔ ماینکرفت سرورت را مشخص کن. نیازمندی جاوا و وابستگی‌های همان انتشار را بررسی کن. برای سرور مستقل، هنگام خاموشی فایل JAR را در plugins بگذار. بعد از شروع کامل، گزارش بارگذاری را بخوان.');
  }
- if(a.preview){
+ if(a.preview && p.cat!=='packs'){
   const img=add('img','');
   img.src=a.preview;img.alt='تصویر منتشرشده توسط سازندهٔ '+p.name;img.className='plugin-image';
   link(a.source,'تصویر اصلی سازنده ↗');
