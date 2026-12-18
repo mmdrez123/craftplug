@@ -14,6 +14,37 @@ async function limit(db,key,max,now){
  const row=await db.prepare('INSERT INTO auth_limits(bucket,attempts,expires_at) VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,(window+1)*60).first();
  return row.attempts<=max;
 }
+
+const CP_ORDER=['home','trust','craftAI','cpVideos'];
+const CP_DEFAULT={homeTitle:'',homeSubtitle:'',guideTitle:'',guideSubtitle:'',homeOrder:CP_ORDER,hiddenSections:[],articles:[]};
+function cpValid(value){
+ if(!value||typeof value!=='object'||Array.isArray(value))return null;
+ const {homeTitle='',homeSubtitle='',guideTitle='',guideSubtitle='',homeOrder,hiddenSections,articles}=value;
+ const okText=(s,max)=>typeof s==='string'&&s.length<=max;
+ if(!okText(homeTitle,160)||!okText(homeSubtitle,800)||!okText(guideTitle,160)||!okText(guideSubtitle,800))return null;
+ if(!Array.isArray(homeOrder)||homeOrder.length!==CP_ORDER.length||new Set(homeOrder).size!==CP_ORDER.length||!homeOrder.every(x=>CP_ORDER.includes(x)))return null;
+ if(!Array.isArray(hiddenSections)||new Set(hiddenSections).size!==hiddenSections.length||!hiddenSections.every(x=>CP_ORDER.includes(x)&&x!=='home'))return null;
+ if(!Array.isArray(articles)||articles.length>30)return null;
+ const ids=new Set(),rows=[];
+ for(const a of articles){
+  if(!a||typeof a.id!=='string'||!/^[a-z0-9-]{1,60}$/.test(a.id)||ids.has(a.id)||!okText(a.title,160)||!a.title.trim()||!okText(a.body,4000)||typeof a.published!=='boolean')return null;
+  ids.add(a.id);rows.push({id:a.id,title:a.title.trim(),body:a.body,published:a.published});
+ }
+ return {homeTitle,homeSubtitle,guideTitle,guideSubtitle,homeOrder:[...homeOrder],hiddenSections:[...hiddenSections],articles:rows};
+}
+async function cpGet(db){
+ const t=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='cp_site_content'").first();
+ if(!t)return {revision:0,content:CP_DEFAULT};
+ const row=await db.prepare('SELECT revision,content FROM cp_site_content WHERE id=1').first();
+ return row?{revision:row.revision,content:JSON.parse(row.content)}:{revision:0,content:CP_DEFAULT};
+}
+async function cpRead(request,max){
+ const reader=request.body?.getReader();if(!reader)return null;
+ const decoder=new TextDecoder();let size=0,raw='';
+ while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();return null}raw+=decoder.decode(value,{stream:true})}
+ try{return JSON.parse(raw+decoder.decode())}catch{return null}
+}
+
 export default {async fetch(request,env){
  const origin=request.headers.get('Origin');
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
@@ -25,6 +56,11 @@ export default {async fetch(request,env){
  try{
  if(method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();const {results}=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('products','users','sessions','auth_limits')").all();const names=new Set(results.map(r=>r.name));return json({ok:true,service:'CraftPlug API',creatorReady:true,passwordChangeReady:true,supportReady:true,authConfigured:typeof env.AUTH_PEPPER==='string'&&env.AUTH_PEPPER.length>=32,authSchemaReady:['users','sessions','auth_limits'].every(n=>names.has(n)),productsReady:names.has('products')})}
  if(method==='GET'&&path==='/api/products'){const {results}=await env.DB.prepare("SELECT id,title,kind,description,price_toman FROM products WHERE status='published' LIMIT 100").all();return json({products:results})}
+
+ if(method==='GET'&&path==='/api/content'){
+  const {revision,content}=await cpGet(env.DB);
+  return json({revision,content:{...content,articles:content.articles.filter(a=>a.published)}});
+ }
  if(!path.startsWith('/api/auth/')&&!path.startsWith('/api/admin/'))return json({error:'not_found'},404);
  if(origin&&origin!==ORIGIN)return json({error:'forbidden'},403);
  if(typeof env.AUTH_PEPPER!=='string'||env.AUTH_PEPPER.length<32)return json({error:'auth_not_configured'},503);
@@ -154,6 +190,22 @@ export default {async fetch(request,env){
  if(path.startsWith('/api/admin/')){
  const admin=await env.DB.prepare("SELECT u.id FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.role='admin'").bind(tokenHash,now).first();
  if(!admin)return json({error:'forbidden'},403);
+
+ if(path==='/api/admin/content'){
+  if(method==='GET')return json(await cpGet(env.DB));
+  if(method!=='POST')return json({error:'method'},405);
+  if(!await limit(env.DB,'content:'+admin.id,20,now))return json({error:'too_many_attempts'},429);
+  const input=await cpRead(request,512000),next=cpValid(input?.content);
+  if(!next||!Number.isSafeInteger(input?.revision)||input.revision<0)return json({error:'invalid_input'},400);
+  const serialized=JSON.stringify(next);
+  if(new TextEncoder().encode(serialized).length>500000)return json({error:'invalid_input'},413);
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS cp_site_content(id INTEGER PRIMARY KEY CHECK(id=1),revision INTEGER NOT NULL,content TEXT NOT NULL)').run();
+  const result=input.revision===0?
+    await env.DB.prepare('INSERT INTO cp_site_content(id,revision,content) VALUES(1,1,?) ON CONFLICT(id) DO NOTHING').bind(serialized).run():
+    await env.DB.prepare('UPDATE cp_site_content SET revision=revision+1,content=? WHERE id=1 AND revision=?').bind(serialized,input.revision).run();
+  if(result.meta.changes!==1)return json({error:'conflict'},409);
+  return json({ok:true,revision:input.revision+1});
+ }
  if(method==='GET'&&path==='/api/admin/products'){
  const {results}=await env.DB.prepare('SELECT id,title,kind,description,price_toman,status FROM products ORDER BY created_at DESC LIMIT 100').all();
  return json({products:results});

@@ -77,3 +77,6 @@
  const replay=document.createElement('button');replay.type='button';replay.textContent='✦ راهنمای شروع';replay.style.cssText='font:inherit;cursor:pointer;padding:9px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit';replay.onclick=start;get('navlinks')?.append(replay);
  if(!seen){const launch=()=>{if(!document.querySelector('dialog[open]'))start()};if(document.readyState==='complete')setTimeout(launch,500);else window.addEventListener('load',()=>setTimeout(launch,500),{once:true})}
 })();
+
+// Load the optional CMS after page scripts; the normal site works if the API is offline.
+(()=>{const run=()=>{const s=document.createElement('script');s.src='cms.js';s.async=true;document.head.append(s)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})();
