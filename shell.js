@@ -42,13 +42,13 @@
  const toggle=document.createElement('button');toggle.type='button';toggle.id='cpSoundToggle';toggle.style.cssText='margin-inline-start:8px;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:4px 8px';
  function label(){toggle.textContent=enabled?'🔊':'🔇';toggle.setAttribute('aria-pressed',String(enabled));toggle.setAttribute('aria-label',enabled?'خاموش کردن افکت صوتی':'روشن کردن افکت صوتی');toggle.title=toggle.getAttribute('aria-label')}
  document.getElementById('themeSwitch')?.after(toggle);label();
- function play(kind){
+ async function play(kind){
   if(!enabled)return;
   try{
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-   ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+   ctx=ctx||new AC();if(ctx.state!=='running')await ctx.resume();if(ctx.state!=='running')return;
    const notes=kind==='download'?[[440,0,.065],[660,.065,.09]]:kind==='menu'?[[145,0,.055],[220,.045,.045]]:[[310,0,.035],[175,.025,.035]];
-   for(const [hz,delay,duration] of notes){const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*.75,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.01)}
+   for(const [hz,delay,duration] of notes){const t=ctx.currentTime+.012+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*.75,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.01)}
   }catch(e){}
  }
  toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch(e){}label();if(enabled)play('click')});
