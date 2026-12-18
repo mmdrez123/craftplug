@@ -35,7 +35,7 @@ spin.onclick=async()=>{
  running=k;spin.disabled=true;spin.textContent='در حال چرخش…';result.textContent='';get('cpColors').querySelectorAll('button').forEach(b=>b.disabled=true);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  turn+=1800+(360-i*45-turn%360)%360;get('cpDisc').style.transitionDuration=reduce?'0s':'3s';get('cpDisc').style.transform='rotate('+turn+'deg)';
- setTimeout(()=>{running='';paint()},reduce?0:3040)};
+ setTimeout(()=>{running='';paint();const box=document.createElement('div');box.className='reward-box';box.innerHTML='<i></i><strong>+'+num(points)+'</strong>';box.setAttribute('aria-hidden','true');result.before(box);setTimeout(()=>box.remove(),4200)},reduce?0:3040)};
  if(navigator.locks)await navigator.locks.request(k,play);else play()
 };
 window.addEventListener('cpSigned',paint);window.addEventListener('cpSessionChecked',paint);window.addEventListener('storage',e=>{if(e.key===key())paint()});

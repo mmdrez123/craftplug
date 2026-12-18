@@ -83,3 +83,50 @@ body .cp-voice {position:relative;inset:auto;width:fit-content;margin-top:16px;z
 }
 [data-theme=light] #helpDesk .hdOn,[data-theme=light] #hdLog article.staff {background:#c9f3ee!important;color:#083e44}
 [data-theme=light] #helpDesk .hdWarn {color:#924400}
+
+#themeSwitch:is(select){display:block;width:94px;height:34px;padding:0 8px;font:inherit;font-weight:bold}
+html{--spark:#60f4cc;--realm:#123654;--surface:#101e31;--letters:#f6fbff}
+html[data-realm=nether]{--spark:#ffac66;--realm:#75201a;--surface:#251419;--letters:#fff5e8}
+html[data-realm=end]{--spark:#ceb0ff;--realm:#4a2879;--surface:#19132d;--letters:#f7efff}
+html[data-realm=light]{--spark:#006959;--realm:#d8f6f1;--surface:#fff;--letters:#112638}
+html:is([data-realm=end],[data-realm=nether]) body{--lime:var(--spark);--cp-accent:var(--spark);background:var(--surface)!important}
+html:is([data-realm=end],[data-realm=nether]) body :is(.hero,.section,.cp-builder,.top,header,footer,.card,.club-card,.cp-marketcard,.workshop){background:linear-gradient(125deg,color-mix(in srgb,var(--realm) 62%,#111),var(--surface))!important;color:var(--letters)}
+html:is([data-realm=end],[data-realm=nether]) body :is(h1 em,h2 em,.eyebrow,.brand b){color:var(--spark)!important;-webkit-text-fill-color:var(--spark)}
+html[data-realm=end] .landscape,html[data-realm=end] .skyland{filter:hue-rotate(86deg)}
+html[data-realm=nether] .landscape,html[data-realm=nether] .skyland{filter:hue-rotate(200deg)}
+.hero{isolation:isolate;overflow:hidden}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,var(--spark) 1px,transparent 2px) 0 0/103px 117px,radial-gradient(circle,var(--spark) 1px,transparent 2px) 20px 10px/167px 177px;opacity:.22;animation:drift 36s linear infinite}
+@keyframes drift{to{background-position:103px -234px,-147px -167px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.cards>.card,.cp-marketcard{transition:transform .28s,box-shadow .28s}
+.cards>.card:hover,.cp-marketcard:hover{transform:perspective(900px) rotateY(-5deg) rotateX(3deg) translateY(-7px);box-shadow:0 18px 34px #0004,inset 0 0 0 1px var(--spark)}
+}
+.reward-box{position:relative;margin:66px auto 16px;width:86px;height:48px;background:linear-gradient(#7a3814,#db8226);border:5px solid #341c17;box-shadow:0 0 40px #ffbf4088}
+.reward-box i{position:absolute;inset:-22px -5px auto;height:25px;border:5px solid #341c17;background:#fba737;transform-origin:left bottom;animation:lift .6s forwards}
+.reward-box i:after{content:'';background:#ffe897;position:absolute;width:14px;height:18px;left:31px;top:7px}
+.reward-box strong{color:var(--spark);position:absolute;inset:-60px 0 auto;font-size:23px;animation:coins .85s both;text-align:center}
+@keyframes lift{to{transform:translateY(-8px) rotate(-23deg)}}
+@keyframes coins{from{transform:translateY(50px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero:after,.reward-box *{animation:none!important}}
+#craftAI,#cpVideos{color:var(--letters);margin-block:54px;scroll-margin-top:100px}
+#craftAI{background:radial-gradient(ellipse at 0 0,var(--realm),transparent 74%),var(--surface);padding:clamp(20px,4vw,55px);border:1px solid #8aacc456;border-radius:26px;box-shadow:0 20px 60px #0002}
+#craftAI h2,#cpVideos h2{color:inherit;font-size:clamp(24px,3vw,40px);margin:8px 0 14px}
+#craftAI bdi,#craftAI a,#cpVideos a{color:var(--spark);font-weight:800}
+#craftAI textarea,#craftAI pre{display:block;width:100%;border:1px solid #809eb577;border-radius:14px;background:#070d19;color:#fff;padding:16px;line-height:2;margin:16px 0;font:inherit}
+#craftAI pre{direction:ltr;text-align:left;overflow:auto;font:15px/1.8 monospace}
+#craftAI button{font:inherit;font-weight:800;cursor:pointer;border:none;background:var(--spark);color:var(--surface);padding:11px 20px;border-radius:12px;margin:6px 0 6px 8px}
+#craftAI [data-sample]{background:transparent;color:inherit;border:1px solid #809eb577;font-size:14px}
+#craftAI small{display:block;line-height:2}
+#craftAI output{display:block;margin-top:12px;line-height:2;overflow-wrap:anywhere}
+#craftAI h3{margin:18px 0 6px;color:inherit}
+#cpVideos a{display:block;padding:14px 0}
+#cpVideos .clip{display:flex;align-items:center;gap:22px;border-radius:20px;padding:20px;background:linear-gradient(125deg,var(--realm),var(--surface));font-size:20px}
+.clip img{width:min(26%,140px)}
+html[data-realm=nether] .landscape{filter:sepia(1) saturate(4) hue-rotate(-35deg) brightness(.87)}
+html[data-realm=end] .landscape{filter:hue-rotate(49deg) saturate(1.3)}
+html:is([data-realm=nether],[data-realm=end]) body header .wrap.nav{background:var(--surface)!important}
+html:is([data-realm=nether],[data-realm=end]) .hero .actions .primary{background:var(--spark)!important;color:#161420!important}
+@media(prefers-reduced-motion:no-preference){
+.hero .landscape{animation:landBreathe 22s ease-in-out infinite alternate;transform-origin:25% 80%}
+@keyframes landBreathe{to{transform:scale(1.055)}}
+}

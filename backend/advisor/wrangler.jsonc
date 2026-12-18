@@ -1,0 +1,7 @@
+{
+"name":"craftplug-advisor",
+"main":"index.mjs",
+"compatibility_date":"2026-03-01",
+"ai":{"binding":"AI"},
+"ratelimits":[{"name":"LIMIT","namespace_id":"241","simple":{"limit":5,"period":60}}]
+}
