@@ -44,14 +44,14 @@
 </style>
 </head>
 <body data-page="dashboard">
-<main><section class="wrap section" id="plus">
+<main><section class="wrap cpFeed" id="cpOffice" hidden></section><section class="wrap section" id="plus">
 <div class="club-grid">
 <article class="club-card"><h3 id="cpWho">پنل کاربری</h3>
 <p id="cpTier"></p><progress id="cpBar" max="100" value="0"></progress>
 
 <strong>رنگ پنل</strong><div class="club-links" id="cpColors"></div>
 
-<small>امتیاز و رنگ پنل برای هر حساب فقط در همین مرورگر ذخیره می‌شن و ارزش نقدی ندارن.</small>
+<small>امتیاز در حساب شما و رنگ پنل روی این دستگاه ذخیره می‌شود. امتیاز ارزش نقدی ندارد.</small>
 </article>
 <article class="club-card club-wheel" id="cpSpinCard"><h3>گردونه شانس روزانه</h3><small>هر روز یک بار رایگان • هر ۱۰۰ امتیاز، یک سطح بالاتر</small>
 <div id="cpRim" aria-hidden="true"><div id="cpDisc"></div><strong>XP</strong></div>
@@ -60,10 +60,10 @@
 <article class="club-card" id="cpWallet"><h3>کیف پول</h3>
 <div class="dash-metrics"><div class="dash-metric">موجودی امتیاز<b id="cpBalance">—</b></div><div class="dash-metric">سطح کاربری<b id="cpLevel">—</b></div><div class="dash-metric">موجودی نقدی<b>غیرفعال</b></div></div>
 <p>فعال‌سازی موجودی نقدی و شارژ کیف پول به اتصال پرداخت نیاز داره.</p>
-<strong>آخرین دریافت‌ها</strong><ul id="cpHistory"></ul></article><h2 id="cpMembership">اشتراک CraftPlug Plus</h2><div class="cp-plusgrid"><article class="cp-plan"><h3>FREE</h3><strong>رایگان</strong><ul><li>دسترسی به کاتالوگ و منابع رایگان</li><li>مقایسه پلاگین‌ها</li><li>راهنمای CraftAI</li></ul><a class="btn outline" href="plugins.html">مشاهده پلاگین‌ها</a></article><article class="cp-plan premium"><div class="eyebrow">★ PREMIUM</div><h3>CRAFTPLUG PLUS</h3><strong>۹۹٬۰۰۰ تومان / ماه</strong><p class="cp-marketnote">اشتراک یک‌ماهه • برای افزودن به سبد خرید از دکمهٔ زیر استفاده کن.</p><ul><li>محصولات منتخب ویژه</li><li>تخفیف‌های اختصاصی</li><li>کانفیگ‌های منتخب</li><li>نشان ویژه و پشتیبانی اولویت‌دار</li></ul><a class="btn primary" href="./?add=craftplug-plus-monthly#club-cart">افزودن اشتراک به سبد خرید</a><p class="cp-marketnote" role="status" id="cpJoinStatus"></p><button class="btn outline" id="cpPlusInterest" type="button">ذخیره علاقه‌مندی به Plus</button><p class="cp-marketnote" id="cpPlusStatus" role="status">علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.</p></article></div></section></main>
+<strong>آخرین دریافت‌ها</strong><ul id="cpHistory"></ul></article><h2 id="cpMembership">اشتراک CraftPlug Plus</h2><div class="cp-plusgrid"><article class="cp-plan"><h3>FREE</h3><strong>رایگان</strong><ul><li>دسترسی به کاتالوگ و منابع رایگان</li><li>مقایسه پلاگین‌ها</li><li>راهنمای CraftAI</li></ul><a class="btn outline" href="plugins.html">مشاهده پلاگین‌ها</a></article><article class="cp-plan premium"><div class="eyebrow">★ PREMIUM</div><h3>CRAFTPLUG PLUS</h3><strong>۹۹٬۰۰۰ تومان / ماه</strong><p class="cp-marketnote">اشتراک یک‌ماهه • برای افزودن به سبد خرید از دکمهٔ زیر استفاده کن.</p><ul><li>محصولات منتخب ویژه</li><li>تخفیف‌های اختصاصی</li><li>کانفیگ‌های منتخب</li><li>نشان ویژه و پشتیبانی اولویت‌دار</li></ul><a class="btn primary" href="./?add=craftplug-plus-monthly#club-cart">افزودن اشتراک به سبد خرید</a><p class="cp-marketnote" role="status" id="cpJoinStatus"></p><button class="btn outline" id="cpPlusInterest" type="button">ذخیره علاقه‌مندی به Plus</button><p class="cp-marketnote" id="cpPlusStatus" role="status">علاقه‌مندی فقط در همین مرورگر ذخیره می‌شود.</p></article></div></section><section id="cpOrders" class="wrap cpFeed"></section></main>
 <script src="shell.js"></script>
 <script src="releases.js"></script>
 <script src="catalog.js"></script>
-<script src="store.js"></script>
-<script src="club.js"></script>
+<script src="store.js"></script><script defer src="office.js"></script>
+<script src="office-admin.js"></script><script src="club.js"></script>
 </body></html>

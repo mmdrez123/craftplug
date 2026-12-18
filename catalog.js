@@ -1584,6 +1584,7 @@ function pluginImage(p){
 }
 function showGuide(p){
  const a=artwork[p.id], body=document.getElementById('guideBody'),links=document.getElementById('guideLinks');
+ if(!a?.source && !a?.docs && !a?.preview){body.replaceChildren();links.replaceChildren();return}
  body.replaceChildren();
  links.replaceChildren();
  function add(tag,text){

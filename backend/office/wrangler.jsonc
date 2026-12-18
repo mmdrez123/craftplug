@@ -1,0 +1,19 @@
+{
+  "name": "craftplug-office",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-03-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "craftplug-db",
+      "database_id": "23029c8c-a21c-4b11-96fa-b3b456e00b7b",
+    },
+  ],
+  "ratelimits": [
+    {
+      "name": "WRITES",
+      "namespace_id": "317",
+      "simple": { "limit": 30, "period": 60 },
+    },
+  ],
+}

@@ -4,6 +4,7 @@ const data=[{"id":"aibuilder","name":"AIBuilder","cat":"gameplay","label":"پل�
 const coverArt=Object.fromEntries(data.map(p=>[p.id,pluginImage(p)]));
 const downloadProjects={"luckperms":"luckperms","essentialsx":"essentialsx","worldedit":"worldedit","worldguard":"worldguard","coreprotect":"coreprotect","viaversion":"viaversion","placeholderapi":"placeholderapi","tab":"tab-was-taken","discordsrv":"discordsrv","decentholograms":"decentholograms","gsit":"GSit"};for(const p of additions)downloadProjects[p.id]=p.id;
 const plusCartItem={id:"craftplug-plus-monthly",name:"اشتراک ماهانه CraftPlug Plus",price:99000};
+const initialCart=cpReadLocal('craftplug-cart',{})||{};
 let filter='all',query='',cart={};try{const saved=JSON.parse(localStorage.getItem('craftplug-cart')||'{}');for(const p of [...data.filter(p=>p.paid),plusCartItem])if(saved[p.id])cart[p.id]=1}catch(e){}const $=id=>document.getElementById(id),fa=n=>Number(n||0).toLocaleString('fa-IR');function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function searchKey(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک')
@@ -37,7 +38,7 @@ function productLink(p){
  };
 }
 
-function drawCart(){const selected=data.filter(p=>p.paid&&cart[p.id]);if(cart[plusCartItem.id])selected.push(plusCartItem);$('count').textContent=fa(selected.length);$('items').innerHTML=selected.length?selected.map(p=>'<div class="order-row"><div><strong>'+esc(p.name)+'</strong><p>'+ (p.price?fa(p.price)+' تومان':'قیمت در انتظار تعیین')+'</p></div><button data-remove="'+esc(p.id)+'" aria-label="حذف محصول">×</button></div>').join(''):'<div class="cartempty">سبد خرید خالی است.</div>';$('total').textContent=selected.length?(selected.every(p=>p.price)?fa(selected.reduce((n,p)=>n+p.price,0))+' تومان':'در انتظار قیمت'):'۰ تومان';$('checkout').disabled=true;try{localStorage.setItem('craftplug-cart',JSON.stringify(cart))}catch(e){}}
+function drawCart(){const selected=data.filter(p=>p.paid&&cart[p.id]);if(cart[plusCartItem.id])selected.push(plusCartItem);$('count').textContent=fa(selected.length);$('items').innerHTML=selected.length?selected.map(p=>'<div class="order-row"><div><strong>'+esc(p.name)+'</strong><p>'+ (p.price?fa(p.price)+' تومان':'قیمت در انتظار تعیین')+'</p></div><button data-remove="'+esc(p.id)+'" aria-label="حذف محصول">×</button></div>').join(''):'<div class="cartempty">سبد خرید خالی است.</div>';$('total').textContent=selected.length?(selected.every(p=>p.price)?fa(selected.reduce((n,p)=>n+p.price,0))+' تومان':'در انتظار قیمت'):'۰ تومان';$('checkout').disabled=!selected.length||selected.some(p=>!p.price);try{localStorage.setItem('craftplug-cart',JSON.stringify(cart))}catch(e){}}
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){delete cart[b.dataset.remove];drawCart()}});
 function openCart(){ $('drawer').classList.add('open');$('drawerbg').classList.add('show') }function closeCart(){ $('drawer').classList.remove('open');$('drawerbg').classList.remove('show') }$('cartopen').onclick=openCart;$('close').onclick=closeCart;$('drawerbg').onclick=closeCart;$('checkout').onclick=()=>$('modal').classList.add('show');$('ok').onclick=()=>$('modal').classList.remove('show');$('navlinks').querySelectorAll('a').forEach(a=>a.onclick=()=>$('navlinks').classList.remove('open'));$('year').textContent=new Date().getFullYear().toLocaleString('fa-IR');drawCart();
 let availableVersions=[],requestSerial=0;
@@ -229,6 +230,7 @@ function syncAccount(){
  const label=user?user.username:accountToken?'حساب کاربری':'ورود / ثبت‌نام';
  button.querySelector('span').textContent=label;
  button.setAttribute('aria-label',accountToken?'حساب کاربری':label);
+ queueMicrotask(()=>window.dispatchEvent(new Event('cpAccountChanged')));
 }
 function clearNewFields(){for(const id of ['newPass','againPass'])$(id).value=''}
 accountDialog.addEventListener('close',clearNewFields);
@@ -350,7 +352,7 @@ window.addEventListener('pagehide',()=>{
 });
 const linkedItem=new URL(location.href).searchParams.get('item');
 if(linkedItem&&data.some(p=>p.id===linkedItem)){
- showDetail(linkedItem);
+
  $('detailDialog').addEventListener('close',()=>{
   const clean=new URL(location.href);
   clean.searchParams.delete('item');

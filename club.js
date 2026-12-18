@@ -23,15 +23,28 @@ function paint(){
  get('cpHistory').replaceChildren();for(const item of a.log){const li=document.createElement('li');li.textContent=item.date+' — '+num(item.points)+' امتیاز';get('cpHistory').append(li)}
  if(!a.log.length)get('cpHistory').textContent='هنوز جایزه‌ای نگرفتی.';
  spin.disabled=busy||done||(!u&&!!accountRestore);spin.textContent=busy?'در حال چرخش…':done?'فردا دوباره بیا':u?'گردونه رو بچرخون':'ورود برای چرخاندن';
- result.textContent=done?'جایزه امروزت '+num(a.log[0].points)+' امتیازه. نوبت بعدی نیمه‌شب به وقت تهران.':'جایزه امروز بین ۱۰ تا ۱۰۰ امتیازه.';
+ result.textContent=done?'جایزه امروزت '+num(a.log[0]?.points||0)+' امتیازه. نوبت بعدی نیمه‌شب به وقت تهران.':'جایزه امروز بین ۱۰ تا ۱۰۰ امتیازه.';
  status.textContent=a.ticket?'درخواست قبلی • کد پیگیری '+num(a.ticket):'پرداخت آنلاین فعلاً غیرفعاله.';
 }
+function applyScore(score){
+ const k=key();if(!k)return
+ const prev=read(k),log=prev.log||[]
+ if(score.day&&score.day!==prev.day)log.unshift({date:score.day,points:score.prize})
+ if(score.day&&!log.length)log.push({date:score.day,points:score.prize})
+ cpWriteLocal(k,{...prev,xp:score.xp,day:score.day,log:log.slice(0,12)})
+ paint()
+}
+window.addEventListener('cpScore',event=>applyScore(event.detail))
 spin.onclick=async()=>{
  const k=key();if(!k)return get('accountOpen').click();if(running)return;
- const play=()=>{if(key()!==k)return paint();const a=read(k);if(a.day===day())return paint();
- const i=crypto.getRandomValues(new Uint8Array(1))[0]%8,points=prizes[i];
- const log=[{date:new Date().toLocaleDateString('fa-IR',{timeZone:'Asia/Tehran'}),points},...a.log].slice(0,12);
- if(!cpWriteLocal(k,{...a,day:day(),xp:a.xp+points,log})){result.textContent='ذخیره جایزه ممکن نشد. دسترسی مرورگر به حافظه رو بررسی کن.';return}
+ const play=async()=>{if(key()!==k)return paint();const a=read(k);if(a.day===day())return paint();
+ spin.disabled=true;
+ let response
+ try{response=await window.cpOfficeAPI.call('/spin',{})}
+ catch(err){paint();result.textContent=err.message;return}
+ if(key()!==k)return paint()
+ const {i,score}=response,points=score.prize
+ applyScore(score)
  running=k;spin.disabled=true;spin.textContent='در حال چرخش…';result.textContent='';get('cpColors').querySelectorAll('button').forEach(b=>b.disabled=true);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  turn+=1800+(360-i*45-turn%360)%360;get('cpDisc').style.transitionDuration=reduce?'0s':'3s';get('cpDisc').style.transform='rotate('+turn+'deg)';
