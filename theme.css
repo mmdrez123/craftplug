@@ -192,3 +192,4 @@ html #cpTourDialog progress{accent-color:var(--spark)}
 html #cpTourDialog button:disabled{opacity:.5}
 html{scroll-padding-bottom:98px} #cpSpin{scroll-margin-block:110px}
 #cpRim{pointer-events:none;color:#fff} #cpDisc{overflow:hidden}
+.cp-article a{display:inline-block;margin-top:12px;color:var(--spark)}.cp-article p,#detailDesc{white-space:pre-wrap;overflow-wrap:anywhere}

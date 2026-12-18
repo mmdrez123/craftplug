@@ -131,8 +131,19 @@
     }
     if (pageName === "articles") {
       const list = $("cpArticleList");
-      list.textContent = stories.length ? "" : "هنوز مقاله‌ای منتشر نشده است.";
-      for (const post of stories) {
+      const entries = [
+        ...stories,
+        ...data
+          .filter((p) => p.cat !== "packs")
+          .map((p) => ({
+            id: "plugin-" + p.id,
+            title: p.name,
+            description: p.desc,
+            plugin: p.id,
+          })),
+      ];
+      list.textContent = entries.length ? "" : "هنوز مقاله‌ای منتشر نشده است.";
+      for (const post of entries) {
         const el = document.createElement("article");
         el.id = "article-" + post.id;
         el.className = "cp-article";
@@ -149,6 +160,12 @@
           el.append(img);
         }
         el.append(body);
+        if (post.plugin) {
+          const a = document.createElement("a");
+          a.href = "plugins.html?item=" + encodeURIComponent(post.plugin);
+          a.textContent = "مشاهدهٔ پلاگین ←";
+          el.append(a);
+        }
         list.append(el);
       }
     }

@@ -3,7 +3,7 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
     token = accountToken;
   const tabs = [
     "نمای کلی",
-    "مقالات",
+    "مقالات و توضیحات پلاگین‌ها",
     "محصولات",
     "تصاویر و متن‌ها",
     "چیدمان خانه",
@@ -107,13 +107,14 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
     const { cfg, stories, users, orders } = model;
     $("cpTabs").innerHTML = tabs.map((t, i) => button(t, "tab", i)).join("");
     $("cpTabs").children[tab].setAttribute("aria-pressed", "true");
+    const plugins = products.filter((p) => p.kind === "plugin");
     const list = tab === 1 ? stories : products;
     const section = tab === 1 ? "مقاله" : "محصول";
     if (tab === 0)
       view.innerHTML =
         '<div class="cpTiles">' +
         [
-          [1, stories.length],
+          [1, stories.length + plugins.length],
           [2, products.length],
           [5, users.length],
           [6, orders.length],
@@ -125,6 +126,21 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
       view.innerHTML =
         button("＋ افزودن " + section, "edit") +
         filterBox() +
+        (tab === 1
+          ? "<h3>توضیحات پلاگین‌ها</h3>" +
+            plugins
+              .map((p) =>
+                row(
+                  "<strong>" +
+                    safe(p.title) +
+                    "</strong> · " +
+                    (p.status === "published" ? "منتشر شده" : "پیش‌نویس"),
+                  button("ویرایش توضیحات", "describe", p.id),
+                ),
+              )
+              .join("") +
+            "<h3>مقالات مستقل</h3>"
+          : "") +
         list
           .map((p) =>
             row(
@@ -349,6 +365,26 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
     }
     if (act === "refresh") task(refresh);
     if (act === "back") show();
+    if (act === "describe") {
+      const p = products.find((x) => x.id === id);
+      view.innerHTML =
+        button("بازگشت به فهرست", "back") +
+        "<h3>" +
+        safe(p.title) +
+        "</h3><p>این متن در مشخصات پلاگین و صفحهٔ مقاله‌ها نمایش داده می‌شود. وضعیت انتشار از بخش محصولات تنظیم می‌شود.</p>" +
+        form(
+          "product",
+          field(
+            "متن مقاله و توضیحات پلاگین",
+            "description",
+            p.description,
+            "area",
+            "required maxlength=2000",
+          ),
+          id,
+        );
+      view.querySelector("textarea").focus();
+    }
     if (act === "edit") edit(id);
     if (act === "desk") document.querySelector("[data-cphelp]").click();
     if (act === "up" || act === "down") {
