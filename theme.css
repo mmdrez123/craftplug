@@ -130,3 +130,20 @@ html:is([data-realm=nether],[data-realm=end]) .hero .actions .primary{background
 .hero .landscape{animation:landBreathe 22s ease-in-out infinite alternate;transform-origin:25% 80%}
 @keyframes landBreathe{to{transform:scale(1.055)}}
 }
+#craftai{scroll-margin-top:14px}
+#craftai #craftaiPanel{height:clamp(580px,82dvh,880px);border:1px solid #799ab55e;border-radius:22px;overflow:hidden}
+#craftai .ai-settings,#craftai .local-ai-row,#craftai .craftai-suggestions:not([hidden]){display:flex!important;gap:8px;align-items:center;flex-wrap:wrap}
+#craftai .local-ai-row [hidden],#craftai .craftai-suggestions[hidden]{display:none!important}
+#craftai .local-ai-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#craftai .ai-settings label{font-size:12px}
+#craftai .ai-settings button,#craftai .local-ai-row button{font:inherit;font-size:12px;border:1px solid #799ab577;border-radius:8px;padding:6px 10px;cursor:pointer}
+#craftai #craftaiLog{padding:18px;gap:16px;flex:1;background:var(--surface);color:var(--letters)}
+#craftai .craftai-msg{flex:none;padding:12px 16px;font-size:15px;line-height:2;max-width:92%;background:transparent;color:inherit;align-self:flex-end;width:100%;text-align:right}
+#craftai .craftai-msg.user{width:fit-content;background:var(--realm);align-self:flex-start;border-radius:18px 18px 3px 18px}
+#craftai .ai-copy{display:block;width:fit-content;margin-top:8px}
+#craftai .chatPolicy{display:block;font-size:11px;padding:6px 14px;line-height:1.75;color:var(--letters);background:var(--surface)}
+#craftai .craftai-form{align-items:center;background:var(--surface)}
+#craftaiInput{min-width:0;flex:1;font:inherit;font-size:16px;padding:10px 12px;color:var(--letters);background:var(--surface);border:1px solid #7794ab88;border-radius:14px;resize:none;line-height:1.65}
+#craftai .craftai-form button{background:var(--spark);color:var(--surface);padding:10px 20px;cursor:pointer}
+#craftai button:disabled{opacity:.55}
+@media(max-width:650px){#craftai #craftaiPanel{height:max(660px,92dvh)}#craftai .craftai-suggestions:not([hidden]){flex-wrap:nowrap;overflow-x:auto}#craftai .craftai-suggestions button{white-space:nowrap;flex:none}#craftai #craftaiLog{padding:8px}#craftai .craftai-msg{padding:8px}}

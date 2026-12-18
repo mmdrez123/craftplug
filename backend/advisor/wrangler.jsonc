@@ -3,5 +3,5 @@
 "main":"index.mjs",
 "compatibility_date":"2026-03-01",
 "ai":{"binding":"AI"},
-"ratelimits":[{"name":"LIMIT","namespace_id":"241","simple":{"limit":5,"period":60}}]
+"ratelimits":[{"name":"CHAT","namespace_id":"244","simple":{"limit":12,"period":60}},{"name":"LIMIT","namespace_id":"241","simple":{"limit":5,"period":60}}]
 }
