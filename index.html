@@ -43,6 +43,19 @@
 #eitaa-channel svg{flex:none}
 @media(max-width:600px){#eitaa-channel{margin-inline:auto;gap:7px;padding-inline:8px}}
 </style>
+<style>
+/* CraftPlug electric-blue home refresh */
+html:not([data-theme=light]):not([data-realm=nether]):not([data-realm=end]) body[data-page=index] .hero{background:radial-gradient(ellipse at 18% 40%,#123a75 0%,transparent 65%),#080d17;color:#f1f6ff}
+html:not([data-theme=light]):not([data-realm=nether]):not([data-realm=end]) body[data-page=index] .hero h1 em{color:#62baff;-webkit-text-fill-color:#62baff}
+html:not([data-theme=light]):not([data-realm=nether]):not([data-realm=end]) body[data-page=index] .hero .primary{background:linear-gradient(120deg,#2463eb,#58baff);color:#fff;box-shadow:0 8px 26px #2463eb55}
+body[data-page=index] .hero .btn{min-height:44px;transition:box-shadow .2s,filter .2s}
+body[data-page=index] .hero .btn:hover{filter:brightness(1.12)}
+body[data-page=index] .hero .btn:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+body[data-page=index] .hero-metrics>div{border-radius:14px;padding:12px}
+@media(max-width:600px){body[data-page=index] .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page=index] .hero .actions .btn{white-space:normal;text-align:center;justify-content:center;line-height:1.6;padding:10px 6px}body[data-page=index] .hero-metrics>div{padding:8px}}
+@media(max-width:350px){body[data-page=index] .hero .actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){body[data-page=index] .hero .btn{transition:none}}
+</style>
 </head>
 <body data-page="index">
 <main><section class="hero" id="home"><div class="landscape" aria-hidden="true"></div><div class="wrap heroinside">
