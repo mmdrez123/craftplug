@@ -15,6 +15,21 @@
 <link rel="stylesheet" href="workshop.css">
 <link rel="stylesheet" href="scenery.css">
 
+<style>
+html:not([data-theme=light]):not([data-realm=nether]):not([data-realm=end]) body[data-page=plugins] .products{background:radial-gradient(ellipse at 10% 0%,#173b72 0%,transparent 42%),#080d17;color:#edf5ff}
+body[data-page=plugins] .products .head{padding:clamp(20px,4vw,48px);border:1px solid #5486c34d;border-radius:22px;margin-bottom:24px}
+html:not([data-theme=light]):not([data-realm=nether]):not([data-realm=end]) body[data-page=plugins] .products .head{background:linear-gradient(120deg,#101d35,#142e54)}
+body[data-page=plugins] .products .head h2{font-size:clamp(30px,5vw,52px);margin:8px 0}
+body[data-page=plugins] .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+body[data-page=plugins] .cards>.card{border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+html:not([data-theme=light]):not([data-realm=nether]):not([data-realm=end]) body[data-page=plugins] .cards>.card{background:#101b2e;border:1px solid #30496c}
+html:not([data-theme=light]):not([data-realm=nether]):not([data-realm=end]) body[data-page=plugins] .filter.active{background:#2463eb;color:#fff;border-color:#70aaff}
+body[data-page=plugins] .tools{border-radius:16px;padding:14px;gap:12px}
+body[data-page=plugins] .filter{min-height:40px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){body[data-page=plugins] .cards>.card:hover{transform:translateY(-5px);border-color:#60a5fa;box-shadow:0 12px 32px #2463eb33}}
+@media(max-width:600px){body[data-page=plugins] .tools{padding:10px}body[data-page=plugins] .filters{display:flex;flex-wrap:wrap;gap:7px}body[data-page=plugins] .cards{gap:14px}}
+@media(prefers-reduced-motion:reduce){body[data-page=plugins] .cards>.card{transition:none}}
+</style>
 </head>
 <body data-page="plugins">
 <main><section class="section products" id="products"><div class="wrap"><div class="head"><div><div class="eyebrow dark">SERVER PLUGINS</div><h2>پلاگین‌ها</h2></div><span class="note">محصولات ویژه و مسیرهای دانلود رسمی</span></div><div id="packs" hidden><p><strong>ریسورس‌پک‌های نسخهٔ جاوا</strong><br>فایل ZIP را بدون استخراج در پوشهٔ resourcepacks بگذار و از تنظیمات بازی فعال کن.</p><select aria-label="سبک ریسورس‌پک" id="packGroup"><option value="">همهٔ سبک‌ها</option></select></div><div class="tools"><label class="search">⌕ <input id="search" placeholder="جست‌وجو در پلاگین‌ها…"></label><div class="filters" id="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="free">دارای مسیر رایگان</button><button class="filter" data-filter="paid">ویژه / پولی</button><button class="filter" data-filter="security">امنیت</button><button class="filter" data-filter="management">مدیریت</button><button class="filter" data-filter="economy">اقتصاد</button><button class="filter" data-filter="gameplay">گیم‌پلی</button></div></div>
