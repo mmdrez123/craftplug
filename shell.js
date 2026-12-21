@@ -18,7 +18,6 @@
 <div class="top"><i class="dot"></i> فروشگاه تخصصی پلاگین‌های سرور ماینکرفت <span>•</span> بازار ایران<button type="button" id="themeSwitch" aria-label="تغییر تم"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button></div>
 <header><div class="wrap nav">
 <button id="cpHomeMenu" aria-label="باز کردن میان‌برها" aria-controls="siteRail" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><a class="brand" href="index.html" aria-label="CraftPlug"><img class="brandlogo" src="art/cp-island.svg" alt="" width="58" height="52"><span>Craft<b>Plug</b></span></a>
-<nav class="cp-main-nav" aria-label="ناوبری اصلی"><a href="index.html">خانه</a><a href="plugins.html">پلاگین‌ها</a><a href="resource-packs.html">ریسورس‌پک</a><a href="premium.html">اختصاصی</a><a href="tools.html">ابزارها</a></nav><a class="cp-header-account" href="dashboard.html">پنل کاربری</a>
 </div></header>
 <dialog id="siteRail" aria-label="میان‌برهای سایت">
 <div class="rail-head"><a class="brand" href="index.html" aria-label="CraftPlug"><img class="brandlogo" src="art/cp-island.svg" alt="" width="58" height="52"><span>Craft<b>Plug</b></span></a><button type="button" class="rail-close" aria-label="بستن میان‌برها">×</button></div>
@@ -82,5 +81,3 @@
 
 // Load the optional CMS after page scripts; the normal site works if the API is offline.
 (()=>{const run=()=>{const s=document.createElement('script');s.src='cms.js';s.async=true;document.head.append(s)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})();
-
-(()=>{const page=document.body.dataset.page;const current=['aibuilder','roleplay-pack'].includes(page)?'premium':page;document.querySelectorAll('.cp-main-nav a,.cp-header-account').forEach(a=>{if(a.getAttribute('href')===current+'.html')a.setAttribute('aria-current','page')});})();
