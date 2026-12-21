@@ -12,7 +12,7 @@
   }
   function apply(value) {
     choice = ["light", "dark", "nether", "end"].includes(value) ? value : null;
-    const dark = choice !== "light";
+    const dark = choice ? choice !== "light" : system.matches;
     root.dataset.realm = choice || (dark ? "dark" : "light");
     root.dataset.theme = dark ? "dark" : "light";
     document.querySelector('meta[name="theme-color"]').content = dark
