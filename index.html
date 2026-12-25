@@ -71,30 +71,26 @@ body[data-page=index] .heroart svg{width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){.cp-tile{transition:none}.cp-tile:hover{transform:none}}
 </style>
 <style id="cp-reference-layout">
-#home{min-height:640px!important;text-align:center;isolation:isolate}
-#home .landscape{inset:0;width:100%;height:100%;mask-image:none;background-size:cover;opacity:.65;z-index:-1}
-#home .heroinside{display:flex!important;flex-direction:column;justify-content:center;position:relative;padding:70px 16px 36px!important;gap:12px}
-#home .heroinside>div:first-child{width:100%;padding:0}
-#home .heroart{position:absolute;inset:auto 0 0;margin:auto;width:min(720px,90%);height:auto;opacity:.22;z-index:0;pointer-events:none}
-#home h1{font-size:clamp(42px,8vw,100px)!important;letter-spacing:-.05em;line-height:1.05;margin:18px 0}
-#home h1 em{display:block;font-size:clamp(19px,3vw,34px);letter-spacing:0;margin-top:18px}
-#home .heroinside p{margin:18px auto 24px;max-width:620px}
-#home .actions,#home .hero-metrics{justify-content:center}
-#eitaa-channel{margin:18px auto!important}
-#home .hero-metrics{display:flex;justify-content:center;flex-wrap:wrap;margin:28px auto 0}
+#home{min-height:0!important;text-align:start}
+#home .heroinside{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;align-items:center;gap:24px;padding-block:42px}
+#home .heroinside>div{min-width:0}
+#home .heroart{position:relative;inset:auto;width:100%;height:auto;opacity:1;pointer-events:none}
+#home .heroart svg{display:block;width:100%;height:auto}
+#home h1{font-size:clamp(34px,5vw,68px)!important;line-height:1.2;overflow-wrap:anywhere}
+#home h1 em{display:block;font-size:clamp(20px,2.5vw,32px);margin-top:12px}
+#home .actions{display:flex;flex-wrap:wrap;gap:10px}
+#home .hero-metrics{display:flex;flex-wrap:wrap}
 .cp-notice{text-align:center;padding:12px 16px;background:color-mix(in srgb,#2463eb 15%,transparent);font-weight:700}
-.cp-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cp-tile{min-height:250px;isolation:isolate;background:color-mix(in srgb,currentColor 5%,transparent);border-radius:12px}
-.cp-tile:first-child{grid-row:span 2;min-height:516px}
-.cp-tile:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--valley) center/cover;opacity:.22}
-.cp-tile i{font-size:clamp(42px,6vw,82px);text-align:center;filter:drop-shadow(0 8px 8px #0005)}
-.cp-tile:after{content:attr(data-number);position:absolute;top:15px;left:18px;font:900 30px Arial;opacity:.45}
-.cp-guide,.cp-faq{padding-block:48px}.cp-guide h2,.cp-faq h2{font-size:32px;margin-bottom:24px}
+.cp-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cp-tile{min-width:0;min-height:220px;padding:18px}
+.cp-tile:after{content:attr(data-number);position:absolute;top:15px;left:18px;font:900 24px Arial;opacity:.45}
+.cp-guide,.cp-faq{padding-block:36px}.cp-guide h2,.cp-faq h2{font-size:28px;margin-bottom:20px}
 .cp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cp-steps article,.cp-faq details{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;padding:24px;background:color-mix(in srgb,currentColor 4%,transparent)}
-.cp-steps b{font-size:36px;color:#62baff}.cp-steps h3{margin:12px 0}.cp-faq details{margin:10px 0}.cp-faq summary{cursor:pointer;font-weight:800}.cp-faq details p{margin:12px 0 0}
-@media(max-width:750px){#home{min-height:560px!important}#home .heroinside{padding:42px 12px!important}.cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-tile:first-child{grid-row:auto;min-height:250px}.cp-steps{grid-template-columns:1fr}}
-@media(max-width:420px){.cp-tiles{grid-template-columns:1fr}.cp-tile,.cp-tile:first-child{min-height:210px}}
+.cp-steps article,.cp-faq details{min-width:0;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;padding:20px;background:color-mix(in srgb,currentColor 4%,transparent)}
+.cp-steps b{font-size:28px;color:#62baff}.cp-steps h3{margin:12px 0}.cp-faq details{margin:10px 0}.cp-faq summary{cursor:pointer;font-weight:800}
+@media(max-width:1100px){.cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){#home .heroinside{grid-template-columns:minmax(0,1fr);padding-block:28px;text-align:center}#home .heroart{max-width:480px;margin:auto}#home .actions,#home .hero-metrics{justify-content:center}#home .heroinside p,#eitaa-channel{margin-inline:auto}.cp-steps{grid-template-columns:1fr}}
+@media(max-width:480px){.cp-tiles{grid-template-columns:1fr}.cp-tile{min-height:180px}#home .actions .btn{max-width:100%;white-space:normal}}
 </style>
 </head>
 <body data-page="index">
