@@ -70,10 +70,36 @@ body[data-page=index] .heroart svg{width:100%;height:auto}
 @media(max-width:420px){.cp-tiles{grid-template-columns:1fr}.cp-tile{min-height:160px}.cp-discover{padding-block:36px}}
 @media(prefers-reduced-motion:reduce){.cp-tile{transition:none}.cp-tile:hover{transform:none}}
 </style>
+<style id="cp-reference-layout">
+#home{min-height:640px!important;text-align:center;isolation:isolate}
+#home .landscape{inset:0;width:100%;height:100%;mask-image:none;background-size:cover;opacity:.65;z-index:-1}
+#home .heroinside{display:flex!important;flex-direction:column;justify-content:center;position:relative;padding:70px 16px 36px!important;gap:12px}
+#home .heroinside>div:first-child{width:100%;padding:0}
+#home .heroart{position:absolute;inset:auto 0 0;margin:auto;width:min(720px,90%);height:auto;opacity:.22;z-index:0;pointer-events:none}
+#home h1{font-size:clamp(42px,8vw,100px)!important;letter-spacing:-.05em;line-height:1.05;margin:18px 0}
+#home h1 em{display:block;font-size:clamp(19px,3vw,34px);letter-spacing:0;margin-top:18px}
+#home .heroinside p{margin:18px auto 24px;max-width:620px}
+#home .actions,#home .hero-metrics{justify-content:center}
+#eitaa-channel{margin:18px auto!important}
+#home .hero-metrics{display:flex;justify-content:center;flex-wrap:wrap;margin:28px auto 0}
+.cp-notice{text-align:center;padding:12px 16px;background:color-mix(in srgb,#2463eb 15%,transparent);font-weight:700}
+.cp-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cp-tile{min-height:250px;isolation:isolate;background:color-mix(in srgb,currentColor 5%,transparent);border-radius:12px}
+.cp-tile:first-child{grid-row:span 2;min-height:516px}
+.cp-tile:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--valley) center/cover;opacity:.22}
+.cp-tile i{font-size:clamp(42px,6vw,82px);text-align:center;filter:drop-shadow(0 8px 8px #0005)}
+.cp-tile:after{content:attr(data-number);position:absolute;top:15px;left:18px;font:900 30px Arial;opacity:.45}
+.cp-guide,.cp-faq{padding-block:48px}.cp-guide h2,.cp-faq h2{font-size:32px;margin-bottom:24px}
+.cp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cp-steps article,.cp-faq details{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;padding:24px;background:color-mix(in srgb,currentColor 4%,transparent)}
+.cp-steps b{font-size:36px;color:#62baff}.cp-steps h3{margin:12px 0}.cp-faq details{margin:10px 0}.cp-faq summary{cursor:pointer;font-weight:800}.cp-faq details p{margin:12px 0 0}
+@media(max-width:750px){#home{min-height:560px!important}#home .heroinside{padding:42px 12px!important}.cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-tile:first-child{grid-row:auto;min-height:250px}.cp-steps{grid-template-columns:1fr}}
+@media(max-width:420px){.cp-tiles{grid-template-columns:1fr}.cp-tile,.cp-tile:first-child{min-height:210px}}
+</style>
 </head>
 <body data-page="index">
-<main><section class="hero" id="home"><div class="landscape" aria-hidden="true"></div><div class="wrap heroinside">
-<div><div class="eyebrow">CRAFTPLUG   /   MINECRAFT JAVA</div><h1>سرورت رو<br><em>یک لِوِل بالاتر</em> ببر.</h1><p>پلاگین‌های مناسب سرورت رو پیدا کن و ظاهر دنیات رو با ریسورس‌پک‌های تازه عوض کن.</p><div class="actions"><a href="#craftAI" class="btn primary">✦ سرورساز هوشمند</a><a class="btn outline" href="plugins.html">کشف پلاگین‌ها ←</a><a class="btn outline" href="resource-packs.html">۳۰ ریسورس‌پک ←</a><a class="btn outline" href="tools.html#craftai">گفت‌وگو با CraftAI</a></div>
+<main><div class="cp-notice">✦ دنیای ابزارهای ماینکرفت جاوا در CraftPlug</div><section class="hero" id="home"><div class="landscape" aria-hidden="true"></div><div class="wrap heroinside">
+<div><div class="eyebrow">CRAFTPLUG   /   MINECRAFT JAVA</div><h1><span dir="ltr">CRAFTPLUG</span><em>سرورت رو یک لِوِل بالاتر ببر.</em></h1><p>پلاگین‌های مناسب سرورت رو پیدا کن و ظاهر دنیات رو با ریسورس‌پک‌های تازه عوض کن.</p><div class="actions"><a href="#craftAI" class="btn primary">✦ سرورساز هوشمند</a><a class="btn outline" href="plugins.html">کشف پلاگین‌ها ←</a><a class="btn outline" href="resource-packs.html">۳۰ ریسورس‌پک ←</a><a class="btn outline" href="tools.html#craftai">گفت‌وگو با CraftAI</a></div>
 <a id="eitaa-channel" href="https://eitaa.com/joinchat/3927246709C972de1e803" target="_blank" rel="noopener noreferrer">
 <svg width="32" height="32" viewBox="0 0 32 32" fill="#192132" aria-hidden="true"><path d="M3 5h26v18H15l-8 6v-6H3z"/><path stroke="#ffba59" stroke-width="3" d="M8 11h16M8 17h10"/></svg>
 عضویت در کانال ایتای کرفت پلاگ
@@ -317,7 +343,7 @@ body[data-page=index] .heroart svg{width:100%;height:auto}
 <g transform="translate(0.0 0)" fill="#12558c" stroke="#11365a" stroke-width="2.5" stroke-linejoin="round"><use href="#cpC"/><use href="#cpP"/></g>
 <use href="#cpC" fill="url(#cpIce)"/><use href="#cpP" fill="url(#cpMint)"/></g></g></svg></div>
 </div></section>
-<div class="trust"><div class="wrap trustrow"><div><b>⌘</b> ابزارهای تخصصی سرور</div><div><b>◇</b> مشخصات شفاف محصولات</div><div><b>↗</b> ثبت و پیگیری سفارش</div><div><b>✳</b> راهنمای نصب</div></div></div><section class="wrap cp-discover" aria-labelledby="cp-discover-title"><h2 id="cp-discover-title">دنیای CraftPlug رو کشف کن</h2><p>همه ابزارهایی که برای ساخت دنیای ماینکرفت نیاز داری، یک‌جا.</p><div class="cp-tiles"><a class="cp-tile" href="plugins.html"><i aria-hidden="true">⚙️</i><strong>پلاگین‌ها</strong><small>پلاگین‌ها و پکیج‌های سرور جاوا</small><span>مشاهده پلاگین‌ها ←</span></a><a class="cp-tile" href="resource-packs.html"><i aria-hidden="true">🧱</i><strong>ریسورس‌پک‌ها</strong><small>ظاهر تازه برای دنیای ماینکرفت</small><span>کشف ریسورس‌پک‌ها ←</span></a><a class="cp-tile" href="#craftAI"><i aria-hidden="true">🛠️</i><strong>سرورساز هوشمند</strong><small>ابزار انتخاب و ساخت سرور</small><span>شروع ساخت ←</span></a><a class="cp-tile" href="tools.html#craftai"><i aria-hidden="true">✦</i><strong>CraftAI</strong><small>دستیار هوشمند ماینکرفت</small><span>شروع گفتگو ←</span></a></div></section><section id="craftAI" class="wrap"></section><section id="cpVideos" class="wrap"></section></main>
+<div class="trust"><div class="wrap trustrow"><div><b>⌘</b> ابزارهای تخصصی سرور</div><div><b>◇</b> مشخصات شفاف محصولات</div><div><b>↗</b> ثبت و پیگیری سفارش</div><div><b>✳</b> راهنمای نصب</div></div></div><section class="wrap cp-discover" aria-labelledby="cp-discover-title"><h2 id="cp-discover-title">دنیای CraftPlug رو کشف کن</h2><p>همه ابزارهایی که برای ساخت دنیای ماینکرفت نیاز داری، یک‌جا.</p><div class="cp-tiles"><a class="cp-tile" data-number="01" href="plugins.html"><i aria-hidden="true">⚙️</i><strong>پلاگین‌ها</strong><small>پلاگین‌ها و پکیج‌های سرور جاوا</small><span>مشاهده پلاگین‌ها ←</span></a><a class="cp-tile" data-number="02" href="resource-packs.html"><i aria-hidden="true">🧱</i><strong>ریسورس‌پک‌ها</strong><small>ظاهر تازه برای دنیای ماینکرفت</small><span>کشف ریسورس‌پک‌ها ←</span></a><a class="cp-tile" data-number="03" href="#craftAI"><i aria-hidden="true">🛠️</i><strong>سرورساز هوشمند</strong><small>ابزار انتخاب و ساخت سرور</small><span>شروع ساخت ←</span></a><a class="cp-tile" data-number="04" href="tools.html#craftai"><i aria-hidden="true">✦</i><strong>CraftAI</strong><small>دستیار هوشمند ماینکرفت</small><span>شروع گفتگو ←</span></a></div></section><section class="wrap cp-guide"><h2>چطور شروع کنم؟</h2><div class="cp-steps"><article><b>01 / 03</b><h3>نسخه سرورت رو مشخص کن</h3><p>نسخه ماینکرفت جاوا و نرم‌افزار سرورت را بررسی کن.</p></article><article><b>02 / 03</b><h3>ابزار مناسب رو پیدا کن</h3><p>از <a href="plugins.html">فهرست پلاگین‌ها</a> یا سرورساز هوشمند کمک بگیر.</p></article><article><b>03 / 03</b><h3>سرورت رو شخصی‌سازی کن</h3><p>راهنمای محصول را دنبال کن و سازگاری آن را پیش از نصب بررسی کن.</p></article></div></section><section id="craftAI" class="wrap"></section><section id="cpVideos" class="wrap"></section><section class="wrap cp-faq"><h2>سؤال‌های پرتکرار</h2><details><summary>CraftPlug برای چه نسخه‌ای از ماینکرفت است؟</summary><p>محصولات برای ماینکرفت جاوا معرفی می‌شوند؛ نسخه‌های سازگار را در مشخصات هر محصول بررسی کن.</p></details><details><summary>چطور پلاگین مناسب پیدا کنم؟</summary><p>به <a href="plugins.html">بخش پلاگین‌ها</a> برو یا از سرورساز هوشمند استفاده کن.</p></details><details><summary>چطور از CraftAI استفاده کنم؟</summary><p>از <a href="tools.html#craftai">صفحه ابزارها</a> وارد دستیار CraftAI شو.</p></details></section></main>
 <script src="shell.js"></script>
 <script src="releases.js"></script>
 <script src="catalog.js"></script>
