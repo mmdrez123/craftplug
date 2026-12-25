@@ -56,6 +56,20 @@ body[data-page=index] .hero-metrics>div{border-radius:14px;padding:12px}
 @media(max-width:350px){body[data-page=index] .hero .actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){body[data-page=index] .hero .btn{transition:none}}
 </style>
+<style id="cp-home-redesign">
+body[data-page=index] .hero{position:relative;overflow:hidden;min-height: min(680px,85vh);display:flex;align-items:center}
+body[data-page=index] .heroinside{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,64px);padding-block:64px}
+body[data-page=index] .hero h1{font-size:clamp(38px,5.5vw,76px);line-height:1.35;letter-spacing:-.04em}
+body[data-page=index] .heroart{width:100%;filter:drop-shadow(0 24px 35px #0005)}
+body[data-page=index] .heroart svg{width:100%;height:auto}
+.cp-discover{padding-block:64px}.cp-discover h2{font-size:clamp(26px,3vw,40px);margin:0 0 8px}.cp-discover>p{opacity:.8;margin-bottom:28px}
+.cp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cp-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;padding:24px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;text-decoration:none;overflow:hidden;transition:transform .22s,box-shadow .22s}
+.cp-tile:hover,.cp-tile:focus-visible{transform:translateY(-6px);box-shadow:0 12px 30px #0003}.cp-tile strong{font-size:22px}.cp-tile small{opacity:.8;line-height:1.8}.cp-tile i{font-style:normal;font-size:42px;line-height:1.2}.cp-tile span{font-weight:bold;margin-top:12px}
+@media(max-width:850px){body[data-page=index] .heroinside{grid-template-columns:1fr;padding-block:36px}.cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page=index] .heroart{max-width:480px;margin:auto}}
+@media(max-width:420px){.cp-tiles{grid-template-columns:1fr}.cp-tile{min-height:160px}.cp-discover{padding-block:36px}}
+@media(prefers-reduced-motion:reduce){.cp-tile{transition:none}.cp-tile:hover{transform:none}}
+</style>
 </head>
 <body data-page="index">
 <main><section class="hero" id="home"><div class="landscape" aria-hidden="true"></div><div class="wrap heroinside">
@@ -303,7 +317,7 @@ body[data-page=index] .hero-metrics>div{border-radius:14px;padding:12px}
 <g transform="translate(0.0 0)" fill="#12558c" stroke="#11365a" stroke-width="2.5" stroke-linejoin="round"><use href="#cpC"/><use href="#cpP"/></g>
 <use href="#cpC" fill="url(#cpIce)"/><use href="#cpP" fill="url(#cpMint)"/></g></g></svg></div>
 </div></section>
-<div class="trust"><div class="wrap trustrow"><div><b>⌘</b> ابزارهای تخصصی سرور</div><div><b>◇</b> مشخصات شفاف محصولات</div><div><b>↗</b> ثبت و پیگیری سفارش</div><div><b>✳</b> راهنمای نصب</div></div></div><section id="craftAI" class="wrap"></section><section id="cpVideos" class="wrap"></section></main>
+<div class="trust"><div class="wrap trustrow"><div><b>⌘</b> ابزارهای تخصصی سرور</div><div><b>◇</b> مشخصات شفاف محصولات</div><div><b>↗</b> ثبت و پیگیری سفارش</div><div><b>✳</b> راهنمای نصب</div></div></div><section class="wrap cp-discover" aria-labelledby="cp-discover-title"><h2 id="cp-discover-title">دنیای CraftPlug رو کشف کن</h2><p>همه ابزارهایی که برای ساخت دنیای ماینکرفت نیاز داری، یک‌جا.</p><div class="cp-tiles"><a class="cp-tile" href="plugins.html"><i aria-hidden="true">⚙️</i><strong>پلاگین‌ها</strong><small>پلاگین‌ها و پکیج‌های سرور جاوا</small><span>مشاهده پلاگین‌ها ←</span></a><a class="cp-tile" href="resource-packs.html"><i aria-hidden="true">🧱</i><strong>ریسورس‌پک‌ها</strong><small>ظاهر تازه برای دنیای ماینکرفت</small><span>کشف ریسورس‌پک‌ها ←</span></a><a class="cp-tile" href="#craftAI"><i aria-hidden="true">🛠️</i><strong>سرورساز هوشمند</strong><small>ابزار انتخاب و ساخت سرور</small><span>شروع ساخت ←</span></a><a class="cp-tile" href="tools.html#craftai"><i aria-hidden="true">✦</i><strong>CraftAI</strong><small>دستیار هوشمند ماینکرفت</small><span>شروع گفتگو ←</span></a></div></section><section id="craftAI" class="wrap"></section><section id="cpVideos" class="wrap"></section></main>
 <script src="shell.js"></script>
 <script src="releases.js"></script>
 <script src="catalog.js"></script>
