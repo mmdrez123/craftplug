@@ -81,23 +81,23 @@ body[data-page=index] .hero-metrics>div{border-radius:14px;padding:12px}
 .cpStats strong{color:var(--txt);margin-inline-end:7px}
 .cpSection{width:min(1240px,92%);margin:110px auto;text-align:center}
 .cpSection h2{font-size:clamp(34px,5vw,76px);margin:8px auto 42px;line-height:1.55}
-.cpTiles,.cpThree{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:300px}
-.cpTiles a,.cpThree a{display:flex;flex-direction:column;align-items:start;justify-content:end;position:relative;border-radius:25px;background:radial-gradient(ellipse at 50% 5%,var(--mist),transparent 70%),color-mix(in srgb,var(--panel) 68%,var(--bg));border:1px solid var(--line);overflow:hidden;padding:24px;text-align:right;transition:.3s}
-.cpTiles a:hover,.cpThree a:hover{border-color:var(--shine);transform:translateY(-4px)}
-.cpTiles a:first-child{grid-area:span 2/span 2}
-.cpTiles img{position:absolute;top:38%;left:50%;width:35%;height:39%;object-fit:contain;transform:translate(-50%,-50%) rotate(-7deg);filter:drop-shadow(0 14px 18px #0004);transition:.4s}
-.cpTiles a:hover img{transform:translate(-50%,-50%) scale(1.13) rotate(4deg)}
-.cpTiles a:first-child img{width:43%}
-.cpTiles a:first-child strong{font-size:clamp(26px,4vw,61px)}
-.cpTiles strong,.cpThree strong{font-size:clamp(18px,2vw,29px);line-height:1.6}
-.cpTiles small,.cpThree small{position:absolute;top:19px;left:20px;font:700 15px monospace;color:var(--muted)}
-.cpTiles span,.cpThree span,.cpSection details p{color:var(--muted);font-size:14px}
-.cpTiles i{position:absolute;left:18px;bottom:20px;font:normal 20px Arial}
+.cpShowcase,.cpThree{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:300px}
+.cpShowcase a,.cpThree a{display:flex;flex-direction:column;align-items:start;justify-content:end;position:relative;border-radius:25px;background:radial-gradient(ellipse at 50% 5%,var(--mist),transparent 70%),color-mix(in srgb,var(--panel) 68%,var(--bg));border:1px solid var(--line);overflow:hidden;padding:24px;text-align:right;transition:.3s}
+.cpShowcase a:hover,.cpThree a:hover{border-color:var(--shine);transform:translateY(-4px)}
+.cpShowcase a:first-child{grid-area:span 2/span 2}
+.cpShowcase img{position:absolute;top:38%;left:50%;width:35%;height:39%;object-fit:contain;transform:translate(-50%,-50%) rotate(-7deg);filter:drop-shadow(0 14px 18px #0004);transition:.4s}
+.cpShowcase a:hover img{transform:translate(-50%,-50%) scale(1.13) rotate(4deg)}
+.cpShowcase a:first-child img{width:43%}
+.cpShowcase a:first-child strong{font-size:clamp(26px,4vw,61px)}
+.cpShowcase strong,.cpThree strong{font-size:clamp(18px,2vw,29px);line-height:1.6}
+.cpShowcase small,.cpThree small{position:absolute;top:19px;left:20px;font:700 15px monospace;color:var(--muted)}
+.cpShowcase span,.cpThree span,.cpSection details p{color:var(--muted);font-size:14px}
+.cpShowcase i{position:absolute;left:18px;bottom:20px;font:normal 20px Arial}
 .cpThree{grid-template-columns:repeat(3,1fr);grid-auto-rows:228px}
 .cpThree small{font-size:35px;color:var(--shine)}
 .cpSection details{max-width:820px;margin:12px auto;text-align:right;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel)}
 .cpSection summary{cursor:pointer;font-weight:800}
-@media(max-width:850px){#cpStage{min-height:560px}.cpStats{grid-template-columns:repeat(2,1fr);font-size:13px}.cpTiles{grid-template-columns:repeat(2,1fr);grid-auto-rows:228px}.cpSection{margin:68px auto}.cpThree{grid-template-columns:1fr;grid-auto-rows:154px}.cpTiles a{padding:14px}.cpTiles span{font-size:12px}.cpTiles i{display:none}.cpTiles a:first-child{grid-row:span 1}.cpTiles a:first-child img{left:25%;top:50%;height:55%}.cpTag{font-size:11px}#cpStage p{font-size:15px}.cpLink{font-size:13px;gap:9px;padding-right:13px;height:46px}.cpButtons{gap:7px}.cpLead{gap:17px}}
+@media(max-width:850px){#cpStage{min-height:560px}.cpStats{grid-template-columns:repeat(2,1fr);font-size:13px}.cpShowcase{grid-template-columns:repeat(2,1fr);grid-auto-rows:228px}.cpSection{margin:68px auto}.cpThree{grid-template-columns:1fr;grid-auto-rows:154px}.cpShowcase a{padding:14px}.cpShowcase span{font-size:12px}.cpShowcase i{display:none}.cpShowcase a:first-child{grid-row:span 1}.cpShowcase a:first-child img{left:25%;top:50%;height:55%}.cpTag{font-size:11px}#cpStage p{font-size:15px}.cpLink{font-size:13px;gap:9px;padding-right:13px;height:46px}.cpButtons{gap:7px}.cpLead{gap:17px}}
 @media(prefers-reduced-motion:reduce){#cpStage:before,.cpScroll:before{animation:none}}
 </style>
 <main>
@@ -107,7 +107,7 @@ body[data-page=index] .hero-metrics>div{border-radius:14px;padding:12px}
 <div class="cpButtons"><a class="cpLink main" href="plugins.html">کشف پلاگین‌ها <b>←</b></a><a class="cpLink" href="#cpStart">چطور نصب کنم؟ <b>↓</b></a></div>
 </div><a class="cpScroll" href="#cpLibrary" aria-label="دیدن پلاگین‌ها"></a></section>
 <div class="cpStats"><a href="plugins.html"><strong>۵۰</strong>پلاگین و پکیج</a><a href="resource-packs.html"><strong>۳۰</strong>ریسورس‌پک</a><a href="tools.html"><strong>CraftAI</strong>ابزار سرور</a><a href="guide.html"><strong>فارسی</strong>راهنمای نصب</a></div>
-<section class="cpSection" id="cpLibrary"><a class="cpTag" href="plugins.html"><i></i>همهٔ پلاگین‌ها ←</a><h2>پلاگین‌ها</h2><div class="cpTiles">
+<section class="cpSection" id="cpLibrary"><a class="cpTag" href="plugins.html"><i></i>همهٔ پلاگین‌ها ←</a><h2>پلاگین‌ها</h2><div class="cpShowcase">
 <a href="plugins.html?item=worldedit"><small>01</small><img loading="lazy" src="art/worldedit.webp" alt=""><strong dir="ltr">WorldEdit</strong><span>ساخت و ویرایش جهان</span><i>↖</i></a>
 <a href="plugins.html?item=luckperms"><small>02</small><img loading="lazy" src="art/luckperms.webp" alt=""><strong dir="ltr">LuckPerms</strong><span>مدیریت دسترسی</span><i>↖</i></a>
 <a href="plugins.html?item=essentialsx"><small>03</small><img loading="lazy" src="art/essentialsx.webp" alt=""><strong dir="ltr">EssentialsX</strong><span>دستورهای کاربردی</span><i>↖</i></a>
