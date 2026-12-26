@@ -88,6 +88,31 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
     body +
     '<button class="cpSave">ذخیره تغییرات</button></form>';
   root.hidden = false;
+  if (!document.getElementById("officeSkin")){
+    const css=document.createElement("style");css.id="officeSkin";
+    css.textContent=`
+    #cpOffice{display:grid;grid-template-columns:230px minmax(0,1fr);gap:10px 24px;align-items:start;padding-block:36px 64px;scroll-margin-top:94px}
+    #cpOffice .cpAdminTitle{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:18px}
+    #cpOffice .cpAdminTitle h2{margin:0;font-size:26px}
+    #cpTabs{grid-row:2/5;display:grid;gap:4px;padding:8px;border:1px solid var(--line);border-radius:20px;background:var(--panel);position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto}
+    #cpOffice #cpTabs button{display:flex;align-items:center;text-align:right;gap:10px;border:0;border-radius:12px;padding:12px;font-weight:600;line-height:1.55}
+    #cpTabs button:not([aria-pressed=true]):not(:hover){background:transparent}
+    #cpOffice #cpView{grid-column:2;min-width:0;overflow-wrap:anywhere}
+    #cpOffice #cpReport{margin:0;color:var(--shine,var(--lime));min-height:16px}
+    #cpView .cpTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #cpOffice #cpView .cpTiles button{display:grid;text-align:right;place-items:start;gap:12px;border-radius:18px;padding:22px;margin:0}
+    #cpView .cpTiles strong{font:800 36px Vazirmatn,Tahoma,sans-serif}
+    #cpOffice #cpView .cpLine{padding:16px;overflow-wrap:anywhere}
+    #cpView [data-do=remove]{color:#e0455b}
+    #cpOffice #cpFind{margin:12px 0}
+    #cpOffice form{min-width:0}
+    .officePreview{text-align:center;border-radius:18px;padding:24px;background:radial-gradient(ellipse at 50% 30%,var(--mist),transparent),var(--bg);overflow-wrap:anywhere}
+    .officePreview strong{font-size:clamp(24px,4vw,48px)}
+    @media(max-width:780px){#cpOffice{display:block}#cpTabs{position:static;display:flex;flex-wrap:nowrap;overflow-x:auto}#cpTabs button{white-space:nowrap}#cpOffice #cpView .cpTiles button{padding:12px}}
+    `;
+    document.head.append(css);
+  }
+  if(location.hash==="#cpOffice")requestAnimationFrame(()=>root.scrollIntoView());
   root.innerHTML =
     '<div class="cpAdminTitle"><h2>مدیریت کرفت پلاگ</h2>' +
     button("به‌روزرسانی", "refresh") +
@@ -105,7 +130,7 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
     '<input type="search" id="cpFind" placeholder="جست‌وجو در فهرست" aria-label="جست‌وجو">';
   function show() {
     const { cfg, stories, users, orders } = model;
-    $("cpTabs").innerHTML = tabs.map((t, i) => button(t, "tab", i)).join("");
+    $("cpTabs").innerHTML = tabs.map((t, i) => button((window.cpIcon?.(["grid","book","cube","layers","home","user","bag","star","chat","tools"][i])||"")+t, "tab", i)).join("");
     $("cpTabs").children[tab].setAttribute("aria-pressed", "true");
     const plugins = products.filter((p) => p.kind === "plugin");
     const list = tab === 1 ? stories : products;
@@ -119,7 +144,7 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
           [5, users.length],
           [6, orders.length],
         ]
-          .map(([i, n]) => button(tabs[i] + " · " + fa(n), "tab", i))
+          .map(([i, n]) => button("<span>"+tabs[i]+"</span><strong>"+fa(n)+"</strong>", "tab", i))
           .join("") +
         '</div><p>برای مشاهدهٔ تغییرات عمومی، صفحهٔ اصلی را پس از ذخیره باز کنید.</p><a href="index.html" target="_blank" rel="noopener">مشاهدهٔ سایت ↗</a>';
     if (tab === 1 || tab === 2)
@@ -164,6 +189,17 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
           field("توضیح پایین صفحه", "footer", cfg.footer) +
           "<small>برای بازگرداندن متن پیش‌فرض، فیلد را خالی بگذارید. تصاویر به صورت JPEG ذخیره می‌شوند.</small>",
       );
+    if(tab===3){
+      const f=view.querySelector("form"),preview=document.createElement("div");
+      preview.className="officePreview";
+      preview.innerHTML="<small>پیش‌نمایش متن صفحهٔ اصلی</small><div><strong></strong><p></p></div>";
+      f.prepend(preview);
+      const update=()=>{
+        preview.querySelector("strong").textContent=f.elements.headline.value||"CRAFTPLUG";
+        preview.querySelector("p").textContent=f.elements.description.value||"پلاگین و ریسورس‌پک ماینکرفت جاوا";
+      };
+      f.addEventListener("input",update);update();
+    }
     if (tab === 4)
       view.innerHTML =
         "<p>با هر جابه‌جایی، ترتیب جدید ذخیره می‌شود. بخش‌های فاقد محتوا پس از انتشار نمایش داده می‌شوند.</p>" +
@@ -470,3 +506,4 @@ window.cpOpenOffice = ({ call, originals, labels, states, order }) => {
   };
   task(refresh);
 };
+
