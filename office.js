@@ -78,10 +78,21 @@
       office.hidden = true;
       office.replaceChildren();
     }
-    if (!memberId || !box) return;
+    window.cpOfficeAdminId = null;
+    if (!memberId) return;
+    if (!box && currentUser()?.role === "admin") {
+      window.cpOfficeAdminId = memberId;
+      window.dispatchEvent(new Event("cpAdminReady"));
+      return;
+    }
+    if (!box) return;
     try {
       const result = await call("/member");
       if (stamp !== serial || memberId !== currentUser()?.id) return;
+      if (result.admin) {
+        window.cpOfficeAdminId = memberId;
+        window.dispatchEvent(new Event("cpAdminReady"));
+      }
       box.innerHTML =
         "<h3>سفارش‌های من</h3>" +
         (result.orders.map(order).join("") || "هنوز سفارشی ثبت نشده است.");
@@ -91,7 +102,11 @@
       if (result.admin)
         window.cpOpenOffice({ call, originals, labels, states, order });
     } catch (e) {
-      if (stamp === serial) box.textContent = e.message;
+      if (stamp === serial && box) {
+        box.textContent = e.message;
+        const retry=document.createElement("button");
+        retry.textContent="تلاش دوباره";retry.onclick=member;box.append(retry);
+      }
     }
   }
   window.cpOfficeAPI = { call, member };
@@ -101,7 +116,7 @@
   });
   const saved = initialCart;
   function sections({ cfg, stories, rank, goods }) {
-    if (cfg.name) {
+    if (cfg.name && cfg.name.toLowerCase() !== "craftplug") {
       document.title = document.title.replace(/CraftPlug/g, () => cfg.name);
       document
         .querySelectorAll("a.brand>span")
@@ -128,6 +143,8 @@
       n.className = "cpNotice";
       n.textContent = cfg.notice;
       document.querySelector("main").prepend(n);
+      const tag=document.querySelector("#cpStage .cpTag");
+      if(tag){tag.textContent=cfg.notice;tag.href="articles.html";n.remove()}
     }
     if (pageName === "articles") {
       const list = $("cpArticleList");
@@ -171,7 +188,18 @@
     }
     if (pageName !== "index") return;
     const main = document.querySelector("main"),
-      spot = main.querySelector(".heroinside");
+      spot = main.querySelector(".cpLead, .heroinside");
+    if (!spot) return;
+    if (cfg.headline && spot.matches(".cpLead")) {
+      const title=spot.querySelector("h1");
+      title.style.fontSize="clamp(35px,7vw,112px)";
+      title.style.letterSpacing="normal";
+      title.style.lineHeight="1.4";
+      title.style.overflowWrap="anywhere";
+      title.style.fontFamily="inherit";
+      title.style.direction=/[ء-ی]/.test(cfg.headline)?"rtl":"ltr";
+      title.setAttribute("dir","auto");
+    }
     if (cfg.headline) spot.querySelector("h1").textContent = cfg.headline;
     if (cfg.description) spot.querySelector("p").textContent = cfg.description;
     if (cfg.banner) {
@@ -179,10 +207,15 @@
       img.src = cfg.banner;
       img.alt = "بنر صفحه اصلی";
       img.className = "cpBanner";
-      spot.querySelector(".heroart").replaceChildren(img);
+      const art=spot.querySelector(".heroart");
+      if(art) art.replaceChildren(img);
+      else {
+        img.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;pointer-events:none";
+        spot.parentElement.prepend(img);
+      }
     }
-    const trust = main.querySelector(".trust");
-    trust.id = "trust";
+    const trust = main.querySelector(".cpStats, .trust");
+    if(trust) trust.id = "trust";
     const make = (key, html) => {
       if (!html) return;
       const section = document.createElement("section");
@@ -251,8 +284,28 @@
             .join("")
         : "هنوز امتیازی ثبت نشده است.",
     );
-    for (const id of cfg.layout || Object.keys(labels))
-      if ($(id)) main.append($(id));
+    const hero=$("cpStage");
+    if(hero) {
+      const pieces={
+        home:[hero],trust:[trust],craftAI:[$("craftAI")],cpVideos:[$("cpVideos")],
+        products:[$("cpLibrary"),$("products"),$("cpStart")],articles:[$("articles")],ranking:[$("ranking")]
+      };
+      const last=[...main.children].filter(el=>el.matches(".cpSection:not([id])"));
+      const layout=cfg.layout||[];
+      const sequence=layout;
+      for(const key of new Set([...sequence,...Object.keys(pieces)])){
+        if(Object.hasOwn(pieces,key))for(const el of pieces[key])if(el)main.append(el);
+      }
+      main.append(...last);
+      for(const card of document.querySelectorAll(".cpShowcase a")){
+        const id=new URL(card.href).searchParams.get("item");
+        const product=data.find(x=>x.id===id);
+        if(!product){card.remove();continue}
+        const custom=goods.find(g=>g.id===id);
+        if(custom?.image)card.querySelector("img").src=custom.image;
+        if(custom?.title)card.querySelector("strong").textContent=custom.title;
+      }
+    }else for (const id of cfg.layout||Object.keys(labels)) if ($(id)) main.append($(id));
     if (location.hash) {
       const target = $(location.hash.slice(1));
       if (target?.tagName === "DETAILS") target.open = true;
