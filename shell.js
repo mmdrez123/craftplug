@@ -76,8 +76,54 @@
  function start(){i=0;render();const rail=get('siteRail');if(rail?.matches(':modal'))rail.close();if(!d.open)d.showModal()}
  get('cpTourPrev').onclick=()=>{if(i>0){i--;render()}};get('cpTourNext').onclick=()=>{if(i===steps.length-1)finish();else{i++;render()}};get('cpTourSkip').onclick=finish;d.addEventListener('cancel',e=>{e.preventDefault();finish()});
  const replay=document.createElement('button');replay.type='button';replay.textContent='✦ راهنمای شروع';replay.style.cssText='font:inherit;cursor:pointer;padding:9px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit';replay.onclick=start;get('navlinks')?.append(replay);
- if(!seen){const launch=()=>{if(!document.querySelector('dialog[open]:not(#siteRail)')&&!get('siteRail')?.matches(':modal')&&location.hash!=='#support')start()};if(document.readyState!=='loading')setTimeout(launch,500);else document.addEventListener('DOMContentLoaded',()=>setTimeout(launch,500),{once:true})}
+ if(!seen&&document.body.dataset.page!=='index'){const launch=()=>{if(!document.querySelector('dialog[open]:not(#siteRail)')&&!get('siteRail')?.matches(':modal')&&location.hash!=='#support')start()};if(document.readyState!=='loading')setTimeout(launch,500);else document.addEventListener('DOMContentLoaded',()=>setTimeout(launch,500),{once:true})}
 })();
 
 // Load the optional CMS after page scripts; the normal site works if the API is offline.
 (()=>{const run=()=>{const s=document.createElement('script');s.src='cms.js';s.async=true;document.head.append(s)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})();
+
+// Shared floating navigation. The full tools drawer remains keyboard accessible.
+(()=>{
+ const bar=document.querySelector('body>header .nav'),drawer=document.getElementById('siteRail');
+ if(!bar||!drawer)return;
+ const css=document.createElement('style');
+ css.textContent=`
+ body>div.top{display:none!important}
+ body>header:has(.cpDock){display:block!important;position:sticky;top:0;z-index:75;background:color-mix(in srgb,var(--bg) 83%,transparent)!important;backdrop-filter:blur(16px);border:0}
+ body[data-page=index]>header:has(.cpDock){position:fixed;inset:0 0 auto;background:linear-gradient(var(--bg),transparent)!important;backdrop-filter:none}
+ body>header .nav.wrap:has(.cpDock){width:100%;max-width:none;padding:0 clamp(14px,3vw,54px);height:90px;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+ body>header .nav .brand{justify-self:start;display:flex;align-items:center;gap:7px;letter-spacing:-.7px;font-size:21px}
+ .cpDock,.cpTools,.cpDock a,.cpTools button{display:flex;align-items:center}
+ .cpDock,.cpTools button,#themeSwitch{border:1px solid var(--line)!important;background:color-mix(in srgb,var(--panel) 70%,transparent)!important;border-radius:60px!important;backdrop-filter:blur(16px);color:var(--txt)!important}
+ .cpDock{gap:2px;padding:5px;font:600 13px Vazirmatn,Tahoma,sans-serif}
+ .cpDock a{padding:9px 16px;border-radius:40px;white-space:nowrap;transition:.2s}
+ .cpDock a:hover,.cpDock a[aria-current]{background:color-mix(in srgb,var(--txt) 9%,transparent)}
+ .cpDock a:last-child{background:color-mix(in srgb,var(--shine,var(--lime)) 14%,transparent);color:var(--shine,var(--lime))}
+ .cpTools{justify-self:end;gap:9px;white-space:nowrap}
+ .cpTools button,.cpTools #cpHomeMenu,.cpTools #themeSwitch{height:42px;width:auto;min-width:42px;padding:0 11px;font:600 13px Vazirmatn,Tahoma,sans-serif;justify-content:center;cursor:pointer}
+ .cpTools #themeSwitch{width:77px;padding:0 7px;margin:0!important}
+ .cpTools option{background:var(--bg);color:var(--txt)}
+ .cpTools svg{width:19px;height:19px}
+ .cpTools .cpBasket{box-shadow:0 0 18px var(--mist);border-color:var(--shine,var(--lime))!important}
+ .cpTools button:hover{border-color:var(--lime)!important}
+ body.rail-visible:has(.cpDock){padding-inline-start:0}
+ #siteRail[open]{z-index:150}
+ @media(max-width:1190px){.cpDock a{padding:9px 10px}.cpTools{gap:5px}}
+ @media(max-width:1080px){body>header .nav.wrap:has(.cpDock){grid-template-columns:auto 1fr;height:74px}.cpDock{display:none}}
+ @media(max-width:650px){body>header .nav.wrap:has(.cpDock){height:66px;gap:5px;padding:0 12px}.cpTools .cpBasket,.cpTools #cpSoundToggle{display:none}.cpTools button,.cpTools #cpHomeMenu,.cpTools #themeSwitch{height:35px;min-width:32px;padding:0 8px;font-size:12px}.cpTools #themeSwitch{width:66px}body>header .nav .brand{font-size:16px;gap:3px}body>header .brandlogo{width:35px;height:35px}}
+ @media(max-width:345px){body>header .brand span{display:none}}
+ `;
+ document.head.append(css);
+ const links=[['index','خانه'],['plugins','پلاگین‌ها'],['resource-packs','ریسورس‌پک'],['tools','ابزارها'],['guide','آموزش'],['marketplace','✦ فروشگاه']];
+ bar.insertAdjacentHTML('beforeend','<nav class="cpDock" aria-label="صفحات اصلی">'+links.map(([key,title])=>'<a href="'+key+'.html" '+(document.body.dataset.page===key?'aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav><div class="cpTools"><button class="cpBasket" aria-label="سبد خرید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button><button class="cpProfile">ورود ↗</button></div>');
+ const box=bar.querySelector('.cpTools');
+ box.prepend(document.getElementById('cpSoundToggle'));box.prepend(document.getElementById('cpHomeMenu'));
+ box.querySelector('.cpProfile').before(document.getElementById('themeSwitch'));
+ box.querySelector('.cpBasket').onclick=()=>document.getElementById('cartopen').click();
+ box.querySelector('.cpProfile').onclick=()=>document.getElementById('accountOpen').click();
+ const wide=matchMedia('(min-width:1001px)');
+ const fold=()=>{if(wide.matches&&drawer.open){drawer.close();document.body.classList.remove('rail-visible');document.getElementById('cpHomeMenu').setAttribute('aria-expanded','false')}};
+ document.addEventListener('DOMContentLoaded',()=>{fold();wide.addEventListener('change',fold)});
+ document.addEventListener('click',e=>{if(wide.matches&&drawer.open&&!drawer.contains(e.target)&&!e.target.closest('#cpHomeMenu'))fold()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')fold()});
+})();
