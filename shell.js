@@ -1,3 +1,26 @@
+(()=>{
+ const paths={
+ home:'M3 10 12 3l9 7v10H15v-7H9v7H3z',
+ cube:'m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10',
+ layers:'m2 8 10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5',
+ tools:'M14 6a5 5 0 0 0-5 7l-6 6 2 2 6-6a5 5 0 0 0 7-5l-3 3-4-4z',
+ book:'M12 6C8 3 6 4 2 4v15c4 0 6-1 10 2 4-3 6-2 10-2V4c-4 0-6-1-10 2v15',
+ bag:'M4 8h16l1 13H3z M8 10V7a4 4 0 0 1 8 0v3',
+ user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 7 0 0 1 16 0',
+ heart:'M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6z',
+ arrow:'M20 12H4m7-7-7 7 7 7',
+ down:'M12 4v16m-7-7 7 7 7-7',
+ grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ menu:'M3 6h18M3 12h13M3 18h18',
+ volume:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14',
+ mute:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6',
+ chat:'M3 4h18v13H9l-6 4z M7 9h10M7 13h6',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+ moon:'M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12z',
+ star:'m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z'
+ };
+ window.cpIcon=k=>'<svg class="cpGlyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+})();
 // Shared navigation, account, cart, support and dialogs for every document.
 (()=>{
  const page=document.body.dataset.page;
@@ -40,7 +63,7 @@
  const key='cp-ui-sound';let enabled=true,ctx;
  try{enabled=localStorage.getItem(key)!=='off'}catch(e){}
  const toggle=document.createElement('button');toggle.type='button';toggle.id='cpSoundToggle';toggle.style.cssText='margin-inline-start:8px;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:4px 8px';
- function label(){toggle.textContent=enabled?'🔊':'🔇';toggle.setAttribute('aria-pressed',String(enabled));toggle.setAttribute('aria-label',enabled?'خاموش کردن افکت صوتی':'روشن کردن افکت صوتی');toggle.title=toggle.getAttribute('aria-label')}
+ function label(){toggle.innerHTML=window.cpIcon(enabled?'volume':'mute');toggle.setAttribute('aria-pressed',String(enabled));toggle.setAttribute('aria-label',enabled?'خاموش کردن افکت صوتی':'روشن کردن افکت صوتی');toggle.title=toggle.getAttribute('aria-label')}
  document.getElementById('themeSwitch')?.after(toggle);label();
  async function play(kind){
   if(!enabled)return;
@@ -98,7 +121,7 @@
  .cpDock{gap:2px;padding:5px;font:600 13px Vazirmatn,Tahoma,sans-serif}
  .cpDock a{padding:9px 16px;border-radius:40px;white-space:nowrap;transition:.2s}
  .cpDock a:hover,.cpDock a[aria-current]{background:color-mix(in srgb,var(--txt) 9%,transparent)}
- .cpDock a:last-child{background:color-mix(in srgb,var(--shine,var(--lime)) 14%,transparent);color:var(--shine,var(--lime))}
+ .cpDock>a:nth-child(6){background:color-mix(in srgb,var(--shine,var(--lime)) 14%,transparent);color:var(--shine,var(--lime))}
  .cpTools{justify-self:end;gap:9px;white-space:nowrap}
  .cpTools button,.cpTools #cpHomeMenu,.cpTools #themeSwitch{height:42px;width:auto;min-width:42px;padding:0 11px;font:600 13px Vazirmatn,Tahoma,sans-serif;justify-content:center;cursor:pointer}
  .cpTools #themeSwitch{width:77px;padding:0 7px;margin:0!important}
@@ -126,4 +149,111 @@
  document.addEventListener('DOMContentLoaded',()=>{fold();wide.addEventListener('change',fold)});
  document.addEventListener('click',e=>{if(wide.matches&&drawer.open&&!drawer.contains(e.target)&&!e.target.closest('#cpHomeMenu'))fold()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')fold()});
+})();
+(()=>{
+ const $q=s=>document.querySelector(s), icon=window.cpIcon;
+ const dock=$q('.cpDock'),box=$q('.cpTools');
+ if(!dock||!box)return;
+ const style=document.createElement('style');
+ style.textContent=`
+ .cpGlyph{width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+ .cpDock{padding:5px;gap:3px;box-shadow:0 10px 32px #071e3910,inset 0 1px 0 #ffffff17}
+ .cpDock a{gap:7px;line-height:20px;padding:10px 14px;position:relative;font-size:13px;font-weight:650}
+ .cpDock .cpGlyph{width:17px;height:17px;opacity:.78}
+ .cpDock a[aria-current] svg,.cpDock a:hover svg{color:var(--shine,var(--lime));opacity:1}
+ .cpTools .cpProfile{gap:7px;padding-inline:16px}
+ .cpTools #cpSoundToggle{margin:0!important}
+ .cpTools button{transition:background .22s,transform .22s}
+ .cpTools button:hover{background:var(--panel)!important;transform:translateY(-2px)}
+ .cpTools .cpTheme{position:relative;display:grid;place-items:center;min-width:42px;height:42px;background:var(--panel);border-radius:100%;border:1px solid var(--line)}
+ .cpTools .cpTheme #themeSwitch{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+ .cpTheme:focus-within{outline:2px solid var(--shine,var(--lime))}
+ .cpTools .cpAdminShortcut{border-radius:50%;color:var(--shine,var(--lime));padding:6px}
+ .mobilebar b{display:grid;place-items:center;height:25px}
+ .mobilebar .cpGlyph{width:21px;height:21px}
+ #siteRail .rail-head,#siteRail nav a,#siteRail .rail-actions button{border-radius:13px}
+ #siteRail .rail-head{border-radius:0}
+ #siteRail nav a{padding:10px 12px}
+ #siteRail #navlinks a svg{color:var(--shine,var(--lime))}
+ #cpEitaaSupport{background:var(--panel)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:28px!important;font-size:13px!important;box-shadow:0 8px 25px #0002!important}
+ #cpEitaaSupport svg{color:var(--shine,var(--lime))}
+ .cpLink b{display:grid;place-items:center}
+ @media(max-width:1300px){.cpDock a{padding-inline:10px}.cpTools{gap:5px}.cpTools .cpProfile{padding-inline:10px}}
+ @media(max-width:1190px){.cpDock a{padding-inline:8px}.cpDock a:not([aria-current]):not(:last-child) svg{display:none}.cpTools #cpSoundToggle{display:none}}
+ @media(max-width:650px){.cpTools .cpTheme{height:36px;min-width:36px}.cpTools .cpProfile{padding:0 10px}.cpTools .cpProfile svg{width:16px}#cpEitaaSupport{font-size:0!important;gap:0!important;width:44px;height:44px;justify-content:center;padding:0!important}}
+ @media(max-width:410px){.cpProfile span{display:none}}
+ `;
+ document.head.append(style);
+ [...dock.children].forEach((a,i)=>{a.textContent=a.textContent.replace('✦ ','');a.insertAdjacentHTML('afterbegin',icon(['home','cube','layers','tools','book','bag'][i]))});
+ document.querySelectorAll('.mobilebar b').forEach((b,i)=>b.innerHTML=icon(['home','cube','heart','bag','user'][i]));
+ $q('#cpHomeMenu').innerHTML=icon('menu');
+ $q('.cpBasket').innerHTML=icon('bag');
+ const help=$q('#cpEitaaSupport');
+ if(help){help.innerHTML=icon('chat')+'پشتیبانی ایتا';help.setAttribute('aria-label','پشتیبانی ایتا')}
+ document.querySelectorAll('.cpLink b').forEach(b=>b.innerHTML=icon(b.textContent==='↓'?'down':'arrow'));
+ document.querySelectorAll('.cpThree small').forEach((a,i)=>{if(i>=3)a.innerHTML=icon(['star','bag','cube'][i-3])});
+ const profile=box.querySelector('.cpProfile');
+ function sync(){
+  const user=typeof currentUser==='function'?currentUser():null;
+  profile.innerHTML=icon('user')+'<span>'+(user?'حساب':'ورود')+'</span>';
+  profile.setAttribute('aria-label',user?'حساب کاربری':'ورود به حساب');
+  profile.onclick=()=>user?location.assign('dashboard.html'):$q('#accountOpen').click();
+  box.querySelector('.cpAdminShortcut')?.remove();
+  if(user?.role==='admin'||(user&&window.cpOfficeAdminId===user.id)){
+   const a=document.createElement('a');a.href='dashboard.html#cpOffice';a.className='cpAdminShortcut';a.title='پنل مدیریت';a.setAttribute('aria-label',a.title);a.innerHTML=icon('grid');box.append(a)
+  }
+ }
+ profile.innerHTML=icon('user')+'<span>ورود</span>';
+ document.addEventListener('DOMContentLoaded',()=>{
+  sync();
+  const theme=$q('#themeSwitch'),wrap=document.createElement('div');
+  wrap.className='cpTheme';theme.before(wrap);wrap.append(theme);
+  for(const opt of theme.options||[])opt.textContent=opt.textContent.split(' ').pop();
+  const draw=()=>{wrap.querySelector('svg')?.remove();wrap.insertAdjacentHTML('afterbegin',icon(({light:'sun',dark:'moon',nether:'cube',end:'star'})[document.documentElement.dataset.realm]||'moon'))};
+  draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-realm']});
+ });
+ for(const evt of ['cpSessionChecked','cpAccountChanged','cpSigned','cpAdminReady'])window.addEventListener(evt,sync);
+})();
+
+// Keyboard-accessible category shortcuts below the primary navigation.
+(()=>{
+ const dock=document.querySelector('.cpDock');
+ if(!dock)return;
+ const items=[
+  [1,[['cube','همهٔ پلاگین‌ها','plugins.html'],['layers','دسته‌بندی‌ها','categories.html'],['star','محصولات اختصاصی','premium.html']]],
+  [3,[['tools','ابزارهای سرور','tools.html'],['cube','سرورساز','builder.html'],['star','سرورساز هوشمند','index.html#craftAI']]],
+  [4,[['book','راهنمای نصب','guide.html'],['layers','مقاله‌ها','articles.html'],['chat','سوالات متداول','guide.html#faq']]],
+  [5,[['bag','فروشگاه','marketplace.html'],['user','سازندگان','creator.html'],['grid','پیگیری سفارش‌ها','dashboard.html#cpOrders']]]
+ ];
+ const css=document.createElement('style');css.textContent=`
+ .cpDock{position:relative}
+ .cpDock a{position:relative}
+ .cpDrop{position:absolute;top:calc(100% + 10px);min-width:220px;padding:8px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 55px #020e242b}
+ .cpDrop:before{content:"";position:absolute;bottom:100%;height:14px;left:0;right:0}
+ .cpDock .cpDrop a{display:flex;justify-content:start;padding:12px;gap:12px;color:var(--txt);background:none;border-radius:13px;font-size:13px}
+ .cpDock .cpDrop a:is(:hover,:focus-visible){background:var(--mist)}
+ .cpDock .cpDrop a .cpGlyph{display:block;color:var(--shine,var(--lime))}
+ .cpDock .cpDrop a:focus-visible{outline:2px solid currentColor}
+ .cpDock .cpHas:after{content:"";width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:0 1px 3px 0;opacity:.65}
+ .cpDock .cpHas[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-2px}
+ @media(max-width:1250px){.cpDock .cpHas:after{display:none}}
+ `;document.head.append(css);
+ const panel=document.createElement('div');panel.className='cpDrop';panel.hidden=true;panel.id='cpSubNav';dock.append(panel);
+ let active;
+ function close(){active?.setAttribute('aria-expanded','false');panel.hidden=true;active=null}
+ for(const [index,links] of items){
+  const a=dock.children[index];a.classList.add('cpHas');a.setAttribute('aria-controls',panel.id);a.setAttribute('aria-expanded','false');
+  function open(){
+   close();active=a;a.setAttribute('aria-expanded','true');
+   panel.innerHTML=links.map(([i,t,url])=>'<a href="'+url+'">'+window.cpIcon(i)+t+'</a>').join('');
+   panel.hidden=false;
+   panel.style.left=Math.max(-28,Math.min(dock.clientWidth-panel.offsetWidth+28,a.offsetLeft+a.offsetWidth/2-panel.offsetWidth/2))+'px';
+  }
+  a.addEventListener('mouseenter',open);
+  a.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open();panel.firstElementChild.focus()}});
+ }
+ for(const a of dock.querySelectorAll(':scope>a:not(.cpHas)'))a.addEventListener('mouseenter',close);
+ dock.addEventListener('mouseleave',()=>{if(!panel.contains(document.activeElement))close()});
+ dock.addEventListener('focusout',e=>{if(!dock.contains(e.relatedTarget))close()});
+ dock.addEventListener('keydown',e=>{if(e.key==='Escape'){active?.focus();close()}});
 })();
